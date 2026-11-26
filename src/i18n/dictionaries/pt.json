@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "title": "Landed — Casas mobiladas em Lisboa e no Porto, antes de aterrares",
+    "description": "Arrendamento mobilado de média e longa duração para quem se muda para Portugal. Cada casa visitada pela nossa equipa, preço mensal total e um agente real que te ajuda a candidatar-te à distância."
+  },
+  "nav": {
+    "home": "Início",
+    "homes": "Casas",
+    "map": "Pesquisa no mapa",
+    "neighborhoods": "Bairros",
+    "how": "Como funciona",
+    "signIn": "Entrar",
+    "language": "Idioma",
+    "currency": "Ver estimativas em",
+    "skip": "Saltar para o conteúdo",
+    "owners": "Para proprietários"
+  },
+  "hero": {
+    "cities": [
+      "Lisboa",
+      "Porto",
+      "Madrid · 2027"
+    ],
+    "titleBefore": "A tua próxima casa em",
+    "titleAfter": ", antes de aterrares.",
+    "aside": "Casas mobiladas de 3 a 24 meses. Visitamos cada uma pessoalmente, mostramos o preço total e ajudamos com a papelada, estejas onde estiveres.",
+    "verified": "Cada casa visitada pela Landed",
+    "photoNote": "Foto provisória"
+  },
+  "search": {
+    "title": "Encontra o teu lugar",
+    "city": "Cidade",
+    "moveIn": "Data de entrada",
+    "budget": "Orçamento mensal (total)",
+    "budgetAny": "Qualquer orçamento",
+    "budgetUpTo": "Até {amount}",
+    "commute": "Deslocação até",
+    "commutePlaceholder": "O teu escritório ou universidade",
+    "submit": "Procurar casas",
+    "filters": "Filtros rápidos",
+    "chips": [
+      "Mobilado",
+      "Aceita animais",
+      "Estúdio",
+      "T1",
+      "T2 ou mais"
+    ]
+  },
+  "stats": [
+    {
+      "value": "350",
+      "label": "casas visitadas pessoalmente pela equipa"
+    },
+    {
+      "value": "70%",
+      "label": "dos inquilinos chegaram de outro país"
+    },
+    {
+      "value": "2 → 4",
+      "label": "cidades: Madrid e Berlim são as próximas"
+    },
+    {
+      "value": "3",
+      "label": "idiomas, uma equipa que responde"
+    }
+  ],
+  "featured": {
+    "overline": "Escolhidas pela equipa",
+    "title": "Casas para onde nós próprios nos mudaríamos",
+    "body": "Selecionadas todas as semanas entre as casas que visitámos. O preço que vês é o total por mês.",
+    "all": "Todas",
+    "seeAll": "Ver todas as casas",
+    "empty": "Ainda não há casas em destaque nesta categoria."
+  },
+  "card": {
+    "visited": "Visitada pela Landed · {date}",
+    "studio": "Estúdio",
+    "bedrooms": "T{n}",
+    "bedroomsPlural": "T{n}",
+    "months": "{min}–{max} meses",
+    "perMonth": "/mês",
+    "allIncluded": "tudo incluído",
+    "estimate": "estimativa",
+    "from": "A partir de {date}",
+    "pets": "Aceita animais"
+  },
+  "map": {
+    "overline": "Pesquisa no mapa",
+    "title": "Procura pelo que importa: o caminho para o trabalho",
+    "body": "Escolhe onde vais passar os teus dias. Mostramos as casas que cabem no teu orçamento e quanto tempo demora a viagem.",
+    "office": "Para onde vais todos os dias?",
+    "maxCommute": "Deslocação máxima",
+    "minutes": "{n} min",
+    "budget": "Total por mês, até",
+    "zones": "Bairros",
+    "allZones": "Todos",
+    "results": "{n} casas correspondem",
+    "resultsOne": "1 casa corresponde",
+    "none": "Ainda nenhuma casa corresponde. Experimenta uma deslocação maior ou um orçamento mais alto.",
+    "commuteLabel": "≈ {n} min de transportes públicos",
+    "estimateNote": "Os tempos são estimativas em transportes públicos. Os preços são o total por mês.",
+    "open": "Abrir mapa completo",
+    "loading": "A carregar o mapa…"
+  },
+  "neighborhoods": {
+    "overline": "Guia de bairros",
+    "title": "Conhece a cidade antes de escolher a rua",
+    "body": "Fotos reais, transportes, vida de todos os dias e o tempo até aos sítios que te importam. Sem estereótipos.",
+    "typical": "T1 típico · {amount}",
+    "explore": "Explorar todos os bairros",
+    "compare": "Comparar lado a lado"
+  },
+  "trust": {
+    "overline": "Porque podes confiar numa casa que não viste",
+    "title": "Como um amigo local que já a foi ver",
+    "photo": "Foto da visita · {date}",
+    "videoTitle": "Vídeo sem cortes",
+    "videoBody": "Um único plano, da porta de entrada à janela. Sem música, sem edição.",
+    "priceTitle": "O preço total, à partida",
+    "priceRent": "Renda",
+    "priceBills": "Despesas (água, luz, gás)",
+    "priceInternet": "Internet",
+    "priceTotal": "Total por mês",
+    "agentTitle": "Uma pessoa real, com nome e cara",
+    "agentBody": "{name} visitou esta casa e vai fazer a tua visita por vídeo.",
+    "agentLangs": "Fala {langs}"
+  },
+  "steps": {
+    "overline": "Como funciona",
+    "title": "Do teu sofá às tuas chaves em dias, não em semanas",
+    "items": [
+      {
+        "title": "Procura e compara",
+        "body": "Filtra por preço total, deslocação e bairro."
+      },
+      {
+        "title": "Visita por vídeo",
+        "body": "Escolhe um horário mostrado no teu fuso horário."
+      },
+      {
+        "title": "Candidata-te online",
+        "body": "Só os documentos de que o teu perfil precisa. Guarda-se sozinho."
+      },
+      {
+        "title": "Assina e aterra",
+        "body": "Assina online e recolhe as chaves quando chegares."
+      }
+    ]
+  },
+  "assistant": {
+    "overline": "Assistente com IA · depois, uma pessoa real",
+    "title": "Diz uma vez. Um agente real trata do resto.",
+    "body": "O nosso assistente faz as perguntas certas no teu idioma e prepara tudo. Depois, o teu agente marca a visita e diz-te o que ainda falta.",
+    "points": [
+      "Recolhe as tuas datas, orçamento e situação no teu idioma",
+      "Passa tudo ao teu agente, que marca a visita por vídeo",
+      "Diz-te que documentos ainda faltam, e porquê"
+    ],
+    "honesty": "O assistente nunca marca, aprova nem rejeita. Isso fazem as pessoas.",
+    "cta": "Começar uma conversa",
+    "chatTitle": "Assistente Landed",
+    "aiTag": "IA",
+    "msgs": [
+      {
+        "from": "ai",
+        "text": "Olá! Quando gostavas de entrar, e por quanto tempo?"
+      },
+      {
+        "from": "user",
+        "text": "A 1 de março, por cerca de um ano. Trabalho remotamente para uma empresa no México."
+      },
+      {
+        "from": "ai",
+        "text": "Percebido. Com contrato remoto vais precisar do contrato, dos 3 últimos recibos de vencimento e do passaporte. Queres que passe isto a um agente?"
+      },
+      {
+        "from": "user",
+        "text": "Sim, por favor!"
+      }
+    ],
+    "handoff": "Passado a {name}",
+    "handoffBody": "{name} confirma uma visita por vídeo em até 2 horas úteis, na tua hora.",
+    "checklist": "A tua lista",
+    "docs": [
+      {
+        "label": "Passaporte",
+        "status": "approved",
+        "statusText": "Pronto"
+      },
+      {
+        "label": "Contrato de trabalho",
+        "status": "missing",
+        "statusText": "Falta"
+      },
+      {
+        "label": "3 últimos recibos",
+        "status": "missing",
+        "statusText": "Falta"
+      }
+    ],
+    "launcher": "Perguntar ao assistente"
+  },
+  "faq": {
+    "title": "Perguntas que se fazem antes de mudar",
+    "body": "Respostas curtas e honestas. Se algo não estiver aqui, o teu agente responde.",
+    "items": [
+      {
+        "q": "Posso mesmo arrendar sem visitar pessoalmente?",
+        "a": "Sim. A nossa equipa visita cada casa, data cada foto e grava um vídeo sem cortes. Também podes marcar uma visita em direto por vídeo com o agente que lá esteve."
+      },
+      {
+        "q": "O que inclui o preço mensal?",
+        "a": "O preço que vês é o total: renda, despesas e internet. A caução e a política de cancelamento aparecem em cada casa antes de te candidatares."
+      },
+      {
+        "q": "Não tenho fiador em Portugal. Posso candidatar-me?",
+        "a": "Sim. Conforme o proprietário, podes pagar um mês extra de caução ou usar um serviço de garantia internacional."
+      },
+      {
+        "q": "Que documentos vou precisar?",
+        "a": "Depende da tua situação: por conta de outrem, independente ou estudante. Só pedimos o que o proprietário exige de facto, nunca a nacionalidade, a idade ou a situação familiar."
+      },
+      {
+        "q": "Porque mostram os preços na minha moeda?",
+        "a": "Para te ajudar a planear. Pagas sempre em euros; a conversão é uma estimativa e pode mudar antes de assinares."
+      }
+    ],
+    "helpTitle": "Ainda tens uma dúvida?",
+    "helpBody": "Escreve à equipa no teu idioma. Responde uma pessoa, normalmente no mesmo dia útil.",
+    "helpCta": "Falar com um agente"
+  },
+  "cta": {
+    "title": "O teu próximo capítulo começa antes do voo.",
+    "body": "Diz-nos onde vais trabalhar e quando chegas. Nós tratamos do resto.",
+    "primary": "Encontrar a tua casa",
+    "secondary": "Falar com um agente"
+  },
+  "footer": {
+    "tagline": "Casas mobiladas para quem se muda, não para quem está de visita.",
+    "homes": "Casas",
+    "company": "Landed",
+    "help": "Ajuda",
+    "soon": "em breve",
+    "links": {
+      "how": "Como funciona",
+      "owners": "Para proprietários",
+      "careers": "Carreiras",
+      "faq": "Perguntas frequentes",
+      "contact": "Contacto",
+      "privacy": "Privacidade e RGPD",
+      "terms": "Termos"
+    },
+    "rights": "© 2026 Landed · Lisboa, Portugal",
+    "photos": "Fotos provisórias do Unsplash",
+    "seaLine": "Do mar que atravessaste à rua a que vais chamar casa.",
+    "calcadaNote": "Padrão: calçada portuguesa «Mar Largo», Rossio, Lisboa",
+    "citiesLabel": "As nossas ruas"
+  },
+  "soon": {
+    "title": "Estamos a construir esta página",
+    "body": "Esta secção é a próxima da lista.",
+    "back": "Voltar ao início"
+  },
+  "loading": {
+    "label": "A carregar",
+    "message": "A preparar a tua próxima casa…"
+  },
+  "ownersBand": {
+    "overline": "Para proprietários",
+    "title": "Tens uma casa em Lisboa ou no Porto?",
+    "body": "Arrenda-a a quem se muda por meses, não por noites. Um agente visita-a contigo, verificamos cada inquilino e sabes sempre em que ponto está tudo.",
+    "cta": "Arrendar com a Landed"
+  },
+  "owners": {
+    "overline": "Para proprietários",
+    "title": "Arrenda a tua casa a quem se muda, não a quem está de visita.",
+    "body": "Fala-nos da tua casa. Um agente liga-te, visita-a contigo e trata do anúncio. Nada é publicado até que tu e a nossa equipa estejam satisfeitos.",
+    "photoNote": "Foto provisória",
+    "stepsTitle": "Como funciona para proprietários",
+    "steps": [
+      {
+        "title": "Fala-nos da tua casa",
+        "body": "Preenche o formulário abaixo. Demora cerca de 3 minutos."
+      },
+      {
+        "title": "Um agente visita-a contigo",
+        "body": "Tira fotos com data e grava o vídeo sem cortes."
+      },
+      {
+        "title": "Revemos e publicamos",
+        "body": "A nossa equipa aprova cada casa antes de a publicar."
+      },
+      {
+        "title": "Inquilinos de 3 a 24 meses",
+        "body": "Verificamos documentos, fazemos as visitas por vídeo e mantemos-te informado."
+      }
+    ],
+    "careTitle": "Do que tratamos",
+    "care": [
+      "Inquilinos com documentos e rendimentos verificados",
+      "Visitas por vídeo no idioma e fuso horário de cada um",
+      "Anúncio em inglês, português e espanhol",
+      "Um agente a quem podes ligar, com nome e cara"
+    ],
+    "feeTitle": "A nossa comissão",
+    "feeBody": "Uma percentagem da renda mensal, acordada contigo antes de publicar. Não pagas nada até a casa estar arrendada.",
+    "formTitle": "Fala-nos da tua casa",
+    "formIntro": "Os campos obrigatórios têm *. Só a nossa equipa vê esta informação.",
+    "sections": {
+      "you": "Sobre ti",
+      "home": "Sobre a casa"
+    },
+    "fields": {
+      "name": "Nome completo",
+      "email": "Email",
+      "phone": "Telefone (opcional)",
+      "phoneHint": "Com indicativo, p. ex. +351 912 345 678",
+      "city": "Cidade",
+      "address": "Morada ou zona",
+      "addressHint": "Rua e número, ou só o bairro se preferires.",
+      "type": "Tipologia",
+      "typeOptions": {
+        "studio": "Estúdio",
+        "t1": "T1",
+        "t2": "T2",
+        "t3": "T3 ou mais"
+      },
+      "furnished": "Mobilada?",
+      "furnishedOptions": {
+        "yes": "Sim",
+        "partly": "Em parte",
+        "no": "Não"
+      },
+      "available": "Disponível a partir de (opcional)",
+      "rent": "Renda mensal esperada em € (opcional)",
+      "rentHint": "É só uma referência; o teu agente ajuda a definir o valor.",
+      "message": "Mais alguma coisa? (opcional)",
+      "messagePlaceholder": "Estacionamento, animais, a melhor hora para te ligarmos…",
+      "consent": "Aceito que a Landed guarde esta informação para me contactar sobre o arrendamento da minha casa. Posso pedir que seja apagada a qualquer momento."
+    },
+    "errors": {
+      "name": "Erro: escreve o teu nome completo.",
+      "email": "Erro: escreve um email no formato nome@exemplo.com.",
+      "city": "Erro: escolhe uma cidade.",
+      "address": "Erro: escreve a morada ou, pelo menos, o bairro.",
+      "type": "Erro: escolhe a tipologia.",
+      "consent": "Erro: precisamos do teu consentimento para te contactar.",
+      "rent": "Erro: escreve a renda em número, por exemplo 1200.",
+      "generic": "Não conseguimos enviar o pedido. Tenta novamente daqui a pouco.",
+      "rateLimited": "Enviaste vários pedidos em pouco tempo. Espera uns minutos e tenta de novo."
+    },
+    "submit": "Enviar a um agente",
+    "sending": "A enviar…",
+    "successTitle": "Obrigado. Um agente vai contactar-te.",
+    "successBody": "Costumamos responder num dia útil, no idioma em que escreveste.",
+    "successBack": "Voltar ao início",
+    "nextTitle": "O que acontece a seguir",
+    "next": [
+      "Um agente lê o teu pedido e liga-te ou envia-te um email.",
+      "Combinam uma hora para visitarem a casa juntos.",
+      "O agente regista a casa e a nossa equipa aprova-a."
+    ],
+    "privacyTitle": "Os teus dados",
+    "privacyBody": "Só a equipa da Landed vê este formulário. Não o partilhamos e apagamo-lo se decidires não avançar."
+  },
+  "detail": {
+    "breadcrumb": "Navegação estrutural",
+    "homes": "Casas",
+    "photosFrom": "Fotos da visita · {date}",
+    "seeAll": "Ver as {n} fotos",
+    "photoNote": "Fotos provisórias",
+    "sectionsLabel": "Nesta página",
+    "sections": {
+      "overview": "Resumo",
+      "price": "Preço",
+      "video": "Vídeo",
+      "included": "O que inclui",
+      "neighborhood": "Bairro",
+      "agent": "Agente",
+      "policies": "Antes de te candidatares"
+    },
+    "overviewTitle": "Sobre esta casa",
+    "description": "{type} mobilado de {area} m² em {place}, pronto para estadias de {min} a {max} meses. {agent} visitou-o a {date}: o que vês nas fotos e no vídeo é como está hoje.",
+    "furnished": "Mobilado",
+    "petsYes": "Aceita animais",
+    "petsNo": "Sem animais",
+    "videoTitle": "Vídeo sem cortes",
+    "videoBody": "Um único plano de {minutes} minutos, gravado a {date} por {agent}. Sem música nem edição.",
+    "play": "Ver o vídeo",
+    "includedTitle": "O que inclui",
+    "amenities": {
+      "wifi": "Internet por fibra",
+      "desk": "Secretária e cadeira",
+      "washer": "Máquina de lavar roupa",
+      "dishwasher": "Máquina de lavar loiça",
+      "heating": "Aquecimento",
+      "ac": "Ar condicionado",
+      "linens": "Roupa de cama e toalhas",
+      "kitchen": "Cozinha equipada",
+      "balcony": "Varanda",
+      "elevator": "Elevador"
+    },
+    "neighborhoodTitle": "O bairro",
+    "commuteTo": "Até {place}",
+    "commuteNote": "Tempos estimados em transportes públicos.",
+    "seeGuide": "Abrir o guia de {name}",
+    "agentTitle": "O teu agente",
+    "agentBody": "{name} visitou esta casa e vai fazer a tua visita por vídeo.",
+    "agentLangs": "Fala {langs}",
+    "agentReply": "Costuma responder em até 2 horas úteis",
+    "askAgent": "Perguntar a {name}",
+    "policiesTitle": "Antes de te candidatares",
+    "deposit": "Caução",
+    "depositValue": "{n} meses · {amount}",
+    "cancellation": "Cancelamento",
+    "cancellationValue": "Grátis até 7 dias antes da entrada",
+    "stay": "Duração",
+    "available": "Disponível a partir de",
+    "docsTitle": "Documentos de que vais precisar",
+    "docsBody": "Só o que o proprietário exige, conforme a tua situação. Nunca a nacionalidade, a idade ou a situação familiar.",
+    "situations": {
+      "employed": "Por conta de outrem",
+      "freelance": "Independente",
+      "student": "Estudante"
+    },
+    "docs": {
+      "passport": "Passaporte",
+      "contract": "Contrato de trabalho",
+      "payslips_3": "3 últimos recibos de vencimento",
+      "tax_return": "Última declaração de IRS",
+      "bank_statements_3": "3 últimos extratos bancários",
+      "enrolment": "Matrícula na universidade",
+      "guarantor": "Fiador ou caução extra"
+    },
+    "priceTitle": "Total por mês",
+    "priceDeposit": "Caução (reembolsável)",
+    "ctaVisit": "Marcar visita por vídeo",
+    "ctaApply": "Candidatar-me a esta casa",
+    "ctaAssistant": "Perguntar ao assistente",
+    "priceNote": "Na Landed não se cobra nada. O contrato e os pagamentos são feitos depois, com o nosso parceiro de assinatura.",
+    "similarTitle": "Casas parecidas perto daqui"
+  }
+}

@@ -1,0 +1,69 @@
+import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { propertyUpdateSchema } from "@/lib/server/schemas";
+
+type Ctx = RouteContext<"/api/properties/[id]">;
+
+/** GET /api/properties/:id — full record (address included) for staff and the owner. */
+export const GET = handle(async (_req: Request, ctx: Ctx) => {
+  const { id } = await ctx.params;
+  const { supabase } = await requireUser();
+  const { data, error } = await supabase
+    .from("properties")
+    .select("*, property_categories(category_id), property_images(*), rentals(*)")
+    .eq("id", id)
+    .single();
+  if (error) throw new ApiError(404, "not_found");
+  return json({ data });
+});
+
+/** PATCH /api/properties/:id — agents edit their own; admins edit any and set featured. */
+export const PATCH = handle(async (req: Request, ctx: Ctx) => {
+  assertSameOrigin(req);
+  const { id } = await ctx.params;
+  const { supabase, profile } = await requireUser("agent", "admin");
+  const b = await parseBody(req, propertyUpdateSchema);
+
+  if ((b.featured !== undefined || b.featuredOrder !== undefined) && profile.role !== "admin") {
+    throw new ApiError(403, "forbidden", "Only admins can feature properties");
+  }
+
+  const map: Record<string, string> = {
+    cityId: "city_id", neighborhoodId: "neighborhood_id", ownerId: "owner_id", areaM2: "area_m2",
+    depositMonths: "deposit_months", minMonths: "min_months", maxMonths: "max_months",
+    availableFrom: "available_from", petsAllowed: "pets_allowed", visitedOn: "visited_on",
+    videoUrl: "video_url", featuredOrder: "featured_order",
+  };
+  const patch: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(b)) {
+    if (v === undefined || k === "categoryIds") continue;
+    patch[map[k] ?? k] = v;
+  }
+
+  if (Object.keys(patch).length) {
+    const { error } = await supabase.from("properties").update(patch).eq("id", id);
+    if (error) throw new ApiError(400, "update_failed", error.message);
+  }
+
+  if (b.categoryIds) {
+    await supabase.from("property_categories").delete().eq("property_id", id);
+    if (b.categoryIds.length) {
+      const { error } = await supabase
+        .from("property_categories")
+        .insert(b.categoryIds.map((category_id) => ({ property_id: id, category_id })));
+      if (error) throw new ApiError(400, "categories_failed", error.message);
+    }
+  }
+
+  const { data } = await supabase.from("properties").select("*").eq("id", id).single();
+  return json({ data });
+});
+
+/** DELETE /api/properties/:id — admins only (agents archive instead). */
+export const DELETE = handle(async (req: Request, ctx: Ctx) => {
+  assertSameOrigin(req);
+  const { id } = await ctx.params;
+  const { supabase } = await requireUser("admin");
+  const { error } = await supabase.from("properties").delete().eq("id", id);
+  if (error) throw new ApiError(400, "delete_failed", error.message);
+  return json({ ok: true });
+});

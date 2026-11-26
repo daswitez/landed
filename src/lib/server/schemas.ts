@@ -1,0 +1,129 @@
+import "server-only";
+import { z } from "zod";
+
+const lang = z.enum(["en", "pt", "es"]);
+const localized = z.object({ en: z.string().min(1).max(200), pt: z.string().min(1).max(200), es: z.string().min(1).max(200) });
+const localizedLong = z.object({ en: z.string().max(5000), pt: z.string().max(5000), es: z.string().max(5000) }).partial();
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const optionalText = (max: number) =>
+  z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
+
+/** Public form: owner asks an agent to list their home. */
+export const ownerRequestSchema = z.object({
+  lang: lang.default("en"),
+  website: z.string().optional(), // honeypot
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().email().max(200),
+  phone: optionalText(40),
+  city: z.string().min(1).max(40),
+  address: z.string().trim().min(3).max(300),
+  type: z.enum(["studio", "t1", "t2", "t3"]),
+  furnished: z.enum(["yes", "partly", "no"]).optional(),
+  availableFrom: isoDate.optional().or(z.literal("").transform(() => undefined)),
+  expectedRent: z
+    .string()
+    .regex(/^\d{2,6}$/)
+    .transform(Number)
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
+  message: optionalText(2000),
+  consent: z.literal("yes"),
+});
+
+export const ownerRequestUpdateSchema = z.object({
+  status: z.enum(["new", "contacted", "visit_scheduled", "converted", "declined"]).optional(),
+  assignToMe: z.boolean().optional(),
+  assignedAgentId: z.uuid().nullable().optional(), // admin only
+  agentNotes: z.string().max(5000).optional(),
+});
+
+export const propertyCreateSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(120),
+  cityId: z.string().min(1),
+  neighborhoodId: z.string().min(1).optional(),
+  ownerId: z.uuid().optional(),
+  ownerRequestId: z.uuid().optional(),
+  agentId: z.uuid().optional(), // admin may register on behalf of an agent
+  title: localized,
+  description: localizedLong.default({}),
+  address: z.string().min(3).max(300),
+  lng: z.number().min(-180).max(180),
+  lat: z.number().min(-90).max(90),
+  bedrooms: z.number().int().min(0).max(10),
+  areaM2: z.number().int().positive().optional(),
+  rent: z.number().int().positive(),
+  bills: z.number().int().min(0).default(0),
+  internet: z.number().int().min(0).default(0),
+  depositMonths: z.number().int().min(0).max(6).default(2),
+  minMonths: z.number().int().min(1).max(24).default(3),
+  maxMonths: z.number().int().min(1).max(36).default(12),
+  availableFrom: isoDate.optional(),
+  furnished: z.boolean().default(true),
+  petsAllowed: z.boolean().default(false),
+  visitedOn: isoDate.optional(),
+  videoUrl: z.url().optional(),
+  categoryIds: z.array(z.string()).max(10).default([]),
+  submitForReview: z.boolean().default(true),
+});
+
+export const propertyUpdateSchema = propertyCreateSchema
+  .omit({ slug: true, ownerRequestId: true, agentId: true, submitForReview: true })
+  .partial()
+  .extend({
+    status: z.enum(["draft", "pending_review", "reserved", "archived"]).optional(),
+    // Admin only (enforced again by a database trigger):
+    featured: z.boolean().optional(),
+    featuredOrder: z.number().int().min(0).max(999).nullable().optional(),
+  });
+
+export const reviewSchema = z.object({
+  decision: z.enum(["approve", "reject"]),
+  note: z.string().max(2000).optional(),
+});
+
+export const rentalCreateSchema = z
+  .object({
+    propertyId: z.uuid(),
+    tenantId: z.uuid().optional(),
+    tenantName: z.string().trim().min(2).max(120).optional(),
+    tenantEmail: z.string().trim().email().max(200).optional(),
+    startDate: isoDate,
+    endDate: isoDate.optional(),
+    monthlyRent: z.number().int().positive(),
+  })
+  .refine((r) => r.tenantId || r.tenantName, { message: "tenantId or tenantName is required", path: ["tenantName"] });
+
+export const rentalUpdateSchema = z.object({
+  status: z.enum(["active", "ended", "cancelled"]).optional(),
+  endDate: isoDate.optional(),
+});
+
+export const settingsSchema = z.object({
+  commissionPercent: z.number().min(0).max(100).multipleOf(0.01),
+});
+
+export const roleUpdateSchema = z.object({
+  role: z.enum(["admin", "agent", "tenant", "owner"]).optional(),
+  cityId: z.string().nullable().optional(),
+});
+
+export const signUpSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(200),
+  password: z.string().min(10).max(200),
+  fullName: z.string().trim().min(2).max(120),
+  accountType: z.enum(["tenant", "owner"]).default("tenant"),
+  lang: lang.default("en"),
+});
+
+export const signInSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(200),
+  password: z.string().min(1).max(200),
+});
+
+export const assistantSchema = z.object({
+  lang: lang.default("en"),
+  messages: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(2000) }))
+    .min(1)
+    .max(30),
+});

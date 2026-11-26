@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "title": "Landed — Furnished homes in Lisboa and Porto, before you land",
+    "description": "Medium and long-term furnished rentals for people moving to Portugal. Every home visited by our team, total monthly price, and a real agent who helps you apply from abroad."
+  },
+  "nav": {
+    "home": "Home",
+    "homes": "Homes",
+    "map": "Map search",
+    "neighborhoods": "Neighborhoods",
+    "how": "How it works",
+    "signIn": "Sign in",
+    "language": "Language",
+    "currency": "Show estimates in",
+    "skip": "Skip to content",
+    "owners": "For owners"
+  },
+  "hero": {
+    "cities": [
+      "Lisboa",
+      "Porto",
+      "Madrid · 2027"
+    ],
+    "titleBefore": "Your next home in",
+    "titleAfter": ", before you land.",
+    "aside": "Furnished homes for 3 to 24 months. We visit every one in person, show you the total price and help with the paperwork from wherever you are.",
+    "verified": "Every home visited by Landed",
+    "photoNote": "Placeholder photo"
+  },
+  "search": {
+    "title": "Find your place",
+    "city": "City",
+    "moveIn": "Move-in date",
+    "budget": "Monthly budget (total)",
+    "budgetAny": "Any budget",
+    "budgetUpTo": "Up to {amount}",
+    "commute": "Commute to",
+    "commutePlaceholder": "Your office or university",
+    "submit": "Search homes",
+    "filters": "Quick filters",
+    "chips": [
+      "Furnished",
+      "Pets welcome",
+      "Studio",
+      "1 bedroom",
+      "2+ bedrooms"
+    ]
+  },
+  "stats": [
+    {
+      "value": "350",
+      "label": "homes visited in person by our team"
+    },
+    {
+      "value": "70%",
+      "label": "of our tenants moved here from abroad"
+    },
+    {
+      "value": "2 → 4",
+      "label": "cities: Madrid and Berlin are next"
+    },
+    {
+      "value": "3",
+      "label": "languages, one team that answers"
+    }
+  ],
+  "featured": {
+    "overline": "Selected by our team",
+    "title": "Homes we'd move into ourselves",
+    "body": "Handpicked each week from the homes we visited. The price you see is the total per month.",
+    "all": "All",
+    "seeAll": "See all homes",
+    "empty": "No featured homes in this category yet."
+  },
+  "card": {
+    "visited": "Visited by Landed · {date}",
+    "studio": "Studio",
+    "bedrooms": "{n} bedroom",
+    "bedroomsPlural": "{n} bedrooms",
+    "months": "{min}–{max} months",
+    "perMonth": "/month",
+    "allIncluded": "all included",
+    "estimate": "estimate",
+    "from": "From {date}",
+    "pets": "Pets welcome"
+  },
+  "map": {
+    "overline": "Map search",
+    "title": "Search by what matters: your way to work",
+    "body": "Choose where you'll spend your days. We show the homes that fit your budget and how long the trip takes.",
+    "office": "Where do you go every day?",
+    "maxCommute": "Maximum commute",
+    "minutes": "{n} min",
+    "budget": "Total per month, up to",
+    "zones": "Neighborhoods",
+    "allZones": "All",
+    "results": "{n} homes match",
+    "resultsOne": "1 home matches",
+    "none": "No homes match yet. Try a longer commute or a higher budget.",
+    "commuteLabel": "≈ {n} min by public transport",
+    "estimateNote": "Commute times are estimates by public transport. Prices are the total per month.",
+    "open": "Open full map",
+    "loading": "Loading map…"
+  },
+  "neighborhoods": {
+    "overline": "Neighborhood guide",
+    "title": "Get to know the city before you choose a street",
+    "body": "Real photos, transport, everyday life and the time to the places you care about. No stereotypes.",
+    "typical": "Typical 1-bedroom · {amount}",
+    "explore": "Explore all neighborhoods",
+    "compare": "Compare side by side"
+  },
+  "trust": {
+    "overline": "Why you can trust a home you haven't seen",
+    "title": "Like a local friend who already went to see it",
+    "photo": "Photo from the visit · {date}",
+    "videoTitle": "Uncut video tour",
+    "videoBody": "One continuous take, from the front door to the window. No music, no edits.",
+    "priceTitle": "The total price, upfront",
+    "priceRent": "Rent",
+    "priceBills": "Bills (water, power, gas)",
+    "priceInternet": "Internet",
+    "priceTotal": "Total per month",
+    "agentTitle": "A real person, with name and face",
+    "agentBody": "{name} visited this home and will run your video tour.",
+    "agentLangs": "Speaks {langs}"
+  },
+  "steps": {
+    "overline": "How it works",
+    "title": "From your sofa to your keys in days, not weeks",
+    "items": [
+      {
+        "title": "Search and compare",
+        "body": "Filter by total price, commute and neighborhood."
+      },
+      {
+        "title": "Visit on video",
+        "body": "Pick a time shown in your own time zone."
+      },
+      {
+        "title": "Apply online",
+        "body": "Only the documents your profile needs. It saves as you go."
+      },
+      {
+        "title": "Sign and land",
+        "body": "Sign online and pick up your keys when you arrive."
+      }
+    ]
+  },
+  "assistant": {
+    "overline": "AI assistant · then a real person",
+    "title": "Tell it once. A real agent takes it from there.",
+    "body": "Our assistant asks the right questions in your language and prepares everything. Then your agent books the visit and tells you what's still missing.",
+    "points": [
+      "Collects your dates, budget and situation in your language",
+      "Hands everything to your agent, who books the video visit",
+      "Tells you which documents are still missing, and why"
+    ],
+    "honesty": "The assistant never books, approves or rejects. People do.",
+    "cta": "Start a conversation",
+    "chatTitle": "Landed assistant",
+    "aiTag": "AI",
+    "msgs": [
+      {
+        "from": "ai",
+        "text": "Hi! When would you like to move in, and for how long?"
+      },
+      {
+        "from": "user",
+        "text": "March 1st, for about a year. I work remotely for a company in Mexico."
+      },
+      {
+        "from": "ai",
+        "text": "Got it. With a remote contract you'll need your contract, your last 3 payslips and your passport. Want me to pass this to an agent?"
+      },
+      {
+        "from": "user",
+        "text": "Yes please!"
+      }
+    ],
+    "handoff": "Passed to {name}",
+    "handoffBody": "{name} will confirm a video visit within 2 working hours, in your time.",
+    "checklist": "Your checklist",
+    "docs": [
+      {
+        "label": "Passport",
+        "status": "approved",
+        "statusText": "Ready"
+      },
+      {
+        "label": "Employment contract",
+        "status": "missing",
+        "statusText": "Missing"
+      },
+      {
+        "label": "Last 3 payslips",
+        "status": "missing",
+        "statusText": "Missing"
+      }
+    ],
+    "launcher": "Ask the assistant"
+  },
+  "faq": {
+    "title": "Questions people ask before moving",
+    "body": "Short, honest answers. If something isn't here, your agent will answer it.",
+    "items": [
+      {
+        "q": "Can I really rent without visiting in person?",
+        "a": "Yes. Our team visits every home, dates every photo and records an uncut video. You can also book a live video tour with the agent who was there."
+      },
+      {
+        "q": "What does the monthly price include?",
+        "a": "The price you see is the total: rent, bills and internet. The deposit and cancellation policy are shown on every home before you apply."
+      },
+      {
+        "q": "I don't have a guarantor in Portugal. Can I still apply?",
+        "a": "Yes. Depending on the owner, you can pay an extra deposit month or use an international guarantee service."
+      },
+      {
+        "q": "Which documents will I need?",
+        "a": "It depends on your situation: employed, freelance or student. We only ask for what the owner actually requires, never your nationality, age or family situation."
+      },
+      {
+        "q": "Why do you show prices in my currency?",
+        "a": "To help you plan. You always pay in euros; the conversion is an estimate and can change before you sign."
+      }
+    ],
+    "helpTitle": "Still have a question?",
+    "helpBody": "Write to the team in your language. A person answers, usually the same working day.",
+    "helpCta": "Talk to an agent"
+  },
+  "cta": {
+    "title": "Your next chapter starts before the flight.",
+    "body": "Tell us where you'll work and when you arrive. We'll take it from there.",
+    "primary": "Find your home",
+    "secondary": "Talk to an agent"
+  },
+  "footer": {
+    "tagline": "Furnished homes for people who are moving, not visiting.",
+    "homes": "Homes",
+    "company": "Landed",
+    "help": "Help",
+    "soon": "soon",
+    "links": {
+      "how": "How it works",
+      "owners": "For owners",
+      "careers": "Careers",
+      "faq": "FAQ",
+      "contact": "Contact",
+      "privacy": "Privacy and GDPR",
+      "terms": "Terms"
+    },
+    "rights": "© 2026 Landed · Lisboa, Portugal",
+    "photos": "Placeholder photos from Unsplash",
+    "seaLine": "From the sea you crossed to the street you will call home.",
+    "calcadaNote": "Pattern: «Mar Largo» Portuguese pavement, Rossio, Lisboa",
+    "citiesLabel": "Our streets"
+  },
+  "soon": {
+    "title": "We're building this page",
+    "body": "This section is next on our list.",
+    "back": "Back to home"
+  },
+  "loading": {
+    "label": "Loading",
+    "message": "Getting your next home ready…"
+  },
+  "ownersBand": {
+    "overline": "For owners",
+    "title": "Own a home in Lisboa or Porto?",
+    "body": "Rent it to people who are moving here for months, not nights. An agent visits it with you, we check every tenant, and you always know where things stand.",
+    "cta": "Rent your home with Landed"
+  },
+  "owners": {
+    "overline": "For owners",
+    "title": "Rent your home to people who are moving, not visiting.",
+    "body": "Tell us about your home. An agent will call you, visit it with you and take care of the listing. Nothing is published until you and our team are happy with it.",
+    "photoNote": "Placeholder photo",
+    "stepsTitle": "How it works for owners",
+    "steps": [
+      {
+        "title": "Tell us about your home",
+        "body": "Fill in the form below. It takes about 3 minutes."
+      },
+      {
+        "title": "An agent visits it with you",
+        "body": "They take dated photos and record the uncut video tour."
+      },
+      {
+        "title": "We review and publish",
+        "body": "Our team approves every home before it goes live."
+      },
+      {
+        "title": "Tenants for 3 to 24 months",
+        "body": "We check documents, run video visits and keep you posted."
+      }
+    ],
+    "careTitle": "What we take care of",
+    "care": [
+      "Tenants with checked documents and income",
+      "Video visits in their language and time zone",
+      "Listing in English, Portuguese and Spanish",
+      "One agent you can call, with name and face"
+    ],
+    "feeTitle": "Our fee",
+    "feeBody": "A percentage of the monthly rent, agreed with you before anything is published. No fee until your home is rented.",
+    "formTitle": "Tell us about your home",
+    "formIntro": "Required fields are marked with *. Only our team sees this information.",
+    "sections": {
+      "you": "About you",
+      "home": "About the home"
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "phoneHint": "With country code, e.g. +351 912 345 678",
+      "city": "City",
+      "address": "Address or area",
+      "addressHint": "Street and number, or just the neighborhood if you prefer.",
+      "type": "Type of home",
+      "typeOptions": {
+        "studio": "Studio",
+        "t1": "1 bedroom",
+        "t2": "2 bedrooms",
+        "t3": "3+ bedrooms"
+      },
+      "furnished": "Furnished?",
+      "furnishedOptions": {
+        "yes": "Yes",
+        "partly": "Partly",
+        "no": "No"
+      },
+      "available": "Available from (optional)",
+      "rent": "Expected monthly rent in € (optional)",
+      "rentHint": "Only a reference; your agent will help you set it.",
+      "message": "Anything else? (optional)",
+      "messagePlaceholder": "Parking, pets, the best time to call you…",
+      "consent": "I agree that Landed stores this information to contact me about renting my home. I can ask for it to be deleted at any time."
+    },
+    "errors": {
+      "name": "Error: write your full name.",
+      "email": "Error: enter an email in the format you@example.com.",
+      "city": "Error: choose a city.",
+      "address": "Error: write the address or at least the neighborhood.",
+      "type": "Error: choose the type of home.",
+      "consent": "Error: we need your consent to contact you.",
+      "rent": "Error: write the rent as a number, for example 1200.",
+      "generic": "We couldn't send your request. Please try again in a moment.",
+      "rateLimited": "You've sent several requests in a short time. Please wait a few minutes and try again."
+    },
+    "submit": "Send to an agent",
+    "sending": "Sending…",
+    "successTitle": "Thank you. An agent will contact you.",
+    "successBody": "We usually reply within one working day, in the language you wrote in.",
+    "successBack": "Back to home",
+    "nextTitle": "What happens next",
+    "next": [
+      "An agent reads your request and calls or emails you.",
+      "You agree on a time to visit the home together.",
+      "The agent registers the home and our team approves it."
+    ],
+    "privacyTitle": "Your data",
+    "privacyBody": "Only the Landed team can see this form. We don't share it and we delete it if you decide not to continue."
+  },
+  "detail": {
+    "breadcrumb": "Breadcrumbs",
+    "homes": "Homes",
+    "photosFrom": "Photos from the visit · {date}",
+    "seeAll": "See all {n} photos",
+    "photoNote": "Placeholder photos",
+    "sectionsLabel": "On this page",
+    "sections": {
+      "overview": "Overview",
+      "price": "Price",
+      "video": "Video tour",
+      "included": "What's included",
+      "neighborhood": "Neighborhood",
+      "agent": "Agent",
+      "policies": "Before you apply"
+    },
+    "overviewTitle": "About this home",
+    "description": "A furnished {type} of {area} m² in {place}, ready for stays of {min} to {max} months. {agent} visited it on {date}: what you see in the photos and the video is how it is today.",
+    "furnished": "Furnished",
+    "petsYes": "Pets welcome",
+    "petsNo": "No pets",
+    "videoTitle": "Uncut video tour",
+    "videoBody": "One continuous take of {minutes} minutes, recorded on {date} by {agent}. No music, no edits.",
+    "play": "Play the video tour",
+    "includedTitle": "What's included",
+    "amenities": {
+      "wifi": "Fibre internet",
+      "desk": "Desk and chair",
+      "washer": "Washing machine",
+      "dishwasher": "Dishwasher",
+      "heating": "Heating",
+      "ac": "Air conditioning",
+      "linens": "Bed linen and towels",
+      "kitchen": "Equipped kitchen",
+      "balcony": "Balcony",
+      "elevator": "Lift"
+    },
+    "neighborhoodTitle": "The neighborhood",
+    "commuteTo": "To {place}",
+    "commuteNote": "Estimated times by public transport.",
+    "seeGuide": "Open the {name} guide",
+    "agentTitle": "Your agent",
+    "agentBody": "{name} visited this home and will run your video visit.",
+    "agentLangs": "Speaks {langs}",
+    "agentReply": "Usually replies within 2 working hours",
+    "askAgent": "Ask {name} a question",
+    "policiesTitle": "Before you apply",
+    "deposit": "Deposit",
+    "depositValue": "{n} months · {amount}",
+    "cancellation": "Cancellation",
+    "cancellationValue": "Free up to 7 days before move-in",
+    "stay": "Length of stay",
+    "available": "Available from",
+    "docsTitle": "Documents you'll need",
+    "docsBody": "Only what the owner requires, depending on your situation. Never your nationality, age or family situation.",
+    "situations": {
+      "employed": "Employed",
+      "freelance": "Freelance",
+      "student": "Student"
+    },
+    "docs": {
+      "passport": "Passport",
+      "contract": "Employment contract",
+      "payslips_3": "Last 3 payslips",
+      "tax_return": "Last tax return",
+      "bank_statements_3": "Last 3 bank statements",
+      "enrolment": "University enrolment",
+      "guarantor": "Guarantor or extra deposit"
+    },
+    "priceTitle": "Total per month",
+    "priceDeposit": "Deposit (refundable)",
+    "ctaVisit": "Book a video visit",
+    "ctaApply": "Apply for this home",
+    "ctaAssistant": "Ask the assistant",
+    "priceNote": "Nothing is charged on Landed. The contract and payments happen later, with our signing partner.",
+    "similarTitle": "Similar homes nearby"
+  }
+}

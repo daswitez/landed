@@ -1,26 +1,584 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/components.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Landed tokens exposed to Tailwind utilities (bg-ink, text-brand, rounded-xl…) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
+  --color-line: var(--calcario-200);
+  --color-pedra: var(--pedra-400);
+  --color-azulejo-900: var(--azulejo-900);
+  --color-azulejo-100: var(--azulejo-100);
+  --color-electrico-100: var(--electrico-100);
+  --color-telha: var(--telha-600);
+  --color-telha-100: var(--telha-100);
+  --color-success: var(--success-600);
+  --color-success-100: var(--success-100);
+  --color-glass: var(--glass);
+  --font-sans: var(--font-manrope), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --shadow-card: 0 1px 2px rgba(27, 29, 31, 0.05), 0 6px 20px rgba(27, 29, 31, 0.06);
+  --shadow-float: 0 14px 44px rgba(27, 29, 31, 0.16);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.container-ld {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+
+/* Fraunces only for city and neighborhood names */
+.place-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* ---------- Field errors: only after the user has interacted (:user-invalid) ---------- */
+.ld-field__error {
+  display: none;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font: 500 13px/19px var(--font-sans);
+  color: var(--danger-600);
+}
+.ld-field__error svg {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+:is(.ld-field__control:user-invalid, .ld-field__control[aria-invalid="true"]) {
+  border-color: var(--danger-600);
+  background: var(--surface);
+}
+.ld-field:has(:user-invalid) > .ld-field__error,
+.ld-choices:has(:user-invalid) > .ld-field__error {
+  display: flex;
+}
+.ld-choices:has(:user-invalid) .ld-chip {
+  border-color: var(--danger-600);
+}
+/* Same rules for browsers without :user-invalid (the hook sets aria-invalid) */
+.ld-field:has([aria-invalid="true"]) > .ld-field__error,
+.ld-choices:has([aria-invalid="true"]) > .ld-field__error {
+  display: flex;
+}
+
+/* ---------- Footer: calçada portuguesa «Mar Largo» (Rossio) ---------- */
+/* Black basalt and white limestone waves: the sea you crossed, now the pavement you walk on.
+   Same two stones the design system is named after (basalto-900, cal-50). */
+.ld-calcada {
+  background-color: var(--cal-50);
+  background-image:
+    /* stone joints: tiny gaps between the hand-laid cubes */
+    radial-gradient(circle, transparent 1.4px, rgb(143 135 122 / 0.22) 1.9px, transparent 2.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath fill='%231b1d1f' d='M0 20Q60-16 120 20T240 20L240 60Q180 96 120 60T0 60Z'/%3E%3C/svg%3E");
+  background-size: 7px 7px, 240px 80px;
+}
+@media (forced-colors: active) {
+  .ld-calcada {
+    background-image: none;
+  }
+}
+
+/* Lisbon street-name plaque: white tile, blue double frame, blue lettering */
+.ld-placa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 22px;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--azulejo-600);
+  box-shadow:
+    inset 0 0 0 2px var(--azulejo-600),
+    inset 0 0 0 5px var(--white),
+    inset 0 0 0 6px var(--azulejo-600),
+    var(--shadow-card);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+a.ld-placa:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 2px var(--azulejo-600),
+    inset 0 0 0 5px var(--white),
+    inset 0 0 0 6px var(--azulejo-600),
+    var(--shadow-float);
+}
+.ld-placa--soon {
+  color: var(--pedra-600);
+  box-shadow:
+    inset 0 0 0 2px var(--pedra-400),
+    inset 0 0 0 5px var(--white),
+    inset 0 0 0 6px var(--pedra-400);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-placa {
+    transition: none;
+  }
+}
+
+/* ---------- Breadcrumbs ---------- */
+.ld-breadcrumbs > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 13px/18px var(--font-sans);
+}
+.ld-breadcrumbs > ol > li + li::before {
+  content: "›" / "";
+  margin-inline-end: 8px;
+  color: var(--pedra-400);
+}
+.ld-breadcrumbs a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--calcario-200);
+  text-underline-offset: 3px;
+}
+.ld-breadcrumbs a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.ld-breadcrumbs a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- In-page section nav (scrollspy) ---------- */
+.ld-section-nav {
+  scroll-target-group: auto;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
+  overflow-x: auto;
+}
+.ld-section-nav a {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font: 500 13px/16px var(--font-sans);
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ld-section-nav a:hover {
+  color: var(--ink);
+}
+.ld-section-nav a:is(:target-current, .target-current) {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+/* Sections land below the sticky nav */
+.ld-anchor {
+  scroll-margin-top: 96px;
+}
+
+/* Chip that wraps a checkbox/radio: same look as aria-pressed */
+.ld-chip--check:has(input:checked) {
+  background: var(--azulejo-100);
+  border-color: var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+}
+.ld-chip--check:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Range slider (native input, branded track/thumb) ---------- */
+.ld-range {
+  --slider-track-size: 6px;
+  --slider-thumb-size: 22px;
+  --slider-track-color: var(--calcario-200);
+  --slider-fill-color: var(--ink);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ld-range:dir(rtl) {
+  --slider-direction: to left;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  .ld-range {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+.ld-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+.ld-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: var(--shadow-card);
+}
+.ld-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-track-color);
+}
+.ld-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-fill-color);
+}
+.ld-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.ld-range:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* ---------- Select: branded picker where supported, OS picker elsewhere ---------- */
+select.ld-field__control {
+  padding-inline-end: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b1d1f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+}
+@supports (appearance: base-select) {
+  select.ld-field__control,
+  select.ld-field__control::picker(select) {
+    appearance: base-select;
+  }
+  select.ld-field__control {
+    background-image: none;
+    padding-inline-end: var(--space-4);
+  }
+  select.ld-field__control::picker-icon {
+    color: var(--ink);
+  }
+  select.ld-field__control::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--calcario-200);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-float);
+    font: 400 15px/20px var(--font-sans);
+  }
+  select.ld-field__control option {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  select.ld-field__control option:hover,
+  select.ld-field__control option:focus-visible {
+    background: var(--surface-sunk);
+  }
+  select.ld-field__control option::checkmark {
+    color: var(--brand);
+  }
+}
+
+/* ---------- Accordion (FAQ) on native details ---------- */
+.ld-accordion details {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.ld-accordion summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px;
+  font: 500 19px/26px var(--font-sans);
+  cursor: pointer;
+}
+.ld-accordion summary::before {
+  content: "";
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+.ld-accordion summary:dir(rtl)::before {
+  rotate: 90deg;
+}
+.ld-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+.ld-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.ld-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ld-accordion summary::before {
+    transition: rotate 0.2s;
+  }
+  /* Longhands only: the CSS minifier reorders a `transition` shorthand after
+     `transition-behavior`, which would reset allow-discrete. */
+  .ld-accordion details::details-content {
+    transition-property: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ---------- Page loader ---------- */
+.ld-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-8);
+  background: var(--bg);
+  color: var(--ink);
+  animation: ld-fade-in 0.4s ease-out both;
+  /* Avoids a flash on very fast navigations */
+  animation-delay: 120ms;
+}
+.ld-loader__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 144px;
+  block-size: 144px;
+}
+/* One azulejo tile, masked into a rounded square */
+.ld-loader__tile {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--azulejo-100);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231d4e9e' stroke-width='1.5'%3E%3Cpath d='M0 24a24 24 0 0 0 24-24M24 48a24 24 0 0 1 24-24M24 0a24 24 0 0 0 24 24M0 24a24 24 0 0 1 24 24'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  box-shadow: var(--shadow-card);
+}
+.ld-loader__mark::after {
+  content: "";
+  position: absolute;
+  inline-size: 72px;
+  block-size: 72px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Spinner on the native indeterminate <progress> */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 3s ease-in-out infinite;
+}
+progress.ld-spinner:indeterminate::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+progress.ld-spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+progress.ld-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+progress.ld-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --size: 44px;
+  --thickness: 3px;
+  --spinner-color: var(--brand);
+  --track-color: var(--calcario-200);
+  --spinner-duration: 1.5s;
+  --_used-spinner-duration: var(--spinner-duration);
+  position: relative;
+  z-index: 1;
+  inline-size: var(--size);
+  block-size: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(from var(--_from), var(--spinner-color) calc(var(--_to) - var(--_from)), transparent 0)
+    var(--track-color);
+  animation: progress-spin var(--_used-spinner-duration) linear infinite var(--progress-dash-animation, );
+}
+@supports (background-clip: border-area) {
+  progress.ld-spinner:indeterminate {
+    background-clip: border-area;
+    background-origin: border-box;
+    border: var(--thickness) solid transparent;
+  }
+}
+@supports not (background-clip: border-area) {
+  progress.ld-spinner:indeterminate {
+    --clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(farthest-side, transparent var(--clip-boundary), black var(--clip-boundary));
+    border: 0;
+  }
+}
+@media (forced-colors: active) {
+  progress.ld-spinner:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  progress.ld-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+  .ld-loader {
+    animation: none;
+  }
+}
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 3deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 358deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 363deg;
+  }
+}
+@keyframes ld-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Price pins on the map */
+.ld-pin {
+  font: 700 13px/16px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 6px 10px;
+  box-shadow: var(--shadow-card);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.ld-pin[data-active="true"] {
+  background: var(--ink);
+  color: var(--white);
+  transform: scale(1.08);
+}
+.ld-pin[data-dim="true"] {
+  opacity: 0.35;
+}
+.ld-office-pin {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--white);
+  box-shadow: 0 0 0 6px rgba(29, 78, 158, 0.18), var(--shadow-float);
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

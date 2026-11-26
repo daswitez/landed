@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "title": "Landed — Pisos amueblados en Lisboa y Oporto, antes de aterrizar",
+    "description": "Alquiler amueblado de media y larga estancia para quien se muda a Portugal. Cada piso visitado por nuestro equipo, precio mensual total y un agente real que te ayuda a aplicar desde donde estés."
+  },
+  "nav": {
+    "home": "Inicio",
+    "homes": "Pisos",
+    "map": "Buscar en el mapa",
+    "neighborhoods": "Barrios",
+    "how": "Cómo funciona",
+    "signIn": "Entrar",
+    "language": "Idioma",
+    "currency": "Ver estimaciones en",
+    "skip": "Saltar al contenido",
+    "owners": "Para propietarios"
+  },
+  "hero": {
+    "cities": [
+      "Lisboa",
+      "Oporto",
+      "Madrid · 2027"
+    ],
+    "titleBefore": "Tu próxima casa en",
+    "titleAfter": ", antes de aterrizar.",
+    "aside": "Pisos amueblados de 3 a 24 meses. Visitamos cada uno en persona, te mostramos el precio total y te ayudamos con los papeles, estés donde estés.",
+    "verified": "Cada piso visitado por Landed",
+    "photoNote": "Foto provisional"
+  },
+  "search": {
+    "title": "Encuentra tu lugar",
+    "city": "Ciudad",
+    "moveIn": "Fecha de entrada",
+    "budget": "Presupuesto al mes (total)",
+    "budgetAny": "Cualquier presupuesto",
+    "budgetUpTo": "Hasta {amount}",
+    "commute": "Trayecto hasta",
+    "commutePlaceholder": "Tu oficina o universidad",
+    "submit": "Buscar pisos",
+    "filters": "Filtros rápidos",
+    "chips": [
+      "Amueblado",
+      "Aceptan mascotas",
+      "Estudio",
+      "1 habitación",
+      "2 o más habitaciones"
+    ]
+  },
+  "stats": [
+    {
+      "value": "350",
+      "label": "pisos visitados en persona por el equipo"
+    },
+    {
+      "value": "70%",
+      "label": "de nuestros inquilinos llegó de otro país"
+    },
+    {
+      "value": "2 → 4",
+      "label": "ciudades: Madrid y Berlín son las próximas"
+    },
+    {
+      "value": "3",
+      "label": "idiomas, un equipo que responde"
+    }
+  ],
+  "featured": {
+    "overline": "Elegidos por el equipo",
+    "title": "Pisos a los que nos mudaríamos nosotros",
+    "body": "Seleccionados cada semana entre los pisos que visitamos. El precio que ves es el total al mes.",
+    "all": "Todos",
+    "seeAll": "Ver todos los pisos",
+    "empty": "Todavía no hay pisos destacados en esta categoría."
+  },
+  "card": {
+    "visited": "Visitado por Landed · {date}",
+    "studio": "Estudio",
+    "bedrooms": "{n} habitación",
+    "bedroomsPlural": "{n} habitaciones",
+    "months": "{min}–{max} meses",
+    "perMonth": "/mes",
+    "allIncluded": "todo incluido",
+    "estimate": "estimación",
+    "from": "Desde el {date}",
+    "pets": "Aceptan mascotas"
+  },
+  "map": {
+    "overline": "Buscar en el mapa",
+    "title": "Busca por lo que importa: tu camino al trabajo",
+    "body": "Elige dónde vas a pasar tus días. Te mostramos los pisos que entran en tu presupuesto y cuánto tardas en llegar.",
+    "office": "¿Adónde vas cada día?",
+    "maxCommute": "Trayecto máximo",
+    "minutes": "{n} min",
+    "budget": "Total al mes, hasta",
+    "zones": "Barrios",
+    "allZones": "Todos",
+    "results": "{n} pisos encajan",
+    "resultsOne": "1 piso encaja",
+    "none": "Todavía no encaja ningún piso. Prueba con un trayecto más largo o un presupuesto más alto.",
+    "commuteLabel": "≈ {n} min en transporte público",
+    "estimateNote": "Los tiempos son estimaciones en transporte público. Los precios son el total al mes.",
+    "open": "Abrir el mapa completo",
+    "loading": "Cargando el mapa…"
+  },
+  "neighborhoods": {
+    "overline": "Guía de barrios",
+    "title": "Conoce la ciudad antes de elegir la calle",
+    "body": "Fotos reales, transporte, vida diaria y el tiempo a los lugares que te importan. Sin estereotipos.",
+    "typical": "1 habitación típico · {amount}",
+    "explore": "Explorar todos los barrios",
+    "compare": "Comparar lado a lado"
+  },
+  "trust": {
+    "overline": "Por qué puedes confiar en un piso que no viste",
+    "title": "Como un amigo local que ya fue a verlo",
+    "photo": "Foto de la visita · {date}",
+    "videoTitle": "Video sin cortes",
+    "videoBody": "Una sola toma, de la puerta a la ventana. Sin música ni edición.",
+    "priceTitle": "El precio total, desde el principio",
+    "priceRent": "Alquiler",
+    "priceBills": "Gastos (agua, luz, gas)",
+    "priceInternet": "Internet",
+    "priceTotal": "Total al mes",
+    "agentTitle": "Una persona real, con nombre y cara",
+    "agentBody": "{name} visitó este piso y hará tu visita por video.",
+    "agentLangs": "Habla {langs}"
+  },
+  "steps": {
+    "overline": "Cómo funciona",
+    "title": "De tu sofá a tus llaves en días, no en semanas",
+    "items": [
+      {
+        "title": "Busca y compara",
+        "body": "Filtra por precio total, trayecto y barrio."
+      },
+      {
+        "title": "Visita por video",
+        "body": "Elige un horario que se muestra en tu zona horaria."
+      },
+      {
+        "title": "Aplica online",
+        "body": "Solo los documentos que tu perfil necesita. Se guarda solo."
+      },
+      {
+        "title": "Firma y aterriza",
+        "body": "Firma online y recoge tus llaves al llegar."
+      }
+    ]
+  },
+  "assistant": {
+    "overline": "Asistente con IA · después, una persona real",
+    "title": "Cuéntalo una vez. Un agente real se encarga del resto.",
+    "body": "Nuestro asistente hace las preguntas correctas en tu idioma y prepara todo. Después, tu agente agenda la visita y te dice qué te falta.",
+    "points": [
+      "Recoge tus fechas, presupuesto y situación en tu idioma",
+      "Le pasa todo a tu agente, que agenda la visita por video",
+      "Te dice qué documentos te faltan, y por qué"
+    ],
+    "honesty": "El asistente nunca agenda, aprueba ni rechaza. Eso lo hacen personas.",
+    "cta": "Empezar una conversación",
+    "chatTitle": "Asistente de Landed",
+    "aiTag": "IA",
+    "msgs": [
+      {
+        "from": "ai",
+        "text": "¡Hola! ¿Cuándo te gustaría entrar y por cuánto tiempo?"
+      },
+      {
+        "from": "user",
+        "text": "El 1 de marzo, más o menos por un año. Trabajo en remoto para una empresa de México."
+      },
+      {
+        "from": "ai",
+        "text": "Entendido. Con contrato en remoto vas a necesitar tu contrato, tus 3 últimas nóminas y tu pasaporte. ¿Se lo paso a un agente?"
+      },
+      {
+        "from": "user",
+        "text": "¡Sí, por favor!"
+      }
+    ],
+    "handoff": "Se lo pasamos a {name}",
+    "handoffBody": "{name} confirma una visita por video en menos de 2 horas hábiles, en tu hora.",
+    "checklist": "Tu lista",
+    "docs": [
+      {
+        "label": "Pasaporte",
+        "status": "approved",
+        "statusText": "Listo"
+      },
+      {
+        "label": "Contrato de trabajo",
+        "status": "missing",
+        "statusText": "Falta"
+      },
+      {
+        "label": "3 últimas nóminas",
+        "status": "missing",
+        "statusText": "Falta"
+      }
+    ],
+    "launcher": "Preguntar al asistente"
+  },
+  "faq": {
+    "title": "Lo que la gente pregunta antes de mudarse",
+    "body": "Respuestas cortas y honestas. Si algo no está aquí, tu agente te lo responde.",
+    "items": [
+      {
+        "q": "¿De verdad puedo alquilar sin visitar en persona?",
+        "a": "Sí. Nuestro equipo visita cada piso, pone fecha a cada foto y graba un video sin cortes. También puedes agendar una visita en vivo por video con el agente que estuvo ahí."
+      },
+      {
+        "q": "¿Qué incluye el precio mensual?",
+        "a": "El precio que ves es el total: alquiler, gastos e internet. El depósito y la política de cancelación aparecen en cada piso antes de aplicar."
+      },
+      {
+        "q": "No tengo garante en Portugal. ¿Puedo aplicar igual?",
+        "a": "Sí. Según el propietario, puedes dejar un mes más de depósito o usar un servicio de garantía internacional."
+      },
+      {
+        "q": "¿Qué documentos voy a necesitar?",
+        "a": "Depende de tu situación: con contrato, por tu cuenta o estudiante. Solo pedimos lo que el propietario exige de verdad, nunca tu nacionalidad, edad o situación familiar."
+      },
+      {
+        "q": "¿Por qué muestran los precios en mi moneda?",
+        "a": "Para ayudarte a planificar. Siempre pagas en euros; la conversión es una estimación y puede cambiar antes de firmar."
+      }
+    ],
+    "helpTitle": "¿Te queda alguna duda?",
+    "helpBody": "Escribe al equipo en tu idioma. Te responde una persona, normalmente el mismo día hábil.",
+    "helpCta": "Hablar con un agente"
+  },
+  "cta": {
+    "title": "Tu próximo capítulo empieza antes del vuelo.",
+    "body": "Cuéntanos dónde vas a trabajar y cuándo llegas. Nosotros nos encargamos del resto.",
+    "primary": "Encontrar tu casa",
+    "secondary": "Hablar con un agente"
+  },
+  "footer": {
+    "tagline": "Pisos amueblados para quien se muda, no para quien está de visita.",
+    "homes": "Pisos",
+    "company": "Landed",
+    "help": "Ayuda",
+    "soon": "pronto",
+    "links": {
+      "how": "Cómo funciona",
+      "owners": "Para propietarios",
+      "careers": "Trabaja con nosotros",
+      "faq": "Preguntas frecuentes",
+      "contact": "Contacto",
+      "privacy": "Privacidad y RGPD",
+      "terms": "Términos"
+    },
+    "rights": "© 2026 Landed · Lisboa, Portugal",
+    "photos": "Fotos provisionales de Unsplash",
+    "seaLine": "Del mar que cruzaste a la calle que vas a llamar casa.",
+    "calcadaNote": "Patrón: calçada portuguesa «Mar Largo», Rossio, Lisboa",
+    "citiesLabel": "Nuestras calles"
+  },
+  "soon": {
+    "title": "Estamos construyendo esta página",
+    "body": "Esta sección es la siguiente de la lista.",
+    "back": "Volver al inicio"
+  },
+  "loading": {
+    "label": "Cargando",
+    "message": "Preparando tu próxima casa…"
+  },
+  "ownersBand": {
+    "overline": "Para propietarios",
+    "title": "¿Tienes un piso en Lisboa u Oporto?",
+    "body": "Alquílalo a gente que se muda por meses, no por noches. Un agente lo visita contigo, revisamos a cada inquilino y siempre sabes en qué punto está todo.",
+    "cta": "Alquila con Landed"
+  },
+  "owners": {
+    "overline": "Para propietarios",
+    "title": "Alquila tu piso a quien se muda, no a quien está de visita.",
+    "body": "Cuéntanos sobre tu piso. Un agente te llama, lo visita contigo y se encarga del anuncio. No se publica nada hasta que tú y nuestro equipo estéis conformes.",
+    "photoNote": "Foto provisional",
+    "stepsTitle": "Cómo funciona para propietarios",
+    "steps": [
+      {
+        "title": "Cuéntanos sobre tu piso",
+        "body": "Completa el formulario de abajo. Lleva unos 3 minutos."
+      },
+      {
+        "title": "Un agente lo visita contigo",
+        "body": "Toma fotos con fecha y graba el video sin cortes."
+      },
+      {
+        "title": "Lo revisamos y publicamos",
+        "body": "Nuestro equipo aprueba cada piso antes de publicarlo."
+      },
+      {
+        "title": "Inquilinos de 3 a 24 meses",
+        "body": "Revisamos documentos, hacemos las visitas por video y te mantenemos al día."
+      }
+    ],
+    "careTitle": "De qué nos encargamos",
+    "care": [
+      "Inquilinos con documentos e ingresos revisados",
+      "Visitas por video en su idioma y zona horaria",
+      "Anuncio en inglés, portugués y español",
+      "Un agente al que puedes llamar, con nombre y cara"
+    ],
+    "feeTitle": "Nuestra comisión",
+    "feeBody": "Un porcentaje del alquiler mensual, acordado contigo antes de publicar. No pagas nada hasta que el piso esté alquilado.",
+    "formTitle": "Cuéntanos sobre tu piso",
+    "formIntro": "Los campos obligatorios llevan *. Solo nuestro equipo ve esta información.",
+    "sections": {
+      "you": "Sobre ti",
+      "home": "Sobre el piso"
+    },
+    "fields": {
+      "name": "Nombre completo",
+      "email": "Email",
+      "phone": "Teléfono (opcional)",
+      "phoneHint": "Con prefijo de país, p. ej. +351 912 345 678",
+      "city": "Ciudad",
+      "address": "Dirección o zona",
+      "addressHint": "Calle y número, o solo el barrio si lo prefieres.",
+      "type": "Tipo de piso",
+      "typeOptions": {
+        "studio": "Estudio",
+        "t1": "1 habitación",
+        "t2": "2 habitaciones",
+        "t3": "3 o más"
+      },
+      "furnished": "¿Amueblado?",
+      "furnishedOptions": {
+        "yes": "Sí",
+        "partly": "En parte",
+        "no": "No"
+      },
+      "available": "Disponible desde (opcional)",
+      "rent": "Alquiler mensual esperado en € (opcional)",
+      "rentHint": "Es solo una referencia; tu agente te ayuda a fijarlo.",
+      "message": "¿Algo más? (opcional)",
+      "messagePlaceholder": "Aparcamiento, mascotas, la mejor hora para llamarte…",
+      "consent": "Acepto que Landed guarde esta información para contactarme sobre el alquiler de mi piso. Puedo pedir que se borre en cualquier momento."
+    },
+    "errors": {
+      "name": "Error: escribe tu nombre completo.",
+      "email": "Error: escribe un email con el formato tu@ejemplo.com.",
+      "city": "Error: elige una ciudad.",
+      "address": "Error: escribe la dirección o, al menos, el barrio.",
+      "type": "Error: elige el tipo de piso.",
+      "consent": "Error: necesitamos tu consentimiento para contactarte.",
+      "rent": "Error: escribe el alquiler como número, por ejemplo 1200.",
+      "generic": "No pudimos enviar tu solicitud. Vuelve a intentarlo en un momento.",
+      "rateLimited": "Enviaste varias solicitudes en poco tiempo. Espera unos minutos y vuelve a intentarlo."
+    },
+    "submit": "Enviar a un agente",
+    "sending": "Enviando…",
+    "successTitle": "Gracias. Un agente se pondrá en contacto contigo.",
+    "successBody": "Solemos responder en un día hábil, en el idioma en el que escribiste.",
+    "successBack": "Volver al inicio",
+    "nextTitle": "Qué pasa después",
+    "next": [
+      "Un agente lee tu solicitud y te llama o te escribe.",
+      "Acordáis una hora para visitar el piso juntos.",
+      "El agente registra el piso y nuestro equipo lo aprueba."
+    ],
+    "privacyTitle": "Tus datos",
+    "privacyBody": "Solo el equipo de Landed ve este formulario. No lo compartimos y lo borramos si decides no seguir."
+  },
+  "detail": {
+    "breadcrumb": "Ruta de navegación",
+    "homes": "Pisos",
+    "photosFrom": "Fotos de la visita · {date}",
+    "seeAll": "Ver las {n} fotos",
+    "photoNote": "Fotos provisionales",
+    "sectionsLabel": "En esta página",
+    "sections": {
+      "overview": "Resumen",
+      "price": "Precio",
+      "video": "Video",
+      "included": "Qué incluye",
+      "neighborhood": "Barrio",
+      "agent": "Agente",
+      "policies": "Antes de aplicar"
+    },
+    "overviewTitle": "Sobre este piso",
+    "description": "{type} amueblado de {area} m² en {place}, listo para estancias de {min} a {max} meses. {agent} lo visitó el {date}: lo que ves en las fotos y el video es como está hoy.",
+    "furnished": "Amueblado",
+    "petsYes": "Aceptan mascotas",
+    "petsNo": "Sin mascotas",
+    "videoTitle": "Video sin cortes",
+    "videoBody": "Una sola toma de {minutes} minutos, grabada el {date} por {agent}. Sin música ni edición.",
+    "play": "Ver el video",
+    "includedTitle": "Qué incluye",
+    "amenities": {
+      "wifi": "Internet por fibra",
+      "desk": "Escritorio y silla",
+      "washer": "Lavadora",
+      "dishwasher": "Lavavajillas",
+      "heating": "Calefacción",
+      "ac": "Aire acondicionado",
+      "linens": "Ropa de cama y toallas",
+      "kitchen": "Cocina equipada",
+      "balcony": "Balcón",
+      "elevator": "Ascensor"
+    },
+    "neighborhoodTitle": "El barrio",
+    "commuteTo": "A {place}",
+    "commuteNote": "Tiempos estimados en transporte público.",
+    "seeGuide": "Abrir la guía de {name}",
+    "agentTitle": "Tu agente",
+    "agentBody": "{name} visitó este piso y hará tu visita por video.",
+    "agentLangs": "Habla {langs}",
+    "agentReply": "Suele responder en menos de 2 horas hábiles",
+    "askAgent": "Preguntarle a {name}",
+    "policiesTitle": "Antes de aplicar",
+    "deposit": "Depósito",
+    "depositValue": "{n} meses · {amount}",
+    "cancellation": "Cancelación",
+    "cancellationValue": "Gratis hasta 7 días antes de entrar",
+    "stay": "Duración",
+    "available": "Disponible desde",
+    "docsTitle": "Documentos que vas a necesitar",
+    "docsBody": "Solo lo que el propietario exige, según tu situación. Nunca tu nacionalidad, edad ni situación familiar.",
+    "situations": {
+      "employed": "Con contrato",
+      "freelance": "Por tu cuenta",
+      "student": "Estudiante"
+    },
+    "docs": {
+      "passport": "Pasaporte",
+      "contract": "Contrato de trabajo",
+      "payslips_3": "3 últimas nóminas",
+      "tax_return": "Última declaración de la renta",
+      "bank_statements_3": "3 últimos extractos bancarios",
+      "enrolment": "Matrícula de la universidad",
+      "guarantor": "Garante o depósito extra"
+    },
+    "priceTitle": "Total al mes",
+    "priceDeposit": "Depósito (reembolsable)",
+    "ctaVisit": "Agendar visita por video",
+    "ctaApply": "Aplicar a este piso",
+    "ctaAssistant": "Preguntar al asistente",
+    "priceNote": "En Landed no se cobra nada. El contrato y los pagos se hacen después, con nuestro socio de firma.",
+    "similarTitle": "Pisos parecidos cerca"
+  }
+}
