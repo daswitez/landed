@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { ApiError, assertSameOrigin, forbidDemo, handle, json, parseBody, requireUser } from "@/lib/server/api";
 import { env, isServiceRoleConfigured } from "@/lib/server/env";
 import { sendEmail } from "@/lib/server/email";
 import { agentInvite } from "@/lib/server/email-templates";
@@ -22,6 +22,7 @@ const inviteSchema = z.object({
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
   const { profile } = await requireUser("admin");
+  forbidDemo(profile);
   if (!isServiceRoleConfigured()) throw new ApiError(503, "not_configured");
   const b = await parseBody(req, inviteSchema);
   const db = supabaseAdmin();

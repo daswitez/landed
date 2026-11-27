@@ -33,7 +33,7 @@ export function SiteHeader({
   const links: { key: NavKey; href: string; label: string }[] = [
     { key: "home", href: home, label: nav.home },
     { key: "homes", href: `/${lang}/apartments`, label: nav.homes },
-    { key: "neighborhoods", href: `/${lang}/apartments#barrios`, label: nav.neighborhoods },
+    { key: "neighborhoods", href: `/${lang}/neighborhoods`, label: nav.neighborhoods },
     { key: "owners", href: `/${lang}/owners`, label: nav.owners },
   ];
 

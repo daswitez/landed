@@ -17,6 +17,10 @@ export const env = {
   // Optional: real emails through Resend. Without a key, emails are logged as "simulated" in the panel.
   resendApiKey: process.env.RESEND_API_KEY ?? "",
   emailFrom: process.env.EMAIL_FROM ?? "Landed <onboarding@resend.dev>",
+  // Shared password of the demo accounts (created by scripts/seed-demo.mjs). Never sent to the browser.
+  demoPassword: process.env.DEMO_PASSWORD ?? "",
+  // Shared secret for scheduled jobs (Vercel Cron sends it as "Authorization: Bearer …")
+  cronSecret: process.env.CRON_SECRET ?? "",
 };
 
 export const isSupabaseConfigured = () => Boolean(env.supabaseUrl && env.supabaseAnonKey);

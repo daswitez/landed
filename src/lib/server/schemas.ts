@@ -66,8 +66,15 @@ export const propertyCreateSchema = z.object({
   submitForReview: z.boolean().default(true),
 });
 
-export const propertyUpdateSchema = propertyCreateSchema
-  .omit({ slug: true, ownerRequestId: true, agentId: true, submitForReview: true })
+// Edits are partial: drop every .default() first, or a PATCH that only changes the status would
+// reset bills, internet, stay length, pets, categories and descriptions to their defaults.
+const createFields = propertyCreateSchema.omit({ slug: true, ownerRequestId: true, agentId: true, submitForReview: true }).shape;
+const withoutDefaults = Object.fromEntries(
+  Object.entries(createFields).map(([k, v]) => [k, v instanceof z.ZodDefault ? v.unwrap() : v]),
+) as { [K in keyof typeof createFields]: (typeof createFields)[K] extends z.ZodDefault<infer T> ? T : (typeof createFields)[K] };
+
+export const propertyUpdateSchema = z
+  .object(withoutDefaults)
   .partial()
   .extend({
     status: z.enum(["draft", "pending_review", "reserved", "archived"]).optional(),
@@ -164,11 +171,13 @@ export const resetPasswordSchema = z.object({
 export const assistantSchema = z.object({
   lang: lang.default("en"),
   messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(2000) }))
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) }))
     .min(1)
-    .max(30),
+    .max(40),
   // The page the chat was opened from (a listing), so "this flat" makes sense
   context: z.object({ slug: z.string().trim().max(160).regex(/^[a-z0-9-]+$/).optional() }).optional(),
+  // Homes already shown as cards earlier in this chat (the model only sees text, not those cards)
+  shown: z.array(z.string().trim().max(160).regex(/^[a-z0-9-]+$/)).max(12).optional(),
 });
 
 /** Public: a person asks about a home (visit, apply, question) or writes to us (contact). */
@@ -195,6 +204,9 @@ export const leadUpdateSchema = z.object({
   assignedAgentId: z.uuid().nullable().optional(), // admin only
   agentNotes: z.string().max(5000).optional(),
   documentsReceived: z.array(z.string().regex(/^[a-z0-9_]+$/).max(40)).max(20).optional(),
+  // Follow-up: when to act next and what (null clears it)
+  nextActionAt: z.iso.datetime({ offset: true }).nullable().optional(),
+  nextActionNote: z.string().trim().max(300).nullable().optional(),
 });
 
 /** Staff book a video visit (from a request or for anyone). */
@@ -214,6 +226,36 @@ export const visitCreateSchema = z.object({
 export const visitUpdateSchema = z.object({
   status: z.enum(["scheduled", "done", "cancelled", "no_show"]).optional(),
   notes: z.string().max(2000).optional(),
+  // Reschedule: new start (the person gets an updated invite)
+  startsAt: z.iso.datetime({ offset: true }).optional(),
+});
+
+/** Public self-booking from a home page (or the assistant) into a free slot. */
+export const selfBookSchema = z.object({
+  lang: lang.default("en"),
+  website: z.string().optional(), // honeypot
+  slug: z.string().trim().max(160).regex(/^[a-z0-9-]+$/),
+  startsAt: z.iso.datetime({ offset: true }),
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().email().max(200),
+  phone: z.string().trim().max(40).optional(),
+  timeZone: z.string().max(64).optional(),
+  notes: z.string().trim().max(1000).optional(),
+  consent: z.literal(true),
+});
+
+/** Weekly hours of an agent (Lisbon time). */
+export const availabilitySchema = z.object({
+  agentId: z.uuid().optional(), // admins may edit someone else's
+  windows: z
+    .array(z.object({ weekday: z.number().int().min(0).max(6), start: z.string().regex(/^\d{2}:\d{2}$/), end: z.string().regex(/^\d{2}:\d{2}$/) }))
+    .max(40),
+});
+
+/** Agent follow-up on a request: next step, or a reply email written from a template. */
+export const leadReplySchema = z.object({
+  subject: z.string().trim().min(2).max(160),
+  body: z.string().trim().min(5).max(5000),
 });
 
 export const userUpdateSchema = z.object({

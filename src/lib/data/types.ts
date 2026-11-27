@@ -67,6 +67,8 @@ export interface Apartment {
   imageAlt: Localized;
   /** All photos, cover first (from Supabase Storage). */
   images?: Photo[];
+  /** Unedited video of the visit (YouTube, Vimeo or a video file). */
+  videoUrl?: string;
 }
 
 export interface Photo {

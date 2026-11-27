@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, KeyRound, Pencil, Star, Undo2 } from "lucide-react";
+import { Archive, ArchiveRestore, Check, KeyRound, Pencil, Star, Trash2, Undo2 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatEUR } from "@/lib/format";
@@ -35,10 +35,17 @@ export function PropertiesTable({ lang, rows, isAdmin, p }: { lang: Locale; rows
   const [busy, setBusy] = useState<string | null>(null);
   const shown = rows.filter((r) => status === "all" || r.status === status);
 
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+
   async function act(id: string, run: () => Promise<unknown>) {
     setBusy(id);
-    await run().catch(() => alertError(p));
+    await run().catch((e: Error) => {
+      alertError(p);
+      const el = document.getElementById("panel-status");
+      if (el && /demo/i.test(e.message)) el.textContent = p.properties.demoNo;
+    });
     setBusy(null);
+    setConfirmDelete(null);
     router.refresh();
   }
 
@@ -139,6 +146,45 @@ export function PropertiesTable({ lang, rows, isAdmin, p }: { lang: Locale; rows
                 <Pencil aria-hidden strokeWidth={1.75} />
                 {p.common.edit}
               </Link>
+              {(r.mine || isAdmin) && r.status !== "archived" && r.status !== "rented" && (
+                <button
+                  type="button"
+                  className="ld-btn ld-btn--sm ld-btn--ghost"
+                  title={p.properties.archiveHint}
+                  disabled={busy === r.id}
+                  onClick={() => act(r.id, () => panelApi(`/api/properties/${r.id}`, "PATCH", { status: "archived" }))}
+                >
+                  <Archive aria-hidden strokeWidth={1.75} />
+                  {p.properties.archive}
+                </button>
+              )}
+              {(r.mine || isAdmin) && r.status === "archived" && (
+                <button
+                  type="button"
+                  className="ld-btn ld-btn--sm ld-btn--secondary"
+                  disabled={busy === r.id}
+                  onClick={() => act(r.id, () => panelApi(`/api/properties/${r.id}`, "PATCH", { status: "draft" }))}
+                >
+                  <ArchiveRestore aria-hidden strokeWidth={1.75} />
+                  {p.properties.unarchive}
+                </button>
+              )}
+              {isAdmin && r.status === "archived" && (
+                <button
+                  type="button"
+                  className={`ld-btn ld-btn--sm ${confirmDelete === r.id ? "bg-telha text-white" : "ld-btn--ghost"}`}
+                  disabled={busy === r.id}
+                  onBlur={() => setConfirmDelete((c) => (c === r.id ? null : c))}
+                  onClick={() =>
+                    confirmDelete === r.id
+                      ? act(r.id, () => panelApi(`/api/properties/${r.id}`, "DELETE"))
+                      : setConfirmDelete(r.id)
+                  }
+                >
+                  <Trash2 aria-hidden strokeWidth={1.75} />
+                  {confirmDelete === r.id ? p.properties.removeConfirm : p.properties.remove}
+                </button>
+              )}
             </div>
           </li>
         ))}

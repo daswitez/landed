@@ -395,7 +395,7 @@
       "policies": "Antes de aplicar"
     },
     "overviewTitle": "Sobre este piso",
-    "description": "{type} amueblado de {area} m² en {place}, listo para estancias de {min} a {max} meses. {agent} lo visitó el {date}: lo que ves en las fotos y el video es como está hoy.",
+    "description": "{type} amueblado de {area} m² en {place}, listo para estancias de {min} a {max} meses. {agent} lo visitó el {date}: lo que ves en las fotos es como está hoy.",
     "furnished": "Amueblado",
     "petsYes": "Aceptan mascotas",
     "petsNo": "Sin mascotas",
@@ -453,7 +453,19 @@
     "ctaApply": "Aplicar a este piso",
     "ctaAssistant": "Preguntar al asistente",
     "priceNote": "En Landed no se cobra nada. El contrato y los pagos se hacen después, con nuestro socio de firma.",
-    "similarTitle": "Pisos parecidos cerca"
+    "similarTitle": "Pisos parecidos cerca",
+    "viewer": {
+      "title": "Fotos del piso",
+      "close": "Cerrar",
+      "prev": "Foto anterior",
+      "next": "Foto siguiente",
+      "counter": "Foto {i} de {n}",
+      "slide": "foto",
+      "open": "Ampliar foto {i}"
+    },
+    "videoNone": "Este piso todavía no tiene vídeo. Mientras tanto, recorre todas las fotos a pantalla completa.",
+    "videoNoneTitle": "Recorrido en fotos",
+    "videoNoneLabel": "Ver el recorrido en fotos"
   },
   "homes": {
     "metaTitle": "Pisos amueblados en Lisboa y Oporto · Landed",
@@ -612,7 +624,9 @@
       "sign_up_failed": "No pudimos crear la cuenta. Revisa tus datos e inténtalo de nuevo.",
       "link_failed": "Ese enlace expiró o ya se usó. Entra, o pide un enlace nuevo.",
       "link_expired": "Tu enlace expiró. Pide uno nuevo.",
-      "reset_failed": "No pudimos guardar tu contraseña. Inténtalo de nuevo."
+      "reset_failed": "No pudimos guardar tu contraseña. Inténtalo de nuevo.",
+      "demo_unavailable": "La demo no está disponible ahora mismo.",
+      "demo_readonly": "Esta acción no está disponible en la cuenta de demo."
     },
     "signUp": {
       "metaTitle": "Crear cuenta · Landed",
@@ -754,7 +768,9 @@
         "save": "Guardar cambios",
         "saving": "Guardando…",
         "saved": "Cambios guardados.",
-        "error": "No pudimos guardar tus datos. Inténtalo de nuevo."
+        "error": "No pudimos guardar tus datos. Inténtalo de nuevo.",
+        "staffBody": "Tu nombre y tu idioma aparecen en los correos y en los pisos que visitas.",
+        "staffLang": "Idioma de la interfaz y de los correos"
       },
       "docs": {
         "title": "Documentos que vas a necesitar",
@@ -794,7 +810,22 @@
         },
         "visit": "Visita por video",
         "join": "Entrar a la videollamada",
-        "with": "con"
+        "with": "con",
+        "visitActions": {
+          "change": "Pedir otra hora",
+          "cancel": "Cancelar visita",
+          "changeTitle": "¿Qué horas te vienen mejor?",
+          "cancelTitle": "¿Seguro que quieres cancelar la visita?",
+          "messageLabel": "Mensaje para tu agente (opcional)",
+          "changePlaceholder": "Por ejemplo: jueves o viernes después de las 18:00",
+          "confirmChange": "Enviar a mi agente",
+          "confirmCancel": "Sí, cancelar",
+          "back": "Volver",
+          "sending": "Enviando…",
+          "doneChange": "Listo. Tu agente te propondrá otra hora por email.",
+          "doneCancel": "Visita cancelada. Avisamos a tu agente.",
+          "error": "No pudimos enviarlo. Inténtalo de nuevo."
+        }
       },
       "documents": {
         "title": "Tus documentos",
@@ -815,10 +846,54 @@
         "empty": "No tienes alertas. En la lista de pisos, pulsa «Avísame de pisos así».",
         "remove": "Quitar alerta",
         "last": "Último aviso: {date}"
+      },
+      "lease": {
+        "title": "Tu alquiler",
+        "active": "Vives aquí",
+        "startsOn": "Entras el {date}",
+        "dates": "Fechas",
+        "open": "sin fecha de salida",
+        "rent": "Al mes, todo incluido",
+        "month": "mes",
+        "deposit": "fianza de {n} meses",
+        "agent": "Tu agente",
+        "papers": "Papeles del alquiler",
+        "noPapers": "Tu agente subirá aquí el contrato y los documentos del alquiler.",
+        "ended": "Terminado",
+        "docTypes": {
+          "lease": "Contrato de arrendamiento",
+          "other": "Documento"
+        }
+      },
+      "panelLinks": {
+        "title": "Accesos al panel",
+        "inbox": "Bandeja",
+        "inboxHint": "Solicitudes y respuestas",
+        "agenda": "Agenda",
+        "agendaHint": "Visitas y tu horario",
+        "homes": "Pisos",
+        "homesHint": "Publicar y editar",
+        "rentals": "Alquileres",
+        "rentalsHint": "Contratos y documentos"
       }
     },
     "nav": {
       "account": "Tu cuenta"
+    },
+    "demo": {
+      "title": "Probar la demo",
+      "body": "Entra sin registrarte en una cuenta de ejemplo con datos de prueba.",
+      "roles": {
+        "tenant": "Inquilino",
+        "agent": "Agente",
+        "admin": "Admin"
+      },
+      "hints": {
+        "tenant": "Solicitudes, visitas, documentos y alertas",
+        "agent": "Bandeja, agenda, pisos y alquileres",
+        "admin": "Todo, más métricas y equipo"
+      },
+      "note": "Cuentas de demo: no borran nada ni envían correos reales."
     }
   },
   "inquiry": {
@@ -852,7 +927,18 @@
     "sentTitle": "Enviado",
     "sent": "{name} te escribe a {email}, normalmente en menos de 24 horas. No se reserva ni se cobra nada hasta que tú confirmes.",
     "error": "No se pudo enviar. Revisa los datos e inténtalo de nuevo.",
-    "rateLimited": "Has enviado varias solicitudes seguidas. Espera unos minutos."
+    "rateLimited": "Has enviado varias solicitudes seguidas. Espera unos minutos.",
+    "slots": {
+      "day": "Elige el día",
+      "time": "Elige la hora (tu hora local)",
+      "none": "Ninguna me va: prefiero proponer yo",
+      "lisbon": "Lisboa",
+      "loading": "Buscando horas libres…",
+      "empty": "No hay horas libres en las próximas dos semanas. Dinos cuándo te viene bien y te proponemos una.",
+      "taken": "Alguien acaba de reservar esa hora. Elige otra.",
+      "book": "Reservar visita"
+    },
+    "booked": "Listo, {name}: tu visita es el {when}. Te enviamos a {email} el enlace de la videollamada y la invitación para tu calendario."
   },
   "chat": {
     "title": "Asistente de Landed",
@@ -872,7 +958,10 @@
     "homesTitle": "Pisos que encajan",
     "minutesTo": "≈ {n} min",
     "greetingThisHome": "Hola. ¿Tienes dudas sobre este piso? Pregúntame por el precio, el depósito o las fechas, o pídeme una visita por video.",
-    "handoffVisit": "Listo: {agent} tiene tu solicitud de visita y te escribe para confirmar el día y la hora."
+    "handoffVisit": "Listo: {agent} tiene tu solicitud de visita y te escribe para confirmar el día y la hora.",
+    "limited": "Hablaste mucho con el asistente por hoy. Escríbenos y te responde una persona.",
+    "restart": "Nueva conversación",
+    "handoffBooked": "Reservado: visita por video con {agent} el {when}. Te llegó un email con el enlace y la invitación de calendario."
   },
   "contact": {
     "metaTitle": "Contacto · Landed",
@@ -892,5 +981,69 @@
   "legal": {
     "draft": "Borrador: pendiente de revisión legal antes del lanzamiento.",
     "updated": "Última actualización: {date}"
+  },
+  "hoodGuide": {
+    "metaTitle": "Guía de barrios de Lisboa y Porto",
+    "metaDescription": "Cómo es cada barrio, cuánto cuesta un piso amueblado y cuánto tardas a oficinas y universidades.",
+    "hoodMetaTitle": "Vivir en {name}: precios, trayectos y pisos",
+    "overline": "Barrio de {city}",
+    "typicalLabel": "1 habitación típico, todo incluido",
+    "availableLabel": "Pisos libres ahora",
+    "rangeLabel": "Rango de precios en Landed",
+    "timesTitle": "Cuánto tardas desde aquí",
+    "timesBody": "Estimación en transporte público desde el centro del barrio. En cada piso verás el tiempo exacto desde su calle.",
+    "onMap": "Ver el barrio en el mapa",
+    "homesTitle": "Pisos en {name}",
+    "filterHomes": "Filtrar con más opciones",
+    "noHomes": "Ahora mismo no tenemos pisos libres en este barrio.",
+    "allHomesIn": "Ver todos los pisos en {city}",
+    "othersTitle": "Otros barrios de {city}",
+    "homesOne": "1 piso libre",
+    "homesMany": "{n} pisos libres"
+  },
+  "careers": {
+    "metaTitle": "Trabaja con nosotros",
+    "overline": "Trabaja en Landed",
+    "title": "Ayuda a que mudarse a Portugal deje de dar miedo",
+    "body": "Somos un equipo pequeño entre Lisboa y Porto. Visitamos cada piso, hablamos varios idiomas y respondemos rápido.",
+    "valuesTitle": "Cómo trabajamos",
+    "values": [
+      {
+        "title": "Vemos cada piso",
+        "body": "Si no lo hemos visitado y grabado, no se publica. La confianza empieza ahí."
+      },
+      {
+        "title": "Escribimos claro",
+        "body": "Precios con todo incluido, plazos reales y respuestas en el idioma de cada persona."
+      },
+      {
+        "title": "Remoto con calle",
+        "body": "Trabajo flexible, pero con visitas en persona en tu ciudad cada semana."
+      }
+    ],
+    "rolesTitle": "Puestos abiertos",
+    "roles": [
+      {
+        "title": "Agente de alquiler bilingüe",
+        "place": "Porto",
+        "type": "Jornada completa",
+        "body": "Visitas, vídeos de cada piso y acompañamiento a inquilinos desde la primera llamada hasta la entrega de llaves."
+      },
+      {
+        "title": "Fotógrafo/a de interiores",
+        "place": "Lisboa",
+        "type": "Freelance",
+        "body": "Fotos y recorridos en vídeo sin edición, con luz natural y sin trucos de gran angular."
+      }
+    ],
+    "apply": "Escríbenos",
+    "open": "¿No ves tu puesto? Escríbenos igualmente y cuéntanos qué harías en Landed."
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "body": "Puede que el piso ya esté alquilado o que el enlace tenga un error. Desde aquí sigues buscando.",
+    "homes": "Buscar pisos",
+    "hoods": "Ver barrios",
+    "home": "Inicio"
   }
 }

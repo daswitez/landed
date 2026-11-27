@@ -23,7 +23,7 @@ export default async function PanelTenantsPage({ params }: PageProps<"/[lang]/pa
 
 async function Tenants({ lang }: { lang: Locale }) {
   const p = panelCopy[lang];
-  const { supabase } = await getStaff(lang, `/${lang}/panel/tenants`);
+  const { supabase, show } = await getStaff(lang, `/${lang}/panel/tenants`);
   const [{ people, error }, props] = await Promise.all([
     loadPeople(supabase),
     supabase.from("properties").select("id, slug, title, property_images(storage_path, sort_order)"),
@@ -45,7 +45,7 @@ async function Tenants({ lang }: { lang: Locale }) {
           {p.common.error} ({error})
         </p>
       )}
-      <TenantsBoard lang={lang} people={people} homes={homes} p={p} />
+      <TenantsBoard lang={lang} people={show(people)} homes={homes} p={p} />
     </>
   );
 }

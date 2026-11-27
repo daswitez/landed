@@ -395,7 +395,7 @@
       "policies": "Before you apply"
     },
     "overviewTitle": "About this home",
-    "description": "A furnished {type} of {area} m² in {place}, ready for stays of {min} to {max} months. {agent} visited it on {date}: what you see in the photos and the video is how it is today.",
+    "description": "A furnished {type} of {area} m² in {place}, ready for stays of {min} to {max} months. {agent} visited it on {date}: what you see in the photos is how it is today.",
     "furnished": "Furnished",
     "petsYes": "Pets welcome",
     "petsNo": "No pets",
@@ -453,7 +453,19 @@
     "ctaApply": "Apply for this home",
     "ctaAssistant": "Ask the assistant",
     "priceNote": "Nothing is charged on Landed. The contract and payments happen later, with our signing partner.",
-    "similarTitle": "Similar homes nearby"
+    "similarTitle": "Similar homes nearby",
+    "viewer": {
+      "title": "Photos of the home",
+      "close": "Close",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "counter": "Photo {i} of {n}",
+      "slide": "photo",
+      "open": "Enlarge photo {i}"
+    },
+    "videoNone": "This home doesn't have a video yet. Meanwhile, go through every photo full screen.",
+    "videoNoneTitle": "Photo tour",
+    "videoNoneLabel": "Open the photo tour"
   },
   "homes": {
     "metaTitle": "Furnished homes in Lisboa and Porto · Landed",
@@ -612,7 +624,9 @@
       "sign_up_failed": "We couldn't create the account. Check your details and try again.",
       "link_failed": "That link expired or was already used. Sign in, or ask for a new link.",
       "link_expired": "Your link expired. Ask for a new one.",
-      "reset_failed": "We couldn't save your password. Try again."
+      "reset_failed": "We couldn't save your password. Try again.",
+      "demo_unavailable": "The demo isn't available right now.",
+      "demo_readonly": "This isn't available in the demo account."
     },
     "signUp": {
       "metaTitle": "Create your account · Landed",
@@ -754,7 +768,9 @@
         "save": "Save changes",
         "saving": "Saving…",
         "saved": "Changes saved.",
-        "error": "We couldn't save your details. Try again."
+        "error": "We couldn't save your details. Try again.",
+        "staffBody": "Your name and language show in emails and on the homes you visit.",
+        "staffLang": "Language for the panel and emails"
       },
       "docs": {
         "title": "Documents you'll need",
@@ -794,7 +810,22 @@
         },
         "visit": "Video visit",
         "join": "Join the video call",
-        "with": "with"
+        "with": "with",
+        "visitActions": {
+          "change": "Ask for another time",
+          "cancel": "Cancel visit",
+          "changeTitle": "Which times suit you better?",
+          "cancelTitle": "Are you sure you want to cancel the visit?",
+          "messageLabel": "Message for your agent (optional)",
+          "changePlaceholder": "For example: Thursday or Friday after 6 pm",
+          "confirmChange": "Send to my agent",
+          "confirmCancel": "Yes, cancel",
+          "back": "Back",
+          "sending": "Sending…",
+          "doneChange": "Done. Your agent will suggest another time by email.",
+          "doneCancel": "Visit cancelled. We told your agent.",
+          "error": "We couldn't send it. Try again."
+        }
       },
       "documents": {
         "title": "Your documents",
@@ -815,10 +846,54 @@
         "empty": "No alerts yet. On the homes list, tap “Alert me about homes like these”.",
         "remove": "Remove alert",
         "last": "Last alert: {date}"
+      },
+      "lease": {
+        "title": "Your rental",
+        "active": "You live here",
+        "startsOn": "You move in on {date}",
+        "dates": "Dates",
+        "open": "no end date",
+        "rent": "Per month, all included",
+        "month": "month",
+        "deposit": "{n}-month deposit",
+        "agent": "Your agent",
+        "papers": "Rental papers",
+        "noPapers": "Your agent will upload the lease and rental papers here.",
+        "ended": "Ended",
+        "docTypes": {
+          "lease": "Lease agreement",
+          "other": "Document"
+        }
+      },
+      "panelLinks": {
+        "title": "Panel shortcuts",
+        "inbox": "Inbox",
+        "inboxHint": "Requests and replies",
+        "agenda": "Agenda",
+        "agendaHint": "Visits and your hours",
+        "homes": "Homes",
+        "homesHint": "Publish and edit",
+        "rentals": "Rentals",
+        "rentalsHint": "Leases and documents"
       }
     },
     "nav": {
       "account": "Your account"
+    },
+    "demo": {
+      "title": "Try the demo",
+      "body": "Sign in to a sample account with test data, no sign-up needed.",
+      "roles": {
+        "tenant": "Tenant",
+        "agent": "Agent",
+        "admin": "Admin"
+      },
+      "hints": {
+        "tenant": "Requests, visits, documents and alerts",
+        "agent": "Inbox, agenda, homes and rentals",
+        "admin": "Everything, plus metrics and team"
+      },
+      "note": "Demo accounts don't delete anything or send real emails."
     }
   },
   "inquiry": {
@@ -852,7 +927,18 @@
     "sentTitle": "Sent",
     "sent": "{name} will write to {email}, usually within 24 hours. Nothing is booked or charged until you confirm.",
     "error": "We couldn't send it. Check the details and try again.",
-    "rateLimited": "You've sent several requests in a row. Please wait a few minutes."
+    "rateLimited": "You've sent several requests in a row. Please wait a few minutes.",
+    "slots": {
+      "day": "Pick a day",
+      "time": "Pick a time (your local time)",
+      "none": "None of these: I'd rather suggest times",
+      "lisbon": "Lisbon",
+      "loading": "Looking for free times…",
+      "empty": "No free times in the next two weeks. Tell us when suits you and we'll propose one.",
+      "taken": "Someone just booked that time. Pick another one.",
+      "book": "Book the visit"
+    },
+    "booked": "Done, {name}: your visit is on {when}. We sent the video link and a calendar invite to {email}."
   },
   "chat": {
     "title": "Landed assistant",
@@ -872,7 +958,10 @@
     "homesTitle": "Homes that fit",
     "minutesTo": "≈ {n} min",
     "greetingThisHome": "Hi. Any questions about this home? Ask me about the price, deposit or dates, or ask for a video visit.",
-    "handoffVisit": "Done: {agent} has your visit request and will write to confirm the day and time."
+    "handoffVisit": "Done: {agent} has your visit request and will write to confirm the day and time.",
+    "limited": "You've reached today's limit with the assistant. Write to us and a person will reply.",
+    "restart": "New chat",
+    "handoffBooked": "Booked: video visit with {agent} on {when}. You got an email with the link and a calendar invite."
   },
   "contact": {
     "metaTitle": "Contact · Landed",
@@ -892,5 +981,69 @@
   "legal": {
     "draft": "Draft: pending legal review before launch.",
     "updated": "Last updated: {date}"
+  },
+  "hoodGuide": {
+    "metaTitle": "Lisbon and Porto neighborhood guide",
+    "metaDescription": "What each neighborhood is like, what a furnished home costs and how long it takes to offices and universities.",
+    "hoodMetaTitle": "Living in {name}: prices, commutes and homes",
+    "overline": "{city} neighborhood",
+    "typicalLabel": "Typical 1-bedroom, all included",
+    "availableLabel": "Homes free now",
+    "rangeLabel": "Price range on Landed",
+    "timesTitle": "How long it takes from here",
+    "timesBody": "Public transport estimate from the middle of the neighborhood. Each home shows the exact time from its street.",
+    "onMap": "See the neighborhood on the map",
+    "homesTitle": "Homes in {name}",
+    "filterHomes": "Filter with more options",
+    "noHomes": "We don't have free homes in this neighborhood right now.",
+    "allHomesIn": "See every home in {city}",
+    "othersTitle": "Other neighborhoods in {city}",
+    "homesOne": "1 home free",
+    "homesMany": "{n} homes free"
+  },
+  "careers": {
+    "metaTitle": "Careers",
+    "overline": "Work at Landed",
+    "title": "Help make moving to Portugal less scary",
+    "body": "We're a small team between Lisbon and Porto. We visit every home, speak several languages and reply fast.",
+    "valuesTitle": "How we work",
+    "values": [
+      {
+        "title": "We see every home",
+        "body": "If we haven't visited and filmed it, it doesn't go live. Trust starts there."
+      },
+      {
+        "title": "We write clearly",
+        "body": "All-in prices, real timelines and replies in each person's language."
+      },
+      {
+        "title": "Remote, with streets",
+        "body": "Flexible work, with in-person visits in your city every week."
+      }
+    ],
+    "rolesTitle": "Open roles",
+    "roles": [
+      {
+        "title": "Bilingual rental agent",
+        "place": "Porto",
+        "type": "Full time",
+        "body": "Visits, a video of every home, and helping tenants from the first call to the keys."
+      },
+      {
+        "title": "Interior photographer",
+        "place": "Lisbon",
+        "type": "Freelance",
+        "body": "Unedited photos and video tours, with natural light and no wide-angle tricks."
+      }
+    ],
+    "apply": "Write to us",
+    "open": "Don't see your role? Write to us anyway and tell us what you'd do at Landed."
+  },
+  "notFound": {
+    "title": "We couldn't find this page",
+    "body": "The home may already be rented, or the link has a typo. You can keep looking from here.",
+    "homes": "Search homes",
+    "hoods": "See neighborhoods",
+    "home": "Home"
   }
 }

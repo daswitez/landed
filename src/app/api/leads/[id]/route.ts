@@ -17,6 +17,8 @@ export const PATCH = handle(async (req: Request, ctx: RouteContext<"/api/leads/[
     patch.assigned_agent_id = b.assignedAgentId;
   }
   if (b.documentsReceived) patch.documents_received = b.documentsReceived;
+  if (b.nextActionAt !== undefined) patch.next_action_at = b.nextActionAt;
+  if (b.nextActionNote !== undefined) patch.next_action_note = b.nextActionNote;
   if (!Object.keys(patch).length) throw new ApiError(400, "nothing_to_update");
   const { data, error } = await supabase.from("assistant_leads").update(patch).eq("id", id).select().single();
   if (error) throw new ApiError(error.code === "PGRST116" ? 404 : 400, "update_failed", error.message);
@@ -24,5 +26,6 @@ export const PATCH = handle(async (req: Request, ctx: RouteContext<"/api/leads/[
   if (b.assignToMe || b.assignedAgentId !== undefined) await logActivity(supabase, profile.id, "lead", id, "assigned", { to: patch.assigned_agent_id ?? null });
   if (b.agentNotes !== undefined) await logActivity(supabase, profile.id, "lead", id, "note");
   if (b.documentsReceived) await logActivity(supabase, profile.id, "lead", id, "docs", { docs: b.documentsReceived });
+  if (b.nextActionAt !== undefined) await logActivity(supabase, profile.id, "lead", id, "next_action", { at: b.nextActionAt, note: b.nextActionNote ?? null });
   return json({ data });
 });

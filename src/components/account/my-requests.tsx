@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/lib/format";
 import { formatInZone } from "@/lib/zoned";
+import { VisitActions } from "./visit-actions";
 
 type T = Dictionary["auth"]["account"]["requests"];
 export type MyRequest = {
@@ -22,7 +23,8 @@ export function MyRequests({ lang, t, requests, visits, timeZone }: { lang: Loca
       <h2 id="my-requests" className="heading-l m-0">{t.title}</h2>
 
       {visits.map((v) => (
-        <div key={v.id} className="flex flex-col gap-3 rounded-xl bg-azulejo-100 p-5 text-azulejo-900 sm:flex-row sm:items-center sm:justify-between">
+        <div key={v.id} className="flex flex-col gap-3 rounded-xl bg-azulejo-100 p-5 text-azulejo-900">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <CalendarClock aria-hidden size={22} strokeWidth={1.75} className="mt-0.5 shrink-0 text-brand" />
             <div className="flex flex-col gap-0.5">
@@ -39,6 +41,8 @@ export function MyRequests({ lang, t, requests, visits, timeZone }: { lang: Loca
             <Video aria-hidden strokeWidth={1.75} />
             {t.join}
           </a>
+          </div>
+          <VisitActions id={v.id} t={t.visitActions} />
         </div>
       ))}
 

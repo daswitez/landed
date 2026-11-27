@@ -22,7 +22,7 @@ export default async function PanelTeamPage({ params }: PageProps<"/[lang]/panel
 
 async function Team({ lang }: { lang: Locale }) {
   const p = panelCopy[lang];
-  const { supabase, profile } = await getStaff(lang, `/${lang}/panel/team`, true);
+  const { supabase, profile, show } = await getStaff(lang, `/${lang}/panel/team`, true);
   const [users, settings] = await Promise.all([
     supabase.rpc("admin_list_users"),
     supabase.from("settings").select("commission_percent").single(),
@@ -37,7 +37,7 @@ async function Team({ lang }: { lang: Locale }) {
       )}
       <TeamBoard
         lang={lang}
-        accounts={(users.data ?? []) as Account[]}
+        accounts={show((users.data ?? []) as Account[])}
         me={profile.id}
         cities={cities.map((c) => ({ id: c.id, name: c.name }))}
         commission={Number(settings.data?.commission_percent ?? 0)}

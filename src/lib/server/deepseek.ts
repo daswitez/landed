@@ -14,6 +14,9 @@ export type Tool = {
   function: { name: string; description: string; parameters: Record<string, unknown> };
 };
 
+/** Max tokens the model may write per reply (≈ 3 short paragraphs). Keeps cost and abuse bounded. */
+export const MAX_REPLY_TOKENS = 350;
+
 export async function deepseekChat(messages: ChatMessage[], tools?: Tool[]) {
   const res = await fetch("https://api.deepseek.com/chat/completions", {
     method: "POST",
@@ -25,8 +28,8 @@ export async function deepseekChat(messages: ChatMessage[], tools?: Tool[]) {
       model: env.deepseekModel,
       messages,
       tools,
-      temperature: 0.4,
-      max_tokens: 600,
+      temperature: 0.3,
+      max_tokens: MAX_REPLY_TOKENS,
     }),
     signal: AbortSignal.timeout(30_000),
   });

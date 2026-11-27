@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fraunces, Manrope } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { CurrencyProvider } from "@/components/ui/currency";
+import { getFxRates } from "@/lib/server/fx";
 import { SavedProvider } from "@/components/saved/saved-provider";
 import { AssistantChat } from "@/components/assistant/assistant-chat";
 import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
@@ -46,7 +48,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
+  const [dict, fx] = await Promise.all([getDictionary(lang), getFxRates()]);
 
   return (
     // data-scroll-behavior: Next 16 only disables our CSS smooth scrolling during route
@@ -55,11 +57,14 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       {/* Browser extensions (e.g. Grammarly) inject attributes on <body>; this only silences
           attribute mismatches on this element, not in its children. */}
       <body className="min-h-screen" suppressHydrationWarning>
-        <CurrencyProvider>
+        <CurrencyProvider rates={fx.rates}>
           <SavedProvider lang={lang}>
             {children}
             <AssistantChat lang={lang} labels={dict.chat} docs={dict.detail.docs} />
-            <AssistantLauncher label={dict.assistant.launcher} />
+            {/* Reads the URL (usePathname): streams in after the static shell */}
+            <Suspense fallback={null}>
+              <AssistantLauncher label={dict.assistant.launcher} />
+            </Suspense>
           </SavedProvider>
         </CurrencyProvider>
       </body>

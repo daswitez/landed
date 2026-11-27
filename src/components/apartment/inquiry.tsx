@@ -6,6 +6,7 @@ import { CircleCheck, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { tpl } from "@/lib/tpl";
+import { SlotPicker } from "./slot-picker";
 
 type Intent = "visit" | "apply" | "ask";
 const EVENT = "landed:inquiry";
@@ -41,41 +42,82 @@ export function InquiryDialog({
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const [intent, setIntent] = useState<Intent>("visit");
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "limited">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "limited" | "taken">("idle");
   const [sentTo, setSentTo] = useState("");
+  const [sentName, setSentName] = useState("");
   const [prefill, setPrefill] = useState({ name: "", email: "" });
   const [tz, setTz] = useState("");
+  const [slots, setSlots] = useState<string[]>([]);
+  const [slotsLoading, setSlotsLoading] = useState(false);
+  const [slot, setSlot] = useState<string | "none" | null>(null);
+  const [bookedAt, setBookedAt] = useState<string | null>(null);
   const first = agentName.split(" ")[0];
 
   useEffect(() => {
     const open = (e: Event) => {
       setTz(Intl.DateTimeFormat().resolvedOptions().timeZone);
-      setIntent((e as CustomEvent<Intent>).detail);
+      const next = (e as CustomEvent<Intent>).detail;
+      setIntent(next);
       setState("idle");
+      setBookedAt(null);
+      setSlot(null);
       ref.current?.showModal();
+      if (next === "visit") {
+        // Free times of the agent who visited this home
+        setSlotsLoading(true);
+        fetch(`/api/visits/slots?slug=${encodeURIComponent(slug)}`, { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : { slots: [] }))
+          .then((d: { slots: string[] }) => {
+            setSlots(d.slots ?? []);
+            if (!d.slots?.length) setSlot("none");
+          })
+          .catch(() => setSlot("none"))
+          .finally(() => setSlotsLoading(false));
+      }
     };
     window.addEventListener(EVENT, open);
+    // Links from the agent's email (…?visita=1) open the time picker straight away
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("visita")) {
+      url.searchParams.delete("visita");
+      history.replaceState(history.state, "", url);
+      queueMicrotask(() => window.dispatchEvent(new CustomEvent(EVENT, { detail: "visit" })));
+    }
     // Signed in? Fill in name and email (401 just means signed out).
     fetch("/api/me", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && setPrefill({ name: d.profile?.full_name ?? "", email: d.user?.email ?? "" }))
       .catch(() => {});
     return () => window.removeEventListener(EVENT, open);
-  }, []);
+  }, [slug]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     setState("sending");
-    const body = { ...Object.fromEntries(form), intent, slug, lang, timeZone: tz, consent: form.get("consent") ? true : undefined };
-    const res = await fetch("/api/leads", {
+    const fields = Object.fromEntries(form) as Record<string, string>;
+    delete fields["slot-day"];
+    delete fields.slot;
+    const booking = intent === "visit" && slot && slot !== "none";
+    const res = await fetch(booking ? "/api/visits/book" : "/api/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(
+        booking
+          ? { slug, lang, startsAt: slot, name: fields.name, email: fields.email, phone: fields.phone || undefined, notes: fields.message || undefined, timeZone: tz, website: fields.website, consent: form.get("consent") ? true : undefined }
+          : { ...fields, intent, slug, lang, timeZone: tz, consent: form.get("consent") ? true : undefined },
+      ),
     }).catch(() => null);
     if (res?.ok) {
       setSentTo(String(form.get("email")));
+      setSentName(String(form.get("name") ?? "").trim().split(/\s+/)[0]);
+      setBookedAt(booking ? (slot as string) : null);
       setState("sent");
+    } else if (res?.status === 409) {
+      // Someone took that time a moment ago: refresh the list
+      setState("taken");
+      setSlot(null);
+      fetch(`/api/visits/slots?slug=${encodeURIComponent(slug)}`, { cache: "no-store" }).then((r) => r.json()).then((d) => setSlots(d.slots ?? [])).catch(() => {});
     } else setState(res?.status === 429 ? "limited" : "error");
   }
 
@@ -99,7 +141,15 @@ export function InquiryDialog({
       {state === "sent" ? (
         <div className="ld-rise flex flex-col items-start gap-4">
           <CircleCheck aria-hidden size={40} strokeWidth={1.5} className="text-success" />
-          <p className="body-l m-0">{tpl(t.sent, { name: first, email: sentTo })}</p>
+          <p className="body-l m-0">
+            {bookedAt
+              ? tpl(t.booked, {
+                  name: sentName,
+                  email: sentTo,
+                  when: new Intl.DateTimeFormat(lang, { timeZone: tz || "Europe/Lisbon", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).format(new Date(bookedAt)),
+                })
+              : tpl(t.sent, { name: first, email: sentTo })}
+          </p>
           <form method="dialog">
             <button type="submit" autoFocus className="ld-btn ld-btn--primary">{t.close}</button>
           </form>
@@ -120,7 +170,10 @@ export function InquiryDialog({
           </div>
 
           {intent === "visit" && (
-            <Field label={t.times} hint={tpl(t.timesHint, { tz: tz || "—" })}>
+            <SlotPicker slots={slots} loading={slotsLoading} lang={lang} tz={tz} t={t.slots} value={slot} onChange={setSlot} />
+          )}
+          {intent === "visit" && slot === "none" && (
+            <Field label={t.times} hint={tpl(t.timesHint, { tz: tz ? (tz.split("/").pop() ?? tz).replace(/_/g, " ") : "—" })}>
               <input name="preferredTimes" required maxLength={300} className="ld-field__control" />
             </Field>
           )}
@@ -172,14 +225,14 @@ export function InquiryDialog({
             </span>
           </label>
 
-          {(state === "error" || state === "limited") && (
+          {(state === "error" || state === "limited" || state === "taken") && (
             <p role="alert" className="m-0 rounded-md bg-telha-100 px-4 py-3 text-[14px] text-ink">
-              {state === "limited" ? t.rateLimited : t.error}
+              {state === "limited" ? t.rateLimited : state === "taken" ? t.slots.taken : t.error}
             </p>
           )}
 
           <button type="submit" className="ld-btn ld-btn--highlight self-stretch sm:self-end" disabled={state === "sending"}>
-            {state === "sending" ? t.sending : t.send}
+            {state === "sending" ? t.sending : intent === "visit" && slot && slot !== "none" ? t.slots.book : t.send}
           </button>
         </form>
       )}

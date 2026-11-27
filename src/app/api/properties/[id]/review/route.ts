@@ -33,7 +33,7 @@ export const POST = handle(async (req: Request, ctx: RouteContext<"/api/properti
     if (!agent) return;
     const title = (data.title as Record<string, string>)[agent.lang] ?? (data.title as Record<string, string>).en;
     const m = propertyReviewed({ lang: agent.lang, homeTitle: title, approved: decision === "approve", id: data.id });
-    await sendEmail({ to: agent.email, ...m, template: "property_reviewed", relatedId: data.id });
+    await sendEmail({ to: agent.email, ...m, template: "property_reviewed", relatedId: data.id, simulate: profile.is_demo });
   });
   refreshListings();
   return json({ data });

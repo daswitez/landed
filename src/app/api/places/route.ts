@@ -6,7 +6,7 @@ import { cities } from "@/lib/data/catalog";
 /** GET /api/places?q=…&city=lisboa&lang=pt — address and place suggestions in Portugal. */
 export const GET = handle(
   async (req: Request) => {
-    rateLimit(`places:${clientIp(req)}`, 90, 60 * 1000);
+    await rateLimit(`places:${clientIp(req)}`, 90, 60 * 1000);
     if (!isTravelTimeConfigured()) throw new ApiError(503, "not_configured");
     const url = new URL(req.url);
     const q = (url.searchParams.get("q") ?? "").trim().slice(0, 120);

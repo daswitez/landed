@@ -1,5 +1,5 @@
 /** Tiny fetch helper for panel mutations: JSON in, throws with the API error code. */
-export async function panelApi(url: string, method: "POST" | "PATCH" | "DELETE", body?: unknown) {
+export async function panelApi(url: string, method: "POST" | "PUT" | "PATCH" | "DELETE", body?: unknown) {
   const res = await fetch(url, {
     method,
     headers: body instanceof FormData || body === undefined ? undefined : { "Content-Type": "application/json" },

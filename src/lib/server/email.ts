@@ -1,8 +1,10 @@
 import "server-only";
 import { env, isServiceRoleConfigured } from "./env";
 import { supabaseAdmin } from "./supabase";
+import { isDemoEmail } from "./demo";
 
-export type Email = { to: string; subject: string; html: string; template: string; relatedId?: string | null };
+export type Attachment = { filename: string; content: string; contentType?: string };
+export type Email = { to: string; subject: string; html: string; template: string; relatedId?: string | null; /** e.g. the action was done from a demo account */ simulate?: boolean; attachments?: Attachment[] };
 
 /**
  * Sends an email through Resend when RESEND_API_KEY is set; otherwise records it as "simulated".
@@ -12,12 +14,12 @@ export type Email = { to: string; subject: string; html: string; template: strin
 export async function sendEmail(e: Email) {
   let status: "sent" | "simulated" | "failed" = "simulated";
   let error: string | null = null;
-  if (env.resendApiKey) {
+  if (env.resendApiKey && !e.simulate && !isDemoEmail(e.to)) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.emailFrom, to: [e.to], subject: e.subject, html: e.html }),
+        body: JSON.stringify({ from: env.emailFrom, to: [e.to], subject: e.subject, html: e.html, ...(e.attachments?.length ? { attachments: e.attachments.map((a) => ({ filename: a.filename, content: a.content, content_type: a.contentType })) } : {}) }),
         signal: AbortSignal.timeout(10_000),
       });
       status = res.ok ? "sent" : "failed";

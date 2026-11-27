@@ -395,7 +395,7 @@
       "policies": "Antes de te candidatares"
     },
     "overviewTitle": "Sobre esta casa",
-    "description": "{type} mobilado de {area} m² em {place}, pronto para estadias de {min} a {max} meses. {agent} visitou-o a {date}: o que vês nas fotos e no vídeo é como está hoje.",
+    "description": "{type} mobilado de {area} m² em {place}, pronto para estadias de {min} a {max} meses. {agent} visitou-o a {date}: o que vês nas fotos é como está hoje.",
     "furnished": "Mobilado",
     "petsYes": "Aceita animais",
     "petsNo": "Sem animais",
@@ -453,7 +453,19 @@
     "ctaApply": "Candidatar-me a esta casa",
     "ctaAssistant": "Perguntar ao assistente",
     "priceNote": "Na Landed não se cobra nada. O contrato e os pagamentos são feitos depois, com o nosso parceiro de assinatura.",
-    "similarTitle": "Casas parecidas perto daqui"
+    "similarTitle": "Casas parecidas perto daqui",
+    "viewer": {
+      "title": "Fotos da casa",
+      "close": "Fechar",
+      "prev": "Foto anterior",
+      "next": "Foto seguinte",
+      "counter": "Foto {i} de {n}",
+      "slide": "foto",
+      "open": "Ampliar foto {i}"
+    },
+    "videoNone": "Esta casa ainda não tem vídeo. Entretanto, percorre todas as fotos em ecrã inteiro.",
+    "videoNoneTitle": "Visita em fotos",
+    "videoNoneLabel": "Ver a visita em fotos"
   },
   "homes": {
     "metaTitle": "Casas mobiladas em Lisboa e no Porto · Landed",
@@ -612,7 +624,9 @@
       "sign_up_failed": "Não conseguimos criar a conta. Revê os teus dados e tenta outra vez.",
       "link_failed": "Esse link expirou ou já foi usado. Entra, ou pede um link novo.",
       "link_expired": "O teu link expirou. Pede um novo.",
-      "reset_failed": "Não conseguimos guardar a palavra-passe. Tenta outra vez."
+      "reset_failed": "Não conseguimos guardar a palavra-passe. Tenta outra vez.",
+      "demo_unavailable": "A demo não está disponível agora.",
+      "demo_readonly": "Esta ação não está disponível na conta de demo."
     },
     "signUp": {
       "metaTitle": "Criar conta · Landed",
@@ -754,7 +768,9 @@
         "save": "Guardar alterações",
         "saving": "A guardar…",
         "saved": "Alterações guardadas.",
-        "error": "Não conseguimos guardar os teus dados. Tenta outra vez."
+        "error": "Não conseguimos guardar os teus dados. Tenta outra vez.",
+        "staffBody": "O teu nome e a tua língua aparecem nos emails e nas casas que visitas.",
+        "staffLang": "Língua do painel e dos emails"
       },
       "docs": {
         "title": "Documentos de que vais precisar",
@@ -794,7 +810,22 @@
         },
         "visit": "Visita por vídeo",
         "join": "Entrar na videochamada",
-        "with": "com"
+        "with": "com",
+        "visitActions": {
+          "change": "Pedir outra hora",
+          "cancel": "Cancelar visita",
+          "changeTitle": "Que horas te dão mais jeito?",
+          "cancelTitle": "Tens a certeza de que queres cancelar a visita?",
+          "messageLabel": "Mensagem para o teu agente (opcional)",
+          "changePlaceholder": "Por exemplo: quinta ou sexta depois das 18:00",
+          "confirmChange": "Enviar ao meu agente",
+          "confirmCancel": "Sim, cancelar",
+          "back": "Voltar",
+          "sending": "A enviar…",
+          "doneChange": "Feito. O teu agente vai propor outra hora por email.",
+          "doneCancel": "Visita cancelada. Avisámos o teu agente.",
+          "error": "Não conseguimos enviar. Tenta de novo."
+        }
       },
       "documents": {
         "title": "Os teus documentos",
@@ -815,10 +846,54 @@
         "empty": "Ainda não tens alertas. Na lista de casas, toca em «Avisa-me de casas assim».",
         "remove": "Remover alerta",
         "last": "Último aviso: {date}"
+      },
+      "lease": {
+        "title": "O teu arrendamento",
+        "active": "Vives aqui",
+        "startsOn": "Entras a {date}",
+        "dates": "Datas",
+        "open": "sem data de saída",
+        "rent": "Por mês, tudo incluído",
+        "month": "mês",
+        "deposit": "caução de {n} meses",
+        "agent": "O teu agente",
+        "papers": "Documentos do arrendamento",
+        "noPapers": "O teu agente vai carregar aqui o contrato e os documentos do arrendamento.",
+        "ended": "Terminado",
+        "docTypes": {
+          "lease": "Contrato de arrendamento",
+          "other": "Documento"
+        }
+      },
+      "panelLinks": {
+        "title": "Atalhos do painel",
+        "inbox": "Caixa",
+        "inboxHint": "Pedidos e respostas",
+        "agenda": "Agenda",
+        "agendaHint": "Visitas e o teu horário",
+        "homes": "Casas",
+        "homesHint": "Publicar e editar",
+        "rentals": "Arrendamentos",
+        "rentalsHint": "Contratos e documentos"
       }
     },
     "nav": {
       "account": "A tua conta"
+    },
+    "demo": {
+      "title": "Experimentar a demo",
+      "body": "Entra numa conta de exemplo com dados de teste, sem registo.",
+      "roles": {
+        "tenant": "Inquilino",
+        "agent": "Agente",
+        "admin": "Admin"
+      },
+      "hints": {
+        "tenant": "Pedidos, visitas, documentos e alertas",
+        "agent": "Caixa, agenda, casas e arrendamentos",
+        "admin": "Tudo, mais métricas e equipa"
+      },
+      "note": "Contas de demo: não apagam nada nem enviam emails reais."
     }
   },
   "inquiry": {
@@ -852,7 +927,18 @@
     "sentTitle": "Enviado",
     "sent": "{name} escreve-te para {email}, normalmente em menos de 24 horas. Nada é reservado nem cobrado até confirmares.",
     "error": "Não foi possível enviar. Revê os dados e tenta outra vez.",
-    "rateLimited": "Enviaste vários pedidos seguidos. Espera uns minutos."
+    "rateLimited": "Enviaste vários pedidos seguidos. Espera uns minutos.",
+    "slots": {
+      "day": "Escolhe o dia",
+      "time": "Escolhe a hora (a tua hora local)",
+      "none": "Nenhuma dá jeito: prefiro sugerir eu",
+      "lisbon": "Lisboa",
+      "loading": "A procurar horas livres…",
+      "empty": "Não há horas livres nas próximas duas semanas. Diz-nos quando te dá jeito e propomos uma.",
+      "taken": "Alguém acabou de marcar essa hora. Escolhe outra.",
+      "book": "Marcar visita"
+    },
+    "booked": "Feito, {name}: a tua visita é a {when}. Enviámos para {email} o link da videochamada e o convite para o teu calendário."
   },
   "chat": {
     "title": "Assistente Landed",
@@ -872,7 +958,10 @@
     "homesTitle": "Casas que encaixam",
     "minutesTo": "≈ {n} min",
     "greetingThisHome": "Olá. Tens dúvidas sobre esta casa? Pergunta-me pelo preço, a caução ou as datas, ou pede uma visita por vídeo.",
-    "handoffVisit": "Pronto: {agent} tem o teu pedido de visita e escreve-te para confirmar o dia e a hora."
+    "handoffVisit": "Pronto: {agent} tem o teu pedido de visita e escreve-te para confirmar o dia e a hora.",
+    "limited": "Atingiste o limite de hoje com o assistente. Escreve-nos e responde-te uma pessoa.",
+    "restart": "Nova conversa",
+    "handoffBooked": "Marcado: visita por vídeo com {agent} a {when}. Recebeste um email com o link e o convite de calendário."
   },
   "contact": {
     "metaTitle": "Contacto · Landed",
@@ -892,5 +981,69 @@
   "legal": {
     "draft": "Rascunho: a aguardar revisão jurídica antes do lançamento.",
     "updated": "Última atualização: {date}"
+  },
+  "hoodGuide": {
+    "metaTitle": "Guia de bairros de Lisboa e Porto",
+    "metaDescription": "Como é cada bairro, quanto custa uma casa mobilada e quanto demoras até escritórios e universidades.",
+    "hoodMetaTitle": "Viver em {name}: preços, deslocações e casas",
+    "overline": "Bairro de {city}",
+    "typicalLabel": "T1 típico, tudo incluído",
+    "availableLabel": "Casas livres agora",
+    "rangeLabel": "Preços na Landed",
+    "timesTitle": "Quanto demoras daqui",
+    "timesBody": "Estimativa em transportes públicos a partir do centro do bairro. Em cada casa vês o tempo exato desde a sua rua.",
+    "onMap": "Ver o bairro no mapa",
+    "homesTitle": "Casas em {name}",
+    "filterHomes": "Filtrar com mais opções",
+    "noHomes": "Neste momento não temos casas livres neste bairro.",
+    "allHomesIn": "Ver todas as casas em {city}",
+    "othersTitle": "Outros bairros de {city}",
+    "homesOne": "1 casa livre",
+    "homesMany": "{n} casas livres"
+  },
+  "careers": {
+    "metaTitle": "Trabalha connosco",
+    "overline": "Trabalha na Landed",
+    "title": "Ajuda a tornar a mudança para Portugal menos assustadora",
+    "body": "Somos uma equipa pequena entre Lisboa e Porto. Visitamos cada casa, falamos várias línguas e respondemos depressa.",
+    "valuesTitle": "Como trabalhamos",
+    "values": [
+      {
+        "title": "Vemos cada casa",
+        "body": "Se não a visitámos e filmámos, não é publicada. A confiança começa aí."
+      },
+      {
+        "title": "Escrevemos claro",
+        "body": "Preços com tudo incluído, prazos reais e respostas na língua de cada pessoa."
+      },
+      {
+        "title": "Remoto, com rua",
+        "body": "Trabalho flexível, com visitas presenciais na tua cidade todas as semanas."
+      }
+    ],
+    "rolesTitle": "Vagas abertas",
+    "roles": [
+      {
+        "title": "Agente de arrendamento bilingue",
+        "place": "Porto",
+        "type": "Tempo inteiro",
+        "body": "Visitas, um vídeo de cada casa e acompanhamento dos inquilinos desde a primeira chamada até às chaves."
+      },
+      {
+        "title": "Fotógrafo/a de interiores",
+        "place": "Lisboa",
+        "type": "Freelance",
+        "body": "Fotos e visitas em vídeo sem edição, com luz natural e sem truques de grande angular."
+      }
+    ],
+    "apply": "Escreve-nos",
+    "open": "Não vês a tua vaga? Escreve-nos na mesma e conta-nos o que farias na Landed."
+  },
+  "notFound": {
+    "title": "Não encontrámos esta página",
+    "body": "A casa pode já estar arrendada ou o link tem um erro. Daqui continuas a procurar.",
+    "homes": "Procurar casas",
+    "hoods": "Ver bairros",
+    "home": "Início"
   }
 }

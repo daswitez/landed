@@ -81,7 +81,7 @@ export function Neighborhoods({
       <div className="mb-8 flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between md:gap-10 lg:mb-10">
         <SectionHead id="hoods-title" overline={t.overline} title={t.title} body={t.body} />
         <div className="flex shrink-0 gap-3">
-          <Link href={`/${lang}/apartments#barrios`} className="ld-btn ld-btn--primary">
+          <Link href={`/${lang}/neighborhoods`} className="ld-btn ld-btn--primary">
             {t.explore}
             <ArrowRight aria-hidden strokeWidth={1.75} />
           </Link>
@@ -91,7 +91,7 @@ export function Neighborhoods({
         {[first, ...rest].map((n, i) => (
           <li key={n.id} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : i === 3 ? "sm:col-span-2" : ""}>
             <Link
-              href={`/${lang}/apartments?city=${n.cityId}&hoods=${n.id}`}
+              href={`/${lang}/neighborhoods/${n.id}`}
               className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-lg text-white no-underline transition-transform duration-200 ease-(--ease-out) active:scale-[0.99] motion-reduce:transform-none"
             >
               <Image
@@ -226,7 +226,7 @@ export function Steps({ dict }: { dict: Dictionary }) {
               <span className={`grid h-12 w-12 place-items-center rounded-full ${tone.badge}`}>
                 <Icon aria-hidden size={22} strokeWidth={1.75} />
               </span>
-              <span className="text-[44px] font-light leading-none tracking-[-0.03em] text-ink/25 tabular-nums">0{i + 1}</span>
+              <span className="text-[44px] font-light leading-none tracking-[-0.03em] text-ink/55 tabular-nums">0{i + 1}</span>
             </div>
             <h3 className="heading-m m-0 sm:mt-4">{s.title}</h3>
             <p className="body m-0 text-ink-muted">{s.body}</p>

@@ -1,4 +1,4 @@
-import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { ApiError, assertSameOrigin, forbidDemo, handle, json, parseBody, requireUser } from "@/lib/server/api";
 import { logActivity } from "@/lib/server/activity";
 import { imageUpdateSchema } from "@/lib/server/schemas";
 import { refreshListings } from "@/lib/server/listings-cache";
@@ -43,6 +43,7 @@ export const DELETE = handle(async (req: Request, ctx: Ctx) => {
   assertSameOrigin(req);
   const { id, imageId } = await ctx.params;
   const { supabase, profile } = await requireUser("agent", "admin");
+  forbidDemo(profile);
   const { data: img } = await supabase
     .from("property_images")
     .select("storage_path")

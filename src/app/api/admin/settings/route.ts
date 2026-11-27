@@ -1,4 +1,4 @@
-import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { ApiError, assertSameOrigin, forbidDemo, handle, json, parseBody, requireUser } from "@/lib/server/api";
 import { settingsSchema } from "@/lib/server/schemas";
 
 /** GET /api/admin/settings — agents and admins (agents need the commission %). */
@@ -17,6 +17,7 @@ export const GET = handle(async () => {
 export const PATCH = handle(async (req: Request) => {
   assertSameOrigin(req);
   const { supabase, profile } = await requireUser("admin");
+  forbidDemo(profile);
   const { commissionPercent } = await parseBody(req, settingsSchema);
   const { data, error } = await supabase
     .from("settings")

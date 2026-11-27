@@ -10,6 +10,7 @@ import { tpl } from "@/lib/tpl";
 import { Badge } from "./panel-shell";
 import { alertError } from "./leads-board";
 import { panelApi } from "./api";
+import { RentalDocs, type DocRow } from "./rental-docs";
 
 export type Rental = {
   id: string;
@@ -22,6 +23,9 @@ export type Rental = {
   commission_percent: number;
   commission_amount: number;
   property: { slug: string; title: string; cover: string | null } | null;
+  docs: DocRow[];
+  accountDocs: DocRow[];
+  hasAccount: boolean;
 };
 export type FreeHome = {
   id: string;
@@ -72,6 +76,11 @@ export function RentalsBoard({
   const [personKey, setPersonKey] = useState(people.some((x) => x.key === initialPerson) ? initialPerson! : "");
   const [newPerson, setNewPerson] = useState({ name: "", email: "" });
   const [creatingPerson, setCreatingPerson] = useState(false);
+  const [who, setWho] = useState<"all" | "accounts" | "leads">("all");
+  const [justCreated, setJustCreated] = useState<string | null>(null);
+  // Typing the email of someone we already know: offer that person instead of a duplicate
+  const existing = creatingPerson && newPerson.email.includes("@") ? people.find((x) => x.email.toLowerCase() === newPerson.email.trim().toLowerCase()) : undefined;
+  const listed = people.filter((x) => (who === "all" ? true : who === "accounts" ? !!x.accountId : !x.accountId));
   const home = free.find((h) => h.id === homeId);
   const person = people.find((x) => x.key === personKey);
   const startInit = home?.availableFrom && home.availableFrom > today() ? home.availableFrom : today();
@@ -98,7 +107,7 @@ export function RentalsBoard({
     if (!home) return;
     setState("saving");
     try {
-      await panelApi("/api/rentals", "POST", {
+      const created = await panelApi("/api/rentals", "POST", {
         propertyId: home.id,
         tenantId: person?.accountId ?? undefined,
         tenantName,
@@ -108,6 +117,7 @@ export function RentalsBoard({
         monthlyRent: Number(rent),
       });
       setState("done");
+      setJustCreated((created.data as { id?: string } | undefined)?.id ?? null);
       setHomeId("");
       setPersonKey("");
       setNewPerson({ name: "", email: "" });
@@ -175,18 +185,34 @@ export function RentalsBoard({
                     <span className="ld-field__label">{r.tenantEmail}</span>
                     <input type="email" value={newPerson.email} maxLength={200} onChange={(e) => setNewPerson({ ...newPerson, email: e.target.value })} className="ld-field__control" />
                   </label>
+                  {existing && (
+                    <p className="m-0 flex flex-wrap items-center gap-2 rounded-md bg-azulejo-100 px-3 py-2 text-[14px] sm:col-span-2">
+                      {tpl(r.alreadyKnown, { name: existing.name })}
+                      <button type="button" className="ld-btn ld-btn--sm ld-btn--primary" onClick={() => { setPersonKey(existing.key); setCreatingPerson(false); }}>
+                        {r.useThem}
+                      </button>
+                    </p>
+                  )}
+                  <p className="m-0 text-[13px] text-ink-muted sm:col-span-2">{r.newPersonHint}</p>
                   <button type="button" className="ld-btn ld-btn--sm ld-btn--ghost justify-self-start" onClick={() => setCreatingPerson(false)}>
                     {r.searchPerson}
                   </button>
                 </div>
               ) : (
                 <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap gap-2" role="group" aria-label={r.whoFilter}>
+                    {(["all", "accounts", "leads"] as const).map((w) => (
+                      <button key={w} type="button" aria-pressed={who === w} onClick={() => setWho(w)} className={`ld-btn ld-btn--sm ${who === w ? "ld-btn--primary" : "ld-btn--secondary"}`}>
+                        {r.who[w]} ({people.filter((x) => (w === "all" ? true : w === "accounts" ? !!x.accountId : !x.accountId)).length})
+                      </button>
+                    ))}
+                  </div>
                   <Picker
-                    items={people}
+                    items={listed}
                     placeholder={r.searchPerson}
                     empty={r.noResults}
                     compact
-                    match={(x, q) => norm(`${x.name} ${x.email}`).includes(q)}
+                    match={(x, q) => q.split(/\s+/).every((w) => norm(`${x.name} ${x.email}`).includes(w))}
                     render={(x) => (
                       <button type="button" onClick={() => setPersonKey(x.key)} className="ld-press block w-full text-left">
                         <PersonCard x={x} />
@@ -249,7 +275,7 @@ export function RentalsBoard({
         )}
       </section>
 
-      <RentalList title={r.active} items={active} lang={lang} p={p} router={router} />
+      <RentalList title={r.active} items={active} lang={lang} p={p} router={router} openDocsFor={justCreated} />
       {history.length > 0 && <RentalList title={r.history} items={history} lang={lang} p={p} router={router} />}
     </div>
   );
@@ -353,7 +379,7 @@ function PersonCard({ x, selected = false }: { x: PersonOption; selected?: boole
   );
 }
 
-function RentalList({ title, items, lang, p, router }: { title: string; items: Rental[]; lang: Locale; p: PanelCopy; router: ReturnType<typeof useRouter> }) {
+function RentalList({ title, items, lang, p, router, openDocsFor }: { title: string; items: Rental[]; lang: Locale; p: PanelCopy; router: ReturnType<typeof useRouter>; openDocsFor?: string | null }) {
   const r = p.rentals;
   async function update(id: string, status: "ended" | "cancelled") {
     await panelApi(`/api/rentals/${id}`, "PATCH", { status, ...(status === "ended" ? { endDate: today() } : {}) }).catch(() => alertError(p));
@@ -369,7 +395,8 @@ function RentalList({ title, items, lang, p, router }: { title: string; items: R
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {items.map((x) => (
-            <li key={x.id} className="flex flex-col gap-3 rounded-xl bg-surface p-3 shadow-card sm:flex-row sm:items-center">
+            <li key={x.id} className="flex flex-col gap-3 rounded-xl bg-surface p-3 shadow-card">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <span className="relative hidden h-14 w-20 shrink-0 overflow-hidden rounded-md bg-surface-sunk sm:block">
                 {x.property?.cover && (
                   // eslint-disable-next-line @next/next/no-img-element -- small panel thumbnail from Storage
@@ -382,7 +409,8 @@ function RentalList({ title, items, lang, p, router }: { title: string; items: R
                   <strong className="truncate text-[15px] font-semibold">{x.property?.title ?? "—"}</strong>
                 </div>
                 <span className="text-[13px] text-ink-muted">
-                  {x.tenant_name ?? x.tenant_email ?? "—"} · {formatDate(x.start_date, lang)}
+                  {x.tenant_name ?? x.tenant_email ?? "—"}
+                  {x.tenant_email && x.tenant_name ? ` (${x.tenant_email})` : ""} · {x.hasAccount ? r.hasAccount : r.noAccount} · {formatDate(x.start_date, lang)}
                   {x.end_date ? ` → ${formatDate(x.end_date, lang)}` : ""} · {formatEUR(x.monthly_rent, lang)} · {r.commission}{" "}
                   {formatEUR(Number(x.commission_amount), lang)} ({Number(x.commission_percent)}%)
                 </span>
@@ -397,6 +425,8 @@ function RentalList({ title, items, lang, p, router }: { title: string; items: R
                   </button>
                 </div>
               )}
+              </div>
+              <RentalDocs rentalId={x.id} docs={x.docs} accountDocs={x.accountDocs} p={p} startOpen={openDocsFor === x.id} />
             </li>
           ))}
         </ul>

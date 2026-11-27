@@ -59,6 +59,7 @@ type Row = {
   featured: boolean;
   featured_order: number | null;
   visited_on: string | null;
+  video_url: string | null;
   agent_id: string;
   category_ids: string[];
   images: { path: string; alt: Localized; credit: Photo["credit"] }[];
@@ -131,6 +132,7 @@ export async function getListings(): Promise<Listings> {
       image: images[0]?.src ?? "/placeholder/apt-1.webp",
       imageAlt: images[0]?.alt ?? r.title,
       images,
+      videoUrl: r.video_url ?? undefined,
     };
   });
 

@@ -1,7 +1,10 @@
 import "server-only";
 import { NextResponse } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 import type { z } from "zod";
-import { isSupabaseConfigured } from "./env";
+import { createHash } from "node:crypto";
+import { isServiceRoleConfigured, isSupabaseConfigured } from "./env";
+import { supabaseAdmin } from "./supabase";
 import { supabaseForUser } from "./supabase";
 
 export type Role = "admin" | "agent" | "tenant" | "owner";
@@ -16,7 +19,7 @@ export class ApiError extends Error {
   }
 }
 
-export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
+export const json = (data: unknown, status = 200, headers?: Record<string, string>) => NextResponse.json(data, { status, headers });
 
 /** Wraps a route handler: maps ApiError to JSON and hides unexpected errors. */
 export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>, { needsSupabase = true } = {}) {
@@ -25,6 +28,7 @@ export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response
       if (needsSupabase && !isSupabaseConfigured()) throw new ApiError(503, "not_configured", "Supabase keys are missing");
       return await fn(...args);
     } catch (err) {
+      unstable_rethrow(err); // let Next's own signals (prerender bail-outs, redirects) through
       if (err instanceof ApiError) return json({ error: err.code, message: err.message }, err.status);
       console.error("[api]", err);
       return json({ error: "internal_error" }, 500);
@@ -57,24 +61,53 @@ export async function requireUser(...roles: Role[]) {
   } = await supabase.auth.getUser(); // verifies the JWT with Supabase, unlike getSession()
   if (!user) throw new ApiError(401, "unauthorized");
 
-  const { data: profile } = await supabase.from("profiles").select("id, role, full_name, preferred_lang, city_id").eq("id", user.id).single();
+  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).single();
   if (!profile) throw new ApiError(403, "no_profile");
   if (roles.length && !roles.includes(profile.role as Role)) throw new ApiError(403, "forbidden");
 
-  return { supabase, user, profile: profile as { id: string; role: Role; full_name: string | null; preferred_lang: string; city_id: string | null } };
+  return {
+    supabase,
+    user,
+    profile: {
+      id: profile.id as string,
+      role: profile.role as Role,
+      full_name: (profile.full_name ?? null) as string | null,
+      preferred_lang: profile.preferred_lang as string,
+      city_id: (profile.city_id ?? null) as string | null,
+      /** Demo accounts can look around and act, but never delete, change the team, or send real emails. */
+      is_demo: Boolean(profile.is_demo),
+    },
+  };
 }
 
 /**
- * Best-effort in-memory rate limit per key (e.g. IP). Good enough for a single server;
- * swap for a shared store (Upstash/Redis or a Supabase table) when deploying to many instances.
+ * Rate limit per key (usually route + IP). Two layers:
+ * 1. in-memory sliding window (instant, per server instance);
+ * 2. shared fixed window in Postgres (hit_rate_limit), so the limit holds across every
+ *    serverless instance. Keys are hashed: no raw IPs are stored. If the database is
+ *    unreachable the in-memory layer still applies (fail open, never blocks real users).
  */
 const hits = new Map<string, number[]>();
-export function rateLimit(key: string, max: number, windowMs: number) {
+export async function rateLimit(key: string, max: number, windowMs: number) {
   const now = Date.now();
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= max) throw new ApiError(429, "rate_limited");
   recent.push(now);
   hits.set(key, recent);
+
+  if (!isServiceRoleConfigured()) return;
+  const hashed = createHash("sha256").update(key).digest("base64url").slice(0, 32);
+  const { data, error } = await supabaseAdmin().rpc("hit_rate_limit", {
+    p_key: `${key.split(":")[0]}:${hashed}`,
+    p_window_seconds: Math.max(1, Math.round(windowMs / 1000)),
+    p_max: max,
+  });
+  if (!error && data === false) throw new ApiError(429, "rate_limited");
+}
+
+/** Demo accounts can't do destructive or team-changing actions. */
+export function forbidDemo(profile: { is_demo: boolean }) {
+  if (profile.is_demo) throw new ApiError(403, "demo_readonly", "Not available in the demo account");
 }
 
 export const clientIp = (req: Request) =>

@@ -21,12 +21,17 @@ const es = {
     statuses: { new: "Nueva", contacted: "Contactada", visit_scheduled: "Visita agendada", closed: "Cerrada" },
     times: "Horario preferido", moveIn: "Entrada", months: "meses", budget: "Presupuesto", situation: "Situación", tz: "Zona horaria",
     reply: "Responder por email", type: "Tipo", transcript: "Conversación con el asistente", home: "Piso",
+    follow: { today: "Para hoy", todayStat: "Pendientes para hoy", view: "Vista", list: "Lista", board: "Por estado", back: "Volver al tablero", move: "Mover a", due: "Seguimiento para hoy", waiting: "Sin responder · {n} d", next: "Próximo paso", lastReply: "Última respuesta", set: "Próximo paso", change: "Cambiar próximo paso", when: "Cuándo", what: "Qué hay que hacer", placeholder: "Por ejemplo: pedir nóminas", clear: "Quitar" },
+    replyBox: { open: "Responder", title: "Responder a {name}", lang: "Se envía en su idioma ({lang}). Puedes editarlo todo.", template: "Plantilla", templates: { first: "Primer contacto", documents: "Pedir documentos", visit: "Proponer visita", unavailable: "Ya no está libre" }, subject: "Asunto", body: "Mensaje", hint: "Se envía desde Landed con tu nombre y queda en Correos. La solicitud pasa a «Contactada».", send: "Enviar", sending: "Enviando…", sent: "Enviado. Lo verás en Correos y en el historial.", close: "Cerrar" },
   },
   agenda: {
     title: "Agenda de visitas", body: "Visitas por video agendadas. La hora está en Lisboa; a cada persona le llega en su zona horaria.",
     upcoming: "Próximas", past: "Anteriores", today: "Hoy", tomorrow: "Mañana", join: "Entrar a la videollamada",
     statuses: { scheduled: "Agendada", done: "Hecha", cancelled: "Cancelada", no_show: "No se presentó" },
     markDone: "Hecha", noShow: "No vino", cancel: "Cancelar", with: "con", theirTime: "Su hora",
+    scope: "Qué visitas ver", mine: "Mis visitas", all: "Todo el equipo", move: "Cambiar hora", moveSave: "Mover y avisar", moveHint: "La persona recibe la nueva hora con una invitación de calendario actualizada.", moved: "Visita movida. Avisamos a la persona.", clash: "Ya tienes otra visita a esa hora. Elige otra.",
+    bookedBy: { agent: "Agendada por el agente", tenant: "Reservó la persona", assistant: "Reservada con la IA" },
+    hours: { title: "Tu horario para visitas", summary: "{n} franjas", body: "Las personas pueden reservar dentro de estas horas (Lisboa), en huecos de 30 minutos. Nunca dos visitas a la vez.", defaults: "Aún usas el horario por defecto (lunes a viernes, 10–13 y 15–19). Ajústalo a tu semana.", day: "Día", from: "Desde", to: "Hasta", remove: "Quitar franja", add: "Añadir franja", save: "Guardar horario", saved: "Horario guardado" },
     new: "Agendar visita", dialogTitle: "Agendar visita por video", date: "Día", time: "Hora (Lisboa)", duration: "Duración",
     link: "Enlace de la videollamada (opcional)", linkHint: "Si lo dejas vacío, se crea una sala de Jitsi.", tenantTime: "Para {name} serán las {time}",
     book: "Agendar y avisar por email", booked: "Visita agendada. Le llegó el email con el enlace.", minutes: "min",
@@ -40,7 +45,7 @@ const es = {
   docs: { passport: "Pasaporte", contract: "Contrato de trabajo", payslips_3: "3 últimas nóminas", tax_return: "Declaración de la renta", bank_statements_3: "3 extractos bancarios", enrolment: "Matrícula", guarantor: "Garante" },
   activity: {
     title: "Historial", by: "por", empty: "Sin cambios todavía.",
-    actions: { status: "cambió el estado", assigned: "reasignó", note: "editó las notas", docs: "marcó documentos", visit_booked: "agendó una visita", visit_done: "marcó la visita como hecha", visit_cancelled: "canceló la visita", visit_no_show: "marcó que no vino", created: "creó el piso", submitted: "lo envió a revisión", updated: "editó el piso", featured: "cambió el destacado", approved: "lo aprobó y publicó", rejected: "lo devolvió al agente", photos_added: "subió fotos", photo_removed: "quitó una foto", cover: "cambió la portada", photo_edited: "editó una foto", rented: "lo marcó como alquilado", rental_ended: "terminó el alquiler", rental_cancelled: "canceló el alquiler", booked: "agendó", done: "hecha", cancelled: "cancelada", no_show: "no vino", role: "cambió el rol", profile: "editó el perfil" },
+    actions: { status: "cambió el estado", assigned: "reasignó", note: "editó las notas", docs: "marcó documentos", visit_booked: "agendó una visita", tenant_cancelled_visit: "canceló su visita", tenant_reschedule: "pidió otra hora", archived: "lo archivó", visit_done: "marcó la visita como hecha", visit_cancelled: "canceló la visita", visit_no_show: "marcó que no vino", created: "creó el piso", submitted: "lo envió a revisión", updated: "editó el piso", featured: "cambió el destacado", approved: "lo aprobó y publicó", rejected: "lo devolvió al agente", photos_added: "subió fotos", photo_removed: "quitó una foto", cover: "cambió la portada", photo_edited: "editó una foto", rented: "lo marcó como alquilado", rental_ended: "terminó el alquiler", rental_cancelled: "canceló el alquiler", booked: "agendó", done: "hecha", cancelled: "cancelada", no_show: "no vino", role: "cambió el rol", profile: "editó el perfil" },
   },
   metrics: {
     title: "Métricas", body: "Cómo va el negocio en los últimos 30 días, comparado con los 30 anteriores.",
@@ -72,7 +77,7 @@ const es = {
     title: "Pisos", body: "Todos los pisos: borradores, en revisión, publicados y alquilados.", add: "Nuevo piso", markRented: "Marcar alquilado",
     statuses: { draft: "Borrador", pending_review: "En revisión", published: "Publicado", reserved: "Reservado", rented: "Alquilado", archived: "Archivado" },
     photos: "fotos", featured: "Destacado en la home", approve: "Aprobar y publicar", reject: "Devolver al agente",
-    submit: "Enviar a revisión", archive: "Archivar", unarchive: "Volver a borrador",
+    submit: "Enviar a revisión", archive: "Archivar", unarchive: "Volver a borrador", archiveHint: "Deja de verse en la web. Puedes recuperarlo cuando quieras.", remove: "Borrar", removeConfirm: "¿Borrar para siempre? Pulsa otra vez", demoNo: "No disponible en la cuenta de demo.",
   },
   form: {
     owner: "Propietario (cuenta)", ownerNone: "Sin cuenta todavía", ownerHint: "Si el dueño tiene cuenta, verá este piso y sus alquileres en Tu cuenta.",
@@ -97,6 +102,8 @@ const es = {
     empty: "Todavía no hay fotos. Un piso necesita al menos 3 para publicarse bien.",
   },
   rentals: {
+    whoFilter: "Quién", who: { all: "Todas", accounts: "Con cuenta", leads: "Solo escribieron" }, alreadyKnown: "Ya conocemos a {name} con ese email.", useThem: "Usar esa persona", newPersonHint: "No hace falta que tenga cuenta. Después de confirmar puedes subir sus documentos al alquiler.", hasAccount: "con cuenta", noAccount: "sin cuenta",
+    docs: { title: "Documentos del alquiler", empty: "Todavía no hay documentos.", fromAccount: "Subidos por la persona desde su cuenta", type: "Tipo", upload: "Subir documento", uploading: "Subiendo…", remove: "Quitar", tooBig: "Máximo 10 MB.", hint: "PDF o foto, hasta 10 MB. Privado: solo el equipo y, si su email coincide con una cuenta, la persona.", types: { lease: "Contrato de arrendamiento", other: "Otro documento" } },
     title: "Alquileres", body: "Cuando alguien alquila, márcalo aquí: el piso sale de la web y la comisión se calcula sola.",
     add: "Marcar un piso como alquilado", stepHome: "¿Qué piso?", stepTenant: "¿Quién lo alquila?", stepTerms: "Fechas y precio",
     searchHome: "Buscar por título, barrio o ciudad", searchPerson: "Buscar entre la gente que ha contactado",
@@ -141,12 +148,17 @@ const en: Copy = {
     statuses: { new: "New", contacted: "Contacted", visit_scheduled: "Visit booked", closed: "Closed" },
     times: "Preferred times", moveIn: "Move-in", months: "months", budget: "Budget", situation: "Situation", tz: "Time zone",
     reply: "Reply by email", type: "Type", transcript: "Conversation with the assistant", home: "Home",
+    follow: { today: "For today", todayStat: "To do today", view: "View", list: "List", board: "By status", back: "Back to the board", move: "Move to", due: "Follow-up due", waiting: "No reply · {n} d", next: "Next step", lastReply: "Last reply", set: "Next step", change: "Change next step", when: "When", what: "What to do", placeholder: "e.g. ask for payslips", clear: "Clear" },
+    replyBox: { open: "Reply", title: "Reply to {name}", lang: "Sent in their language ({lang}). You can edit everything.", template: "Template", templates: { first: "First contact", documents: "Ask for documents", visit: "Offer a visit", unavailable: "No longer free" }, subject: "Subject", body: "Message", hint: "Sent from Landed with your name and logged in Emails. The request moves to “Contacted”.", send: "Send", sending: "Sending…", sent: "Sent. You'll see it in Emails and in the history.", close: "Close" },
   },
   agenda: {
     title: "Visit agenda", body: "Booked video visits. Times are in Lisbon; each person gets them in their own time zone.",
     upcoming: "Upcoming", past: "Past", today: "Today", tomorrow: "Tomorrow", join: "Join the video call",
     statuses: { scheduled: "Booked", done: "Done", cancelled: "Cancelled", no_show: "No-show" },
     markDone: "Done", noShow: "No-show", cancel: "Cancel", with: "with", theirTime: "Their time",
+    scope: "Which visits", mine: "My visits", all: "Whole team", move: "Change time", moveSave: "Move and notify", moveHint: "The person gets the new time with an updated calendar invite.", moved: "Visit moved. We told the person.", clash: "You already have a visit then. Pick another time.",
+    bookedBy: { agent: "Booked by the agent", tenant: "Booked by the person", assistant: "Booked with the AI" },
+    hours: { title: "Your hours for visits", summary: "{n} time ranges", body: "People can book inside these hours (Lisbon), in 30-minute slots. Never two visits at once.", defaults: "You're still on the default hours (Monday to Friday, 10–13 and 15–19). Adjust them to your week.", day: "Day", from: "From", to: "To", remove: "Remove range", add: "Add a range", save: "Save hours", saved: "Hours saved" },
     new: "Book a visit", dialogTitle: "Book a video visit", date: "Day", time: "Time (Lisbon)", duration: "Length",
     link: "Video call link (optional)", linkHint: "Leave it empty to create a Jitsi room.", tenantTime: "For {name} it will be {time}",
     book: "Book and email the details", booked: "Visit booked. The email with the link is on its way.", minutes: "min",
@@ -160,7 +172,7 @@ const en: Copy = {
   docs: { passport: "Passport", contract: "Work contract", payslips_3: "Last 3 payslips", tax_return: "Tax return", bank_statements_3: "3 bank statements", enrolment: "Enrolment", guarantor: "Guarantor" },
   activity: {
     title: "History", by: "by", empty: "No changes yet.",
-    actions: { status: "changed the status", assigned: "reassigned it", note: "edited the notes", docs: "ticked documents", visit_booked: "booked a visit", visit_done: "marked the visit as done", visit_cancelled: "cancelled the visit", visit_no_show: "marked a no-show", created: "created the home", submitted: "sent it for review", updated: "edited the home", featured: "changed the featured flag", approved: "approved and published it", rejected: "sent it back to the agent", photos_added: "uploaded photos", photo_removed: "removed a photo", cover: "changed the cover", photo_edited: "edited a photo", rented: "marked it as rented", rental_ended: "ended the rental", rental_cancelled: "cancelled the rental", booked: "booked", done: "done", cancelled: "cancelled", no_show: "no-show", role: "changed the role", profile: "edited the profile" },
+    actions: { status: "changed the status", assigned: "reassigned it", note: "edited the notes", docs: "ticked documents", visit_booked: "booked a visit", tenant_cancelled_visit: "cancelled their visit", tenant_reschedule: "asked for another time", archived: "archived it", visit_done: "marked the visit as done", visit_cancelled: "cancelled the visit", visit_no_show: "marked a no-show", created: "created the home", submitted: "sent it for review", updated: "edited the home", featured: "changed the featured flag", approved: "approved and published it", rejected: "sent it back to the agent", photos_added: "uploaded photos", photo_removed: "removed a photo", cover: "changed the cover", photo_edited: "edited a photo", rented: "marked it as rented", rental_ended: "ended the rental", rental_cancelled: "cancelled the rental", booked: "booked", done: "done", cancelled: "cancelled", no_show: "no-show", role: "changed the role", profile: "edited the profile" },
   },
   metrics: {
     title: "Metrics", body: "How the business is doing over the last 30 days, compared with the 30 before.",
@@ -192,7 +204,7 @@ const en: Copy = {
     title: "Homes", body: "Every home: drafts, in review, published and rented.", add: "New home", markRented: "Mark as rented",
     statuses: { draft: "Draft", pending_review: "In review", published: "Published", reserved: "Reserved", rented: "Rented", archived: "Archived" },
     photos: "photos", featured: "Featured on the homepage", approve: "Approve and publish", reject: "Send back to agent",
-    submit: "Send for review", archive: "Archive", unarchive: "Back to draft",
+    submit: "Send for review", archive: "Archive", unarchive: "Back to draft", archiveHint: "It stops showing on the site. You can bring it back any time.", remove: "Delete", removeConfirm: "Delete forever? Press again", demoNo: "Not available in the demo account.",
   },
   form: {
     owner: "Owner (account)", ownerNone: "No account yet", ownerHint: "If the owner has an account, they'll see this home and its rentals in their account.",
@@ -217,6 +229,8 @@ const en: Copy = {
     empty: "No photos yet. A home needs at least 3 to look good on the website.",
   },
   rentals: {
+    whoFilter: "Who", who: { all: "Everyone", accounts: "With an account", leads: "Only wrote to us" }, alreadyKnown: "We already know {name} with that email.", useThem: "Use that person", newPersonHint: "They don't need an account. After confirming you can upload their documents to the rental.", hasAccount: "has an account", noAccount: "no account",
+    docs: { title: "Rental documents", empty: "No documents yet.", fromAccount: "Uploaded by the person from their account", type: "Type", upload: "Upload document", uploading: "Uploading…", remove: "Remove", tooBig: "10 MB max.", hint: "PDF or photo, up to 10 MB. Private: only the team and, if their email matches an account, the person.", types: { lease: "Lease agreement", other: "Other document" } },
     title: "Rentals", body: "When someone rents, mark it here: the home leaves the website and the commission is worked out for you.",
     add: "Mark a home as rented", stepHome: "Which home?", stepTenant: "Who's renting it?", stepTerms: "Dates and price",
     searchHome: "Search by title, neighborhood or city", searchPerson: "Search the people who got in touch",
@@ -259,12 +273,17 @@ const pt: Copy = {
     statuses: { new: "Novo", contacted: "Contactado", visit_scheduled: "Visita marcada", closed: "Fechado" },
     times: "Horário preferido", moveIn: "Entrada", months: "meses", budget: "Orçamento", situation: "Situação", tz: "Fuso horário",
     reply: "Responder por email", type: "Tipo", transcript: "Conversa com o assistente", home: "Casa",
+    follow: { today: "Para hoje", todayStat: "Pendentes para hoje", view: "Vista", list: "Lista", board: "Por estado", back: "Voltar ao quadro", move: "Mover para", due: "Seguimento para hoje", waiting: "Sem resposta · {n} d", next: "Próximo passo", lastReply: "Última resposta", set: "Próximo passo", change: "Mudar próximo passo", when: "Quando", what: "O que fazer", placeholder: "Por exemplo: pedir recibos", clear: "Remover" },
+    replyBox: { open: "Responder", title: "Responder a {name}", lang: "Vai na língua da pessoa ({lang}). Podes editar tudo.", template: "Modelo", templates: { first: "Primeiro contacto", documents: "Pedir documentos", visit: "Propor visita", unavailable: "Já não está livre" }, subject: "Assunto", body: "Mensagem", hint: "É enviado pela Landed com o teu nome e fica em Emails. O pedido passa a «Contactado».", send: "Enviar", sending: "A enviar…", sent: "Enviado. Vais vê-lo em Emails e no histórico.", close: "Fechar" },
   },
   agenda: {
     title: "Agenda de visitas", body: "Visitas por vídeo marcadas. A hora está em Lisboa; cada pessoa recebe-a no seu fuso horário.",
     upcoming: "Próximas", past: "Anteriores", today: "Hoje", tomorrow: "Amanhã", join: "Entrar na videochamada",
     statuses: { scheduled: "Marcada", done: "Feita", cancelled: "Cancelada", no_show: "Não apareceu" },
-    markDone: "Feita", noShow: "Não veio", cancel: "Cancelar", with: "com", theirTime: "Hora dela",
+    markDone: "Feita", noShow: "Não veio", cancel: "Cancelar", with: "com", theirTime: "Hora da pessoa",
+    scope: "Que visitas ver", mine: "As minhas visitas", all: "Toda a equipa", move: "Mudar hora", moveSave: "Mover e avisar", moveHint: "A pessoa recebe a nova hora com um convite de calendário atualizado.", moved: "Visita movida. Avisámos a pessoa.", clash: "Já tens outra visita a essa hora. Escolhe outra.",
+    bookedBy: { agent: "Marcada pelo agente", tenant: "Marcada pela pessoa", assistant: "Marcada com a IA" },
+    hours: { title: "O teu horário para visitas", summary: "{n} intervalos", body: "As pessoas podem marcar dentro destas horas (Lisboa), em blocos de 30 minutos. Nunca duas visitas ao mesmo tempo.", defaults: "Ainda usas o horário padrão (segunda a sexta, 10–13 e 15–19). Ajusta-o à tua semana.", day: "Dia", from: "Das", to: "Às", remove: "Remover intervalo", add: "Adicionar intervalo", save: "Guardar horário", saved: "Horário guardado" },
     new: "Marcar visita", dialogTitle: "Marcar visita por vídeo", date: "Dia", time: "Hora (Lisboa)", duration: "Duração",
     link: "Link da videochamada (opcional)", linkHint: "Se ficar vazio, cria-se uma sala Jitsi.", tenantTime: "Para {name} serão {time}",
     book: "Marcar e avisar por email", booked: "Visita marcada. O email com o link já seguiu.", minutes: "min",
@@ -278,7 +297,7 @@ const pt: Copy = {
   docs: { passport: "Passaporte", contract: "Contrato de trabalho", payslips_3: "3 últimos recibos", tax_return: "Declaração de IRS", bank_statements_3: "3 extratos bancários", enrolment: "Matrícula", guarantor: "Fiador" },
   activity: {
     title: "Histórico", by: "por", empty: "Ainda sem alterações.",
-    actions: { status: "mudou o estado", assigned: "reatribuiu", note: "editou as notas", docs: "marcou documentos", visit_booked: "marcou uma visita", visit_done: "marcou a visita como feita", visit_cancelled: "cancelou a visita", visit_no_show: "marcou que não veio", created: "criou a casa", submitted: "enviou para revisão", updated: "editou a casa", featured: "mudou o destaque", approved: "aprovou e publicou", rejected: "devolveu ao agente", photos_added: "carregou fotos", photo_removed: "removeu uma foto", cover: "mudou a capa", photo_edited: "editou uma foto", rented: "marcou como arrendada", rental_ended: "terminou o arrendamento", rental_cancelled: "cancelou o arrendamento", booked: "marcou", done: "feita", cancelled: "cancelada", no_show: "não veio", role: "mudou a função", profile: "editou o perfil" },
+    actions: { status: "mudou o estado", assigned: "reatribuiu", note: "editou as notas", docs: "marcou documentos", visit_booked: "marcou uma visita", tenant_cancelled_visit: "cancelou a visita", tenant_reschedule: "pediu outra hora", archived: "arquivou", visit_done: "marcou a visita como feita", visit_cancelled: "cancelou a visita", visit_no_show: "marcou que não veio", created: "criou a casa", submitted: "enviou para revisão", updated: "editou a casa", featured: "mudou o destaque", approved: "aprovou e publicou", rejected: "devolveu ao agente", photos_added: "carregou fotos", photo_removed: "removeu uma foto", cover: "mudou a capa", photo_edited: "editou uma foto", rented: "marcou como arrendada", rental_ended: "terminou o arrendamento", rental_cancelled: "cancelou o arrendamento", booked: "marcou", done: "feita", cancelled: "cancelada", no_show: "não veio", role: "mudou a função", profile: "editou o perfil" },
   },
   metrics: {
     title: "Métricas", body: "Como está a correr o negócio nos últimos 30 dias, comparado com os 30 anteriores.",
@@ -310,7 +329,7 @@ const pt: Copy = {
     title: "Casas", body: "Todas as casas: rascunhos, em revisão, publicadas e arrendadas.", add: "Nova casa", markRented: "Marcar arrendada",
     statuses: { draft: "Rascunho", pending_review: "Em revisão", published: "Publicada", reserved: "Reservada", rented: "Arrendada", archived: "Arquivada" },
     photos: "fotos", featured: "Destaque na página inicial", approve: "Aprovar e publicar", reject: "Devolver ao agente",
-    submit: "Enviar para revisão", archive: "Arquivar", unarchive: "Voltar a rascunho",
+    submit: "Enviar para revisão", archive: "Arquivar", unarchive: "Voltar a rascunho", archiveHint: "Deixa de aparecer no site. Podes recuperá-la quando quiseres.", remove: "Apagar", removeConfirm: "Apagar para sempre? Carrega outra vez", demoNo: "Não disponível na conta de demo.",
   },
   form: {
     owner: "Proprietário (conta)", ownerNone: "Ainda sem conta", ownerHint: "Se o proprietário tiver conta, vê esta casa e os arrendamentos na sua conta.",
@@ -335,6 +354,8 @@ const pt: Copy = {
     empty: "Ainda não há fotos. Uma casa precisa de pelo menos 3 para ficar bem no site.",
   },
   rentals: {
+    whoFilter: "Quem", who: { all: "Todas", accounts: "Com conta", leads: "Só escreveram" }, alreadyKnown: "Já conhecemos {name} com esse email.", useThem: "Usar essa pessoa", newPersonHint: "Não precisa de ter conta. Depois de confirmar podes carregar os documentos no arrendamento.", hasAccount: "com conta", noAccount: "sem conta",
+    docs: { title: "Documentos do arrendamento", empty: "Ainda não há documentos.", fromAccount: "Carregados pela pessoa na sua conta", type: "Tipo", upload: "Carregar documento", uploading: "A carregar…", remove: "Remover", tooBig: "Máximo 10 MB.", hint: "PDF ou foto, até 10 MB. Privado: só a equipa e, se o email coincidir com uma conta, a pessoa.", types: { lease: "Contrato de arrendamento", other: "Outro documento" } },
     title: "Arrendamentos", body: "Quando alguém arrenda, marca aqui: a casa sai do site e a comissão é calculada sozinha.",
     add: "Marcar uma casa como arrendada", stepHome: "Que casa?", stepTenant: "Quem a arrenda?", stepTerms: "Datas e preço",
     searchHome: "Procurar por título, bairro ou cidade", searchPerson: "Procurar entre as pessoas que entraram em contacto",

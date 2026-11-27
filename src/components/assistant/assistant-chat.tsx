@@ -8,6 +8,7 @@ import { ArrowUp, Check, Sparkles, X } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
+const STORE = "ld-chat-v1";
 const EVENT = "landed:assistant";
 type HomeCard = { slug: string; title: Record<string, string>; neighborhood: string; total: number; bedrooms: number; image: string; minutes: number | null };
 type Msg = { role: "user" | "assistant"; content: string; homes?: HomeCard[] };
@@ -40,8 +41,8 @@ export function AssistantChat({
   const id = useId();
   const [msgs, setMsgs] = useState<Msg[]>([{ role: "assistant", content: t.greeting }]);
   const [busy, setBusy] = useState(false);
-  const [state, setState] = useState<"ok" | "unavailable" | "error">("ok");
-  const [handoff, setHandoff] = useState<{ documents: string[]; visit: boolean; agent: string | null } | null>(null);
+  const [state, setState] = useState<"ok" | "unavailable" | "error" | "limited">("ok");
+  const [handoff, setHandoff] = useState<{ documents: string[]; visit: boolean; agent: string | null; bookedAt?: string | null; tz?: string | null } | null>(null);
   const [ctx, setCtx] = useState<Ctx>(null);
 
   useEffect(() => {
@@ -55,6 +56,31 @@ export function AssistantChat({
     window.addEventListener(EVENT, open);
     return () => window.removeEventListener(EVENT, open);
   }, [t.greeting, t.greetingHome, t.greetingThisHome]);
+
+  // Keep the conversation across reloads and page changes in this tab (sessionStorage: per tab, gone when it closes)
+  const restored = useRef(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORE) ?? "null") as { msgs: Msg[]; handoff: typeof handoff } | null;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore after hydration
+      if (saved && saved.msgs?.length > 1) setMsgs(saved.msgs.slice(-40));
+      if (saved?.handoff) setHandoff(saved.handoff);
+    } catch {}
+    restored.current = true;
+  }, []);
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      if (msgs.length > 1) sessionStorage.setItem(STORE, JSON.stringify({ msgs: msgs.slice(-40), handoff }));
+      else sessionStorage.removeItem(STORE);
+    } catch {}
+  }, [msgs, handoff]);
+
+  function restart() {
+    setMsgs([{ role: "assistant", content: ctx ? (ctx.title ? tpl(t.greetingHome, { title: ctx.title }) : t.greetingThisHome) : t.greeting }]);
+    setHandoff(null);
+    setState("ok");
+  }
 
   useEffect(() => {
     listRef.current?.lastElementChild?.scrollIntoView({ block: "end" });
@@ -77,14 +103,15 @@ export function AssistantChat({
         lang,
         messages: next.slice(-30).map(({ role, content }) => ({ role, content })),
         ...(ctx ? { context: { slug: ctx.slug } } : {}),
+        shown: [...new Set(next.flatMap((m) => m.homes?.map((h) => h.slug) ?? []))].slice(-12),
       }),
     }).catch(() => null);
     setBusy(false);
     if (!res?.ok) {
-      setState(res?.status === 503 ? "unavailable" : "error");
+      setState(res?.status === 503 ? "unavailable" : res?.status === 429 ? "limited" : "error");
       return;
     }
-    const d = (await res.json()) as { reply: string; handoff: { documents: string[]; visit: boolean; agent: string | null } | null; homes?: HomeCard[] };
+    const d = (await res.json()) as { reply: string; handoff: { documents: string[]; visit: boolean; agent: string | null; bookedAt?: string | null; tz?: string | null } | null; homes?: HomeCard[] };
     if (d.reply || d.homes?.length) setMsgs((m) => [...m, { role: "assistant", content: d.reply, homes: d.homes }]);
     if (d.handoff) setHandoff(d.handoff);
   }
@@ -100,11 +127,18 @@ export function AssistantChat({
           {t.title}
           <span className="rounded-full bg-surface-sunk px-2 py-0.5 text-[11px] font-bold tracking-[0.08em] text-ink-muted">{t.aiTag}</span>
         </h1>
+        <div className="flex items-center gap-1">
+        {msgs.length > 1 && (
+          <button type="button" onClick={restart} className="ld-btn ld-btn--sm ld-btn--ghost whitespace-nowrap">
+            {t.restart}
+          </button>
+        )}
         <form method="dialog">
           <button type="submit" aria-label={t.close} className="ld-press grid h-10 w-10 place-items-center rounded-full hover:bg-surface-sunk">
             <X aria-hidden size={20} strokeWidth={1.75} />
           </button>
         </form>
+        </div>
       </header>
 
       <ol ref={listRef} className="m-0 flex flex-1 list-none flex-col gap-3 overflow-y-auto p-5" aria-live="polite">
@@ -154,7 +188,7 @@ export function AssistantChat({
         )}
         {handoff && (
           <li className="ld-rise flex flex-col gap-2 rounded-lg border border-[var(--azulejo-100)] bg-azulejo-100/60 p-4 text-[14px]">
-            <strong className="font-semibold text-brand">{handoff.visit ? tpl(t.handoffVisit, { agent: handoff.agent ?? "Landed" }) : t.handoff}</strong>
+            <strong className="font-semibold text-brand">{handoff.bookedAt ? tpl(t.handoffBooked, { agent: handoff.agent ?? "Landed", when: (() => { const o: Intl.DateTimeFormatOptions = { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }; try { return new Intl.DateTimeFormat(lang, { ...o, timeZone: handoff.tz ?? undefined }).format(new Date(handoff.bookedAt)); } catch { return new Intl.DateTimeFormat(lang, o).format(new Date(handoff.bookedAt)); } })() }) : handoff.visit ? tpl(t.handoffVisit, { agent: handoff.agent ?? "Landed" }) : t.handoff}</strong>
             {handoff.documents.length > 0 && (
               <>
                 <span>{t.docs}</span>
@@ -172,8 +206,8 @@ export function AssistantChat({
         )}
         {state !== "ok" && (
           <li role="alert" className="flex flex-col items-start gap-3 rounded-lg bg-telha-100 p-4 text-[14px]">
-            {state === "unavailable" ? t.unavailable : t.error}
-            {state === "unavailable" && (
+            {state === "unavailable" ? t.unavailable : state === "limited" ? t.limited : t.error}
+            {(state === "unavailable" || state === "limited") && (
               <Link href={`/${lang}/contact`} className="ld-btn ld-btn--sm ld-btn--primary" onClick={() => ref.current?.close()}>
                 {t.contactCta}
               </Link>
@@ -190,7 +224,7 @@ export function AssistantChat({
           id={`${id}-msg`}
           name="msg"
           rows={1}
-          maxLength={2000}
+          maxLength={1000}
           autoFocus
           placeholder={t.placeholder}
           onKeyDown={(e) => {

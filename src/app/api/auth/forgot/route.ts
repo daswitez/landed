@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   try {
     assertSameOrigin(req);
     if (!isSupabaseConfigured()) throw new ApiError(503, "not_configured");
-    rateLimit(`forgot:${clientIp(req)}`, 5, 60 * 60 * 1000);
+    await rateLimit(`forgot:${clientIp(req)}`, 5, 60 * 60 * 1000);
     const { email, lang: l } = await parseBody(req, forgotPasswordSchema);
     const supabase = await supabaseForUser();
     const { error } = await supabase.auth.resetPasswordForEmail(email, {

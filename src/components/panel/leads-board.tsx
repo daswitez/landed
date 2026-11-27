@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { KeyRound, Mail, Phone } from "lucide-react";
+import { AlarmClock, Columns3, KeyRound, List, Mail, Phone } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatDate, formatEUR } from "@/lib/format";
@@ -13,6 +13,8 @@ import { ScheduleVisit } from "./schedule-visit";
 import { ActivityList, type ActivityEntry } from "./activity-list";
 import { requiredDocuments } from "@/lib/data/catalog";
 import { panelApi } from "./api";
+import { NextAction, ReplyDialog } from "./lead-followup";
+import { leadUrgency } from "@/lib/lead-urgency";
 
 export type Lead = {
   id: string;
@@ -36,23 +38,35 @@ export type Lead = {
   created_at: string;
   property_id: string | null;
   documents_received: string[];
+  next_action_at: string | null;
+  next_action_note: string | null;
+  last_reply_at: string | null;
   properties: { slug: string; title: Record<string, string> } | null;
 };
+
 
 const INTENT_TONE = { visit: "brand", apply: "success", ask: "warning", contact: "neutral", assistant: "neutral" } as const;
 const STATUS_TONE = { new: "danger", contacted: "brand", visit_scheduled: "success", closed: "neutral" } as const;
 
-export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activity = {}, p }: { lang: Locale; leads: Lead[]; me: string; isAdmin: boolean; agents: Record<string, string>; files?: Record<string, { id: string; doc_type: string; file_name: string }[]>; activity?: Record<string, ActivityEntry[]>; p: PanelCopy }) {
+export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activity = {}, now, siteUrl, p }: { lang: Locale; leads: Lead[]; me: string; isAdmin: boolean; agents: Record<string, string>; files?: Record<string, { id: string; doc_type: string; file_name: string }[]>; activity?: Record<string, ActivityEntry[]>; now: number; siteUrl: string; p: PanelCopy }) {
   const router = useRouter();
   const [status, setStatus] = useState<string>("open");
   const [intent, setIntent] = useState<string>("all");
   const [whose, setWhose] = useState<"mine" | "all">(isAdmin ? "all" : "mine");
+  const [view, setView] = useState<"list" | "board">("list");
+  const [todo, setTodo] = useState(false);
+  const [focus, setFocus] = useState<string | null>(null);
   const shown = leads.filter(
     (l) =>
+      (focus ? l.id === focus : true) &&
       (status === "all" || (status === "open" ? l.status !== "closed" : l.status === status)) &&
       (intent === "all" || l.intent === intent) &&
-      (whose === "all" || l.assigned_agent_id === me || !l.assigned_agent_id),
+      (whose === "all" || l.assigned_agent_id === me || !l.assigned_agent_id) &&
+      (!todo || leadUrgency(l, now) !== null),
   );
+  const todoCount = leads.filter((l) => (whose === "all" || l.assigned_agent_id === me || !l.assigned_agent_id) && leadUrgency(l, now)).length;
+  const f = p.leads.follow;
+  const homeLink = (l: Lead) => (l.properties ? `${siteUrl}/${["es", "pt", "en"].includes(l.lang) ? l.lang : "en"}/apartments/${l.properties.slug}?visita=1` : null);
 
   async function patch(id: string, body: object) {
     await panelApi(`/api/leads/${id}`, "PATCH", body).catch(() => alertError(p));
@@ -88,11 +102,65 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
             <option key={k} value={k}>{v}</option>
           ))}
         </Select>
+        <button type="button" aria-pressed={todo} onClick={() => setTodo(!todo)} className={`ld-btn ld-btn--sm ${todo ? "bg-telha text-white" : "ld-btn--secondary"}`}>
+          <AlarmClock aria-hidden strokeWidth={1.75} />
+          {f.today} ({todoCount})
+        </button>
+        <div className="ml-auto flex gap-1 rounded-full bg-surface-sunk p-1" role="group" aria-label={f.view}>
+          {(["list", "board"] as const).map((v) => (
+            <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); setFocus(null); }} className="ld-press flex h-9 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-ink-muted aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-card">
+              {v === "list" ? <List aria-hidden size={16} strokeWidth={1.75} /> : <Columns3 aria-hidden size={16} strokeWidth={1.75} />}
+              {v === "list" ? f.list : f.board}
+            </button>
+          ))}
+        </div>
       </div>
+      {focus && (
+        <button type="button" className="ld-btn ld-btn--sm ld-btn--ghost self-start" onClick={() => { setFocus(null); setView("board"); }}>
+          ← {f.back}
+        </button>
+      )}
+
+      {view === "board" && !focus && (
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
+          {(["new", "contacted", "visit_scheduled", "closed"] as const).map((col) => {
+            const list = shown.filter((l) => l.status === col);
+            return (
+              <section key={col} aria-label={p.leads.statuses[col]} className="flex flex-col gap-2 rounded-xl bg-surface-sunk p-3">
+                <h2 className="m-0 flex items-center justify-between text-[14px] font-semibold">
+                  {p.leads.statuses[col]} <span className="font-normal text-ink-muted">{list.length}</span>
+                </h2>
+                {list.map((l) => {
+                  const u = leadUrgency(l, now);
+                  return (
+                    <article key={l.id} className="flex flex-col gap-2 rounded-lg bg-surface p-3 shadow-card">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Badge tone={INTENT_TONE[l.intent]}>{p.leads.intents[l.intent]}</Badge>
+                        {u && <Badge tone="danger">{u.kind === "due" ? f.due : f.waiting.replace("{n}", String(Math.max(1, u.days)))}</Badge>}
+                      </div>
+                      <button type="button" className="m-0 truncate text-left text-[15px] font-semibold hover:underline" onClick={() => { setFocus(l.id); setView("list"); }}>
+                        {l.full_name || l.email}
+                      </button>
+                      {l.properties && <span className="truncate text-[13px] text-ink-muted">{l.properties.title[lang] ?? l.properties.slug}</span>}
+                      {l.next_action_note && <span className="truncate text-[13px]">→ {l.next_action_note}</span>}
+                      <label className="sr-only" htmlFor={`bst-${l.id}`}>{f.move}</label>
+                      <select id={`bst-${l.id}`} value={l.status} onChange={(e) => patch(l.id, { status: e.target.value })} className="ld-field__control ld-field__control--sm">
+                        {Object.entries(p.leads.statuses).map(([k, v]) => (
+                          <option key={k} value={k}>{v}</option>
+                        ))}
+                      </select>
+                    </article>
+                  );
+                })}
+              </section>
+            );
+          })}
+        </div>
+      )}
 
       {shown.length === 0 && <p className="body m-0 rounded-xl bg-surface-sunk p-8 text-ink-muted">{p.common.empty}</p>}
 
-      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+      {(view === "list" || focus) && <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {shown.map((l) => (
           <li key={l.id} className="flex flex-col gap-4 rounded-xl bg-surface p-5 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -103,6 +171,10 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
                   <span className="text-[13px] text-ink-muted">
                     {formatDate(l.created_at.slice(0, 10), lang)} · {l.lang.toUpperCase()}
                   </span>
+                  {(() => {
+                    const u = leadUrgency(l, now);
+                    return u ? <Badge tone="danger">{u.kind === "due" ? f.due : f.waiting.replace("{n}", String(Math.max(1, u.days)))}</Badge> : null;
+                  })()}
                 </div>
                 <h2 className="m-0 text-[17px] font-semibold">{l.full_name || l.email}</h2>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
@@ -174,6 +246,17 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
 
             {l.notes && <p className="body m-0 whitespace-pre-wrap rounded-lg bg-surface-sunk p-4">{l.notes}</p>}
 
+            {(l.next_action_at || l.last_reply_at) && (
+              <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+                {l.next_action_at && (
+                  <span className={Date.parse(l.next_action_at) <= now ? "font-semibold text-telha" : ""}>
+                    {f.next}: {formatDate(l.next_action_at.slice(0, 10), lang)}{l.next_action_note ? ` · ${l.next_action_note}` : ""}
+                  </span>
+                )}
+                {l.last_reply_at && <span className="text-ink-muted">{f.lastReply}: {formatDate(l.last_reply_at.slice(0, 10), lang)}</span>}
+              </p>
+            )}
+
             {l.transcript?.length > 0 && (
               <details className="text-[14px]">
                 <summary className="cursor-pointer font-semibold text-brand">{p.leads.transcript}</summary>
@@ -197,6 +280,18 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
             <ActivityList entries={activity[l.id] ?? []} lang={lang} p={p} />
 
             <div className="flex flex-wrap gap-2">
+            {l.status !== "closed" && (
+              <ReplyDialog
+                leadId={l.id}
+                lang={l.lang}
+                name={l.full_name || l.email}
+                agent={agents[me] ?? "Landed"}
+                home={l.properties ? (l.properties.title[l.lang] ?? l.properties.title.en ?? null) : null}
+                link={homeLink(l)}
+                docs={(requiredDocuments[(l.situation ?? "employed") as keyof typeof requiredDocuments] ?? requiredDocuments.employed).filter((d) => !(l.documents_received ?? []).includes(d)).map((d) => p.docs[d as keyof typeof p.docs] ?? d)}
+                p={p}
+              />
+            )}
             {l.intent !== "contact" && l.status !== "closed" && (
               <ScheduleVisit
                 lang={lang}
@@ -221,10 +316,11 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
                 {p.tenants.rentedHere}
               </Link>
             )}
+            {l.status !== "closed" && <NextAction leadId={l.id} at={l.next_action_at} note={l.next_action_note} now={now} p={p} />}
             </div>
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   );
 }

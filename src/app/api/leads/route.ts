@@ -13,7 +13,7 @@ import { leadReceived, leadToAgent } from "@/lib/server/email-templates";
  */
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
-  rateLimit(`lead:${clientIp(req)}`, 8, 10 * 60 * 1000);
+  await rateLimit(`lead:${clientIp(req)}`, 8, 10 * 60 * 1000);
   const b = await parseBody(req, leadSchema);
   if (b.website) return json({ ok: true }, 201); // honeypot: pretend it worked
   if (!isServiceRoleConfigured()) throw new ApiError(503, "not_configured");

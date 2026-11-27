@@ -22,7 +22,7 @@ export const GET = handle(async () => {
 /** POST /api/saved { slug }: save a home. Saving twice is fine. */
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
-  rateLimit(`saved:${clientIp(req)}`, 60, 60 * 1000);
+  await rateLimit(`saved:${clientIp(req)}`, 60, 60 * 1000);
   const { user, supabase } = await requireUser();
   const { slug } = await parseBody(req, savedHomeSchema);
   if (!(await getApartment(slug))) throw new ApiError(404, "unknown_home");

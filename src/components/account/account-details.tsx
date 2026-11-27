@@ -43,6 +43,7 @@ export function AccountDetails({
   docLabels,
   uploaded,
   docsT,
+  staff = false,
 }: {
   lang: Locale;
   t: T;
@@ -52,6 +53,8 @@ export function AccountDetails({
   /** Files already uploaded, and the uploader's copy (people who rent can hand documents in). */
   uploaded?: MyDocument[];
   docsT?: Dictionary["auth"]["account"]["documents"];
+  /** Agents and admins: only the basics, no renting fields or documents. */
+  staff?: boolean;
 }) {
   const p = t.profile;
   const formRef = useRef<HTMLFormElement>(null);
@@ -93,14 +96,14 @@ export function AccountDetails({
         onSubmit={onSubmit}
         onChange={() => state === "saved" && setState("idle")}
         aria-labelledby="profile-title"
-        className="flex min-w-0 flex-col gap-6 rounded-xl bg-surface p-5 shadow-card sm:p-10 lg:col-span-7"
+        className={`flex min-w-0 flex-col gap-6 rounded-xl bg-surface p-5 shadow-card sm:p-10 ${staff ? "lg:col-span-12" : "lg:col-span-7"}`}
       >
         <input type="hidden" name="lang" value={lang} />
         <div className="flex flex-col gap-2">
           <h2 id="profile-title" className="m-0 text-[26px] font-semibold tracking-[-0.015em]">
             {p.title}
           </h2>
-          <p className="body-m m-0 text-ink-muted">{p.body}</p>
+          <p className="body-m m-0 text-ink-muted">{staff ? p.staffBody : p.body}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -128,13 +131,14 @@ export function AccountDetails({
             </p>
           </div>
           <div className="ld-field">
-            <label className="ld-field__label" htmlFor="p-lang">{p.preferredLang}</label>
+            <label className="ld-field__label" htmlFor="p-lang">{staff ? p.staffLang : p.preferredLang}</label>
             <select id="p-lang" name="preferredLang" defaultValue={initial.preferredLang} className="ld-field__control">
               {(Object.keys(LANG_NAMES) as Locale[]).map((l) => (
                 <option key={l} value={l}>{LANG_NAMES[l]}</option>
               ))}
             </select>
           </div>
+          {!staff && (<>
           <div className="ld-field">
             <label className="ld-field__label" htmlFor="p-situation">{p.situation}</label>
             <select
@@ -164,6 +168,7 @@ export function AccountDetails({
               <input id="p-budget" name="budgetMax" type="number" inputMode="numeric" min={0} max={100000} step={50} defaultValue={initial.budgetMax ?? ""} className="ld-field__control" />
             </div>
           </div>
+          </>)}
           <div className="ld-field sm:col-span-2">
             <label className="ld-field__label" htmlFor="p-tz">{p.timezone}</label>
             <select id="p-tz" name="timezone" value={tzValue} onChange={(e) => setTz(e.target.value)} className="ld-field__control">
@@ -173,10 +178,12 @@ export function AccountDetails({
               ))}
             </select>
           </div>
+          {!staff && (
           <div className="ld-field sm:col-span-2">
             <label className="ld-field__label" htmlFor="p-about">{p.about}{optional}</label>
             <textarea id="p-about" name="about" rows={3} maxLength={600} defaultValue={initial.about ?? ""} placeholder={p.aboutHint} className="ld-field__control resize-y" />
           </div>
+          )}
         </div>
 
         <div className="flex items-center gap-4">
@@ -195,7 +202,7 @@ export function AccountDetails({
         </div>
       </form>
 
-      <aside aria-labelledby="docs-title" className="flex min-w-0 flex-col gap-4 rounded-xl bg-telha-100 p-5 sm:p-8 lg:sticky lg:top-6 lg:col-span-5">
+      {!staff && <aside aria-labelledby="docs-title" className="flex min-w-0 flex-col gap-4 rounded-xl bg-telha-100 p-5 sm:p-8 lg:sticky lg:top-6 lg:col-span-5">
         <h2 id="docs-title" className="m-0 flex items-center gap-2 text-[22px] font-semibold tracking-[-0.01em]">
           <FileText aria-hidden size={22} strokeWidth={1.75} className="text-telha" />
           {t.docs.title}
@@ -223,7 +230,7 @@ export function AccountDetails({
             </ul>
           )
         )}
-      </aside>
+      </aside>}
     </div>
   );
 }

@@ -20,9 +20,17 @@ export function SectionNav({ label, items }: { label: string; items: { id: strin
         const current = nav.querySelector("a:target-current");
         links.forEach((l) => l.setAttribute("aria-current", String(l === current)));
       };
+      let frame = 0;
+      const onScroll = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(sync);
+      };
       sync();
-      document.addEventListener("scrollend", sync);
-      return () => document.removeEventListener("scrollend", sync);
+      document.addEventListener("scroll", onScroll, { passive: true });
+      return () => {
+        document.removeEventListener("scroll", onScroll);
+        cancelAnimationFrame(frame);
+      };
     }
 
     const observer = new IntersectionObserver(
@@ -32,8 +40,7 @@ export function SectionNav({ label, items }: { label: string; items: { id: strin
           const id = entry.target.id;
           links.forEach((l) => {
             const active = l.getAttribute("href") === `#${id}`;
-            l.classList.toggle("target-current", active);
-            l.setAttribute("aria-current", String(active));
+                        l.setAttribute("aria-current", String(active));
           });
         }
       },

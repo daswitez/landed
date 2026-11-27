@@ -22,14 +22,14 @@ export default async function PanelRequestsPage({ params }: PageProps<"/[lang]/p
 
 async function Requests({ lang }: { lang: Locale }) {
   const p = panelCopy[lang];
-  const { supabase, profile } = await getStaff(lang, `/${lang}/panel/requests`);
+  const { supabase, profile, show } = await getStaff(lang, `/${lang}/panel/requests`);
   const { data } = await supabase.from("owner_requests").select("*, properties(id, title, status)").order("created_at", { ascending: false }).limit(200);
   return (
     <>
       <PanelHeading title={p.requests.title} body={p.requests.body} />
       <RequestsBoard
         lang={lang}
-        requests={(data ?? []) as OwnerRequest[]}
+        requests={show((data ?? []) as OwnerRequest[])}
         me={profile.id}
         cities={Object.fromEntries(cities.map((c) => [c.id, c.name]))}
         p={p}

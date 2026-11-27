@@ -5,8 +5,12 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { panelCopy } from "@/lib/panel-copy";
 import { getStaff } from "@/lib/server/staff";
+import { isDemoEmail } from "@/lib/server/demo";
+import { requestTime } from "@/lib/server/clock";
+import { env } from "@/lib/server/env";
 import { PanelHeading, PanelShell } from "@/components/panel/panel-shell";
 import { LeadsBoard, type Lead } from "@/components/panel/leads-board";
+import { leadUrgency } from "@/lib/lead-urgency";
 import type { ActivityEntry } from "@/components/panel/activity-list";
 
 export const metadata: Metadata = { title: "Panel · Landed", robots: { index: false } };
@@ -23,7 +27,7 @@ export default async function PanelLeadsPage({ params }: PageProps<"/[lang]/pane
 
 async function Leads({ lang }: { lang: Locale }) {
   const p = panelCopy[lang];
-  const { supabase, profile } = await getStaff(lang, `/${lang}/panel`);
+  const { supabase, profile, show } = await getStaff(lang, `/${lang}/panel`);
   const [leads, requests, pending, rentals, staff, tdocs, tenants] = await Promise.all([
     supabase.from("assistant_leads").select("*, properties(slug, title)").order("created_at", { ascending: false }).limit(200),
     supabase.from("owner_requests").select("id", { count: "exact", head: true }).eq("status", "new"),
@@ -34,6 +38,7 @@ async function Leads({ lang }: { lang: Locale }) {
     supabase.rpc("staff_list_tenants"),
   ]);
   const rows = (leads.data ?? []) as Lead[];
+  const now = requestTime();
   const { data: acts } = rows.length
     ? await supabase.from("activity_log").select("id, entity_id, action, details, actor_id, created_at").eq("entity", "lead").in("entity_id", rows.map((r) => r.id)).order("created_at", { ascending: false }).limit(1000)
     : { data: [] };
@@ -49,6 +54,7 @@ async function Leads({ lang }: { lang: Locale }) {
   }
   const stats = [
     { label: p.summary.newLeads, value: rows.filter((l) => l.status === "new").length, tone: "bg-telha-100 text-telha", href: "#leads" },
+    { label: p.leads.follow.todayStat, value: rows.filter((l) => leadUrgency(l, now) && (l.assigned_agent_id === profile.id || !l.assigned_agent_id)).length, tone: "bg-telha-100 text-telha", href: "#leads" },
     { label: p.summary.newRequests, value: requests.count ?? 0, tone: "bg-azulejo-100 text-brand", href: `/${lang}/panel/requests` },
     { label: p.summary.pending, value: pending.count ?? 0, tone: "bg-electrico-100 text-[var(--warning-700)]", href: `/${lang}/panel/properties` },
     { label: p.summary.active, value: rentals.count ?? 0, tone: "bg-success-100 text-success", href: `/${lang}/panel/rentals` },
@@ -56,7 +62,7 @@ async function Leads({ lang }: { lang: Locale }) {
   return (
     <>
       <PanelHeading title={p.leads.title} body={p.leads.body} />
-      <ul className="m-0 mb-8 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4">
+      <ul className="m-0 mb-8 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-5">
         {stats.map((s) => (
           <li key={s.label}>
             <Link href={s.href} className={`ld-press flex flex-col gap-1 rounded-lg p-4 no-underline ${s.tone}`}>
@@ -67,7 +73,7 @@ async function Leads({ lang }: { lang: Locale }) {
         ))}
       </ul>
       <div id="leads" style={{ scrollMarginTop: 16 }} />
-      <LeadsBoard lang={lang} leads={rows} me={profile.id} isAdmin={profile.role === "admin"} agents={agents} files={files} activity={activity} p={p} />
+      <LeadsBoard lang={lang} now={now} siteUrl={env.siteUrl} leads={show(rows)} me={profile.id} isAdmin={profile.role === "admin"} agents={agents} files={profile.isDemo ? Object.fromEntries(Object.entries(files).filter(([email]) => isDemoEmail(email))) : files} activity={activity} p={p} />
     </>
   );
 }

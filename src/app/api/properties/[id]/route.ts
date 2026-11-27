@@ -1,4 +1,4 @@
-import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { ApiError, assertSameOrigin, forbidDemo, handle, json, parseBody, requireUser } from "@/lib/server/api";
 import { logActivity } from "@/lib/server/activity";
 import { refreshListings } from "@/lib/server/listings-cache";
 import { propertyUpdateSchema } from "@/lib/server/schemas";
@@ -28,6 +28,12 @@ export const PATCH = handle(async (req: Request, ctx: Ctx) => {
   if ((b.featured !== undefined || b.featuredOrder !== undefined) && profile.role !== "admin") {
     throw new ApiError(403, "forbidden", "Only admins can feature properties");
   }
+  // Agents only edit their own homes (RLS enforces it too; this gives a clear 404 and
+  // also protects the category rows, which are written separately below)
+  if (profile.role !== "admin") {
+    const { data: own } = await supabase.from("properties").select("id").eq("id", id).eq("agent_id", profile.id).maybeSingle();
+    if (!own) throw new ApiError(404, "not_found");
+  }
 
   const map: Record<string, string> = {
     cityId: "city_id", neighborhoodId: "neighborhood_id", ownerId: "owner_id", areaM2: "area_m2",
@@ -42,8 +48,10 @@ export const PATCH = handle(async (req: Request, ctx: Ctx) => {
   }
 
   if (Object.keys(patch).length) {
-    const { error } = await supabase.from("properties").update(patch).eq("id", id);
+    const { data: changed, error } = await supabase.from("properties").update(patch).eq("id", id).select("id");
     if (error) throw new ApiError(400, "update_failed", error.message);
+    // RLS hides other agents' homes: nothing updated means "not yours" (or it doesn't exist)
+    if (!changed?.length) throw new ApiError(404, "not_found");
   }
 
   if (b.categoryIds) {
@@ -56,7 +64,7 @@ export const PATCH = handle(async (req: Request, ctx: Ctx) => {
     }
   }
 
-  await logActivity(supabase, profile.id, "property", id, b.status === "pending_review" ? "submitted" : b.featured !== undefined ? "featured" : "updated", b.featured !== undefined ? { featured: b.featured } : {});
+  await logActivity(supabase, profile.id, "property", id, b.status === "pending_review" ? "submitted" : b.status === "archived" ? "archived" : b.featured !== undefined ? "featured" : "updated", b.featured !== undefined ? { featured: b.featured } : {});
   refreshListings();
   const { data } = await supabase.from("properties").select("*").eq("id", id).single();
   return json({ data });
@@ -66,7 +74,8 @@ export const PATCH = handle(async (req: Request, ctx: Ctx) => {
 export const DELETE = handle(async (req: Request, ctx: Ctx) => {
   assertSameOrigin(req);
   const { id } = await ctx.params;
-  const { supabase } = await requireUser("admin");
+  const { supabase, profile } = await requireUser("admin");
+  forbidDemo(profile);
   const { error } = await supabase.from("properties").delete().eq("id", id);
   if (error) throw new ApiError(400, "delete_failed", error.message);
   refreshListings();

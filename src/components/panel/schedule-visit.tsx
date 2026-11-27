@@ -60,7 +60,8 @@ export function ScheduleVisit({ target, lang, p, className = "ld-btn ld-btn--sm 
       router.refresh();
     } catch (err) {
       setState("error");
-      setError(err instanceof Error ? err.message : "");
+      const m = err instanceof Error ? err.message : "";
+      setError(/slot_taken|just taken|visit then/i.test(m) ? p.agenda.clash : m);
     }
   }
 

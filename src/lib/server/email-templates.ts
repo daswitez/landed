@@ -107,7 +107,7 @@ const fmtWhen = (iso: string, lang: Lang, tz?: string | null) => {
   }
 };
 
-export function visitScheduled(o: { lang: string; name: string; agent: string; homeTitle?: string | null; startsAt: string; tz?: string | null; minutes: number; url: string }) {
+export function visitScheduled(o: { lang: string; name: string; agent: string; homeTitle?: string | null; startsAt: string; tz?: string | null; minutes: number; url: string; calendarUrl?: string; rescheduled?: boolean }) {
   const lang = L(o.lang);
   const when = fmtWhen(o.startsAt, lang, o.tz);
   const t = {
@@ -115,7 +115,33 @@ export function visitScheduled(o: { lang: string; name: string; agent: string; h
     en: ["Your video visit is booked", `Hi ${o.name}. ${o.agent} will show you ${o.homeTitle ? `“${o.homeTitle}”` : "the home"} live.`, "When", "Length", `${o.minutes} min`, "Join the video call"],
     pt: ["A tua visita por vídeo está marcada", `Olá, ${o.name}. ${o.agent} mostra-te ${o.homeTitle ? `«${o.homeTitle}»` : "a casa"} em direto.`, "Quando", "Duração", `${o.minutes} min`, "Entrar na videochamada"],
   }[lang];
-  return { subject: `${t[0]} · ${when}`, html: layout(t[0], `${esc(t[1])}${rows([[t[2], when], [t[3], t[4]]])}`, { label: t[5], href: o.url }) };
+  const cal = { es: "Añadir a Google Calendar (también va adjunta la invitación)", en: "Add to Google Calendar (the invite is attached too)", pt: "Adicionar ao Google Calendar (o convite também vai em anexo)" }[lang];
+  const title = o.rescheduled ? { es: "Tu visita cambió de hora", en: "Your visit has a new time", pt: "A tua visita mudou de hora" }[lang] : t[0];
+  return {
+    subject: `${title} · ${when}`,
+    html: layout(title, `${esc(t[1])}${rows([[t[2], when], [t[3], t[4]]])}${o.calendarUrl ? `<p style="margin-top:12px"><a href="${o.calendarUrl}">${esc(cal)}</a></p>` : ""}`, { label: t[5], href: o.url }),
+  };
+}
+
+/** Reminder before a visit: 24 hours or 1 hour ahead. */
+export function visitReminder(o: { lang: string; name: string; agent: string; homeTitle?: string | null; startsAt: string; tz?: string | null; url: string; soon: boolean }) {
+  const lang = L(o.lang);
+  const when = fmtWhen(o.startsAt, lang, o.tz);
+  const t = {
+    es: [o.soon ? "Tu visita empieza en 1 hora" : "Mañana tienes tu visita por video", `Hola, ${o.name}. ${o.agent} te espera en la videollamada${o.homeTitle ? ` para ver «${o.homeTitle}»` : ""}. Si no puedes, responde a este email y buscamos otra hora.`, "Cuándo", "Entrar a la videollamada"],
+    en: [o.soon ? "Your visit starts in 1 hour" : "Your video visit is tomorrow", `Hi ${o.name}. ${o.agent} will meet you on the video call${o.homeTitle ? ` to see “${o.homeTitle}”` : ""}. If you can't make it, reply to this email and we'll find another time.`, "When", "Join the video call"],
+    pt: [o.soon ? "A tua visita começa daqui a 1 hora" : "Amanhã tens a tua visita por vídeo", `Olá, ${o.name}. ${o.agent} espera-te na videochamada${o.homeTitle ? ` para ver «${o.homeTitle}»` : ""}. Se não puderes, responde a este email e procuramos outra hora.`, "Quando", "Entrar na videochamada"],
+  }[lang];
+  return { subject: `${t[0]} · ${when}`, html: layout(t[0], `${esc(t[1])}${rows([[t[2], when]])}`, { label: t[3], href: o.url }) };
+}
+
+/** A reply written by the agent in the panel (from a template, edited). Plain text → paragraphs. */
+export function agentReply(o: { lang: string; subject: string; body: string; agent: string }) {
+  const html = o.body
+    .split(/\n{2,}/)
+    .map((p) => `<p style="margin:0 0 12px">${esc(p).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+  return { subject: o.subject, html: layout(o.subject, `${html}<p style="margin:16px 0 0;color:#6b6f73">${esc(o.agent)} · Landed</p>`) };
 }
 
 export function visitToAgent(o: { lang: string; tenant: string; homeTitle?: string | null; startsAt: string; minutes: number; url: string }) {
@@ -132,6 +158,21 @@ export function visitToAgent(o: { lang: string; tenant: string; homeTitle?: stri
       label: t[4],
       href: panel(lang, "/agenda"),
     }),
+  };
+}
+
+export function visitChangeToAgent(o: { lang: string; tenant: string; action: "cancel" | "reschedule"; message?: string; homeTitle?: string | null; startsAt: string }) {
+  const lang = L(o.lang);
+  const when = fmtWhen(o.startsAt, lang, "Europe/Lisbon");
+  const t = {
+    es: { cancel: "canceló su visita", reschedule: "pide otra hora para su visita", rows: ["Piso", "Era (Lisboa)", "Mensaje"], cta: "Abrir la bandeja" },
+    en: { cancel: "cancelled their visit", reschedule: "asks for another time for their visit", rows: ["Home", "Was (Lisbon)", "Message"], cta: "Open the inbox" },
+    pt: { cancel: "cancelou a visita", reschedule: "pede outra hora para a visita", rows: ["Casa", "Era (Lisboa)", "Mensagem"], cta: "Abrir a caixa" },
+  }[lang];
+  const title = `${o.tenant} ${t[o.action]}`;
+  return {
+    subject: title,
+    html: layout(title, rows([[t.rows[0], o.homeTitle], [t.rows[1], when], [t.rows[2], o.message]]), { label: t.cta, href: panel(lang, "") }),
   };
 }
 

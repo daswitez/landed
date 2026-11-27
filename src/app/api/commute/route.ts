@@ -20,7 +20,7 @@ const schema = z.object({
 export const POST = handle(
   async (req: Request) => {
     assertSameOrigin(req);
-    rateLimit(`commute:${clientIp(req)}`, 60, 60 * 1000);
+    await rateLimit(`commute:${clientIp(req)}`, 60, 60 * 1000);
     if (!isTravelTimeConfigured()) throw new ApiError(503, "not_configured");
     const body = await parseBody(req, schema);
 

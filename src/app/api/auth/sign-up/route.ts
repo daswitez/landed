@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   try {
     assertSameOrigin(req);
     if (!isSupabaseConfigured()) throw new ApiError(503, "not_configured");
-    rateLimit(`sign-up:${clientIp(req)}`, 5, 60 * 60 * 1000);
+    await rateLimit(`sign-up:${clientIp(req)}`, 5, 60 * 60 * 1000);
     const b = await parseBody(req, signUpSchema);
     const supabase = await supabaseForUser();
     const { data, error } = await supabase.auth.signUp({

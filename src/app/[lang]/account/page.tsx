@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/sections";
 import { SavedHomes } from "@/components/account/saved-homes";
 import { OwnerHomes, type OwnerHome } from "@/components/account/owner-homes";
+import { MyLease, type Lease } from "@/components/account/my-lease";
 import { MyRequests, type MyRequest, type MyVisit } from "@/components/account/my-requests";
 import type { MyDocument } from "@/components/account/my-documents";
 import { MyAlerts, type MyAlert } from "@/components/account/my-alerts";
@@ -97,7 +98,7 @@ async function Account({
     timezone: profile?.timezone ?? null,
     about: profile?.about ?? null,
   };
-  const { apartments, neighborhoods } = await getListings();
+  const { apartments, neighborhoods, agents } = await getListings();
 
   // People who rent: their requests, next visits and documents (RLS returns only their own rows)
   let myRequests: MyRequest[] = [];
@@ -109,23 +110,24 @@ async function Account({
     const email = (user.email ?? "").toLowerCase().replace(/"/g, "");
     const since = new Date(requestTime() - 2 * 3600 * 1000).toISOString();
     const [reqs, visits, docs, alerts] = await Promise.all([
-      supabase.from("assistant_leads").select("id, intent, status, created_at, properties(slug, title)").or(`user_id.eq.${user.id},email.eq."${email}"`).order("created_at", { ascending: false }).limit(50),
-      supabase.from("visits").select("id, starts_at, duration_min, meeting_url, status, properties(title)").eq("status", "scheduled").eq("tenant_email", email).gte("starts_at", since).order("starts_at"),
+      supabase.from("assistant_leads").select("id, intent, status, created_at, property_id").or(`user_id.eq.${user.id},email.eq."${email}"`).order("created_at", { ascending: false }).limit(50),
+      supabase.from("visits").select("id, starts_at, duration_min, meeting_url, status, property_id, agent_id").eq("status", "scheduled").eq("tenant_email", email).gte("starts_at", since).order("starts_at"),
       supabase.from("tenant_documents").select("id, doc_type, file_name, created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
       supabase.from("saved_searches").select("id, label, last_notified_at").eq("user_id", user.id).order("created_at", { ascending: false }),
     ]);
-    const title = (t: unknown) => (t as Record<string, string> | null)?.[lang] ?? (t as Record<string, string> | null)?.en ?? "";
+    // People can't read the properties table (RLS): name homes and agents from the public listings
+    const homeById = (id: string | null) => (id ? apartments.find((a) => a.id === id) : undefined);
     myRequests = (reqs.data ?? []).map((r) => {
-      const home = r.properties as unknown as { slug: string; title: unknown } | null;
-      return { id: r.id, intent: r.intent, status: r.status, created_at: r.created_at, home: home ? { slug: home.slug, title: title(home.title) } : null };
+      const home = homeById(r.property_id);
+      return { id: r.id, intent: r.intent, status: r.status, created_at: r.created_at, home: home ? { slug: home.slug, title: home.title[lang] } : null };
     });
     myVisits = (visits.data ?? []).map((v) => ({
       id: v.id,
       starts_at: v.starts_at,
       duration_min: v.duration_min,
       meeting_url: v.meeting_url,
-      home: v.properties ? title((v.properties as unknown as { title: unknown }).title) : null,
-      agent: null,
+      home: homeById(v.property_id)?.title[lang] ?? null,
+      agent: agents.find((g) => g.id === v.agent_id)?.name.split(" ")[0] ?? null,
     }));
     myDocs = (docs.data ?? []) as MyDocument[];
     myAlerts = (alerts.data ?? []) as MyAlert[];
@@ -154,6 +156,24 @@ async function Account({
     });
   }
   const places = Object.fromEntries(neighborhoods.map((n) => [n.id, n.name]));
+  const isStaff = role === "agent" || role === "admin";
+
+  // Renting (or rented) through Landed: the lease, its home and its papers
+  let leases: Lease[] = [];
+  if (role === "tenant") {
+    const { data: rows } = await supabase.rpc("my_leases");
+    const list = (rows ?? []) as { id: string; status: Lease["status"]; start_date: string; end_date: string | null; monthly_rent: number; title: Record<string, string>; address: string; city_id: string; neighborhood_id: string | null; deposit_months: number; cover: string | null; agent_name: string | null }[];
+    const { data: docs } = list.length
+      ? await supabase.from("rental_documents").select("id, rental_id, doc_type, file_name").in("rental_id", list.map((l) => l.id)).order("created_at")
+      : { data: [] };
+    leases = list.map((l) => ({
+      ...l,
+      neighborhood: neighborhoods.find((n) => n.id === l.neighborhood_id)?.name ?? null,
+      city: l.city_id === "porto" ? "Porto" : "Lisboa",
+      cover: l.cover ? photoUrl(l.cover) : null,
+      docs: (docs ?? []).filter((d) => d.rental_id === l.id),
+    }));
+  }
 
   return (
     <div className="flex flex-col gap-10 lg:gap-14">
@@ -203,17 +223,28 @@ async function Account({
         </section>
       </div>
 
+      {isStaff && (
+        <nav aria-label={t.panelLinks.title} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {(["inbox", "agenda", "homes", "rentals"] as const).map((k) => (
+            <Link key={k} href={`/${lang}/panel${{ inbox: "", agenda: "/agenda", homes: "/properties", rentals: "/rentals" }[k]}`} className="ld-press flex flex-col gap-1 rounded-lg bg-surface p-4 text-ink no-underline shadow-card">
+              <span className="text-[15px] font-semibold">{t.panelLinks[k]}</span>
+              <span className="text-[13px] text-ink-muted">{t.panelLinks[`${k}Hint`]}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+
       {role === "owner" && <OwnerHomes lang={lang} t={t.ownerHomes} homes={ownerHomes} />}
 
-      {role !== "owner" && <MyRequests lang={lang} t={t.requests} requests={myRequests} visits={myVisits} timeZone={profile?.timezone ?? null} />}
+      {role === "tenant" && <MyLease lang={lang} t={t.lease} leases={leases} docLabels={dict.detail.docs} today={new Date(requestTime()).toISOString().slice(0, 10)} />}
 
-      {role !== "owner" && <MyAlerts lang={lang} t={t.alerts} alerts={myAlerts} />}
+      {role === "tenant" && <MyRequests lang={lang} t={t.requests} requests={myRequests} visits={myVisits} timeZone={profile?.timezone ?? null} />}
 
+      {role === "tenant" && <MyAlerts lang={lang} t={t.alerts} alerts={myAlerts} />}
 
+      {!isStaff && <SavedHomes lang={lang} t={t} card={dict.card} apartments={apartments} places={places} />}
 
-      <SavedHomes lang={lang} t={t} card={dict.card} apartments={apartments} places={places} />
-
-      <AccountDetails lang={lang} t={t} initial={initial} documents={requiredDocuments} docLabels={dict.detail.docs} uploaded={myDocs} docsT={t.documents} />
+      <AccountDetails lang={lang} t={t} initial={initial} documents={requiredDocuments} docLabels={dict.detail.docs} uploaded={isStaff ? undefined : myDocs} docsT={isStaff ? undefined : t.documents} staff={isStaff} />
     </div>
   );
 }

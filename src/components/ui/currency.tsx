@@ -7,7 +7,9 @@ import { formatMoney, fxRates, type FxCurrency } from "@/lib/format";
 const CurrencyContext = createContext<{
   currency: FxCurrency;
   setCurrency: (c: FxCurrency) => void;
-}>({ currency: "USD", setCurrency: () => {} });
+  /** EUR → currency, daily ECB rates from the server (fixed fallback if unavailable). */
+  rates: Record<FxCurrency, number>;
+}>({ currency: "USD", setCurrency: () => {}, rates: fxRates });
 
 const STORAGE_KEY = "landed:currency";
 
@@ -32,7 +34,7 @@ function getSnapshot(): FxCurrency {
   return memory;
 }
 
-export function CurrencyProvider({ children }: { children: React.ReactNode }) {
+export function CurrencyProvider({ children, rates = fxRates }: { children: React.ReactNode; rates?: Record<FxCurrency, number> }) {
   const currency = useSyncExternalStore(subscribe, getSnapshot, () => "USD" as FxCurrency);
 
   const setCurrency = (c: FxCurrency) => {
@@ -44,7 +46,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <CurrencyContext.Provider value={{ currency, setCurrency }}>
+    <CurrencyContext.Provider value={{ currency, setCurrency, rates }}>
       {children}
     </CurrencyContext.Provider>
   );
@@ -87,8 +89,8 @@ export function PriceEstimate({
   estimateLabel: string;
   className?: string;
 }) {
-  const { currency } = useContext(CurrencyContext);
-  const value = formatMoney(eur * fxRates[currency], currency, lang);
+  const { currency, rates } = useContext(CurrencyContext);
+  const value = formatMoney(eur * rates[currency], currency, lang);
   return (
     <span className={className}>
       ≈ {value} · {estimateLabel}

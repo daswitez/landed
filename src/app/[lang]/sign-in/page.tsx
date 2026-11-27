@@ -7,6 +7,8 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { AuthHeading } from "@/components/auth/auth-heading";
 import { SignInForm } from "@/components/auth/auth-forms";
 import { param } from "@/lib/search-param";
+import { env } from "@/lib/server/env";
+import { DemoLogin } from "@/components/auth/demo-login";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/sign-in">): Promise<Metadata> {
   const { lang } = await params;
@@ -25,6 +27,7 @@ export default async function SignInPage({ params, searchParams }: PageProps<"/[
       <Suspense fallback={<SignInForm lang={lang} t={t} />}>
         <WithParams lang={lang} t={t} searchParams={searchParams} />
       </Suspense>
+      {env.demoPassword && <DemoLogin lang={lang} t={t.demo} />}
     </AuthShell>
   );
 }

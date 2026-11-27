@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import Image from "next/image";
+import { OpenPhotosButton, PhotoViewer } from "@/components/homes/photo-viewer";
+import { VideoTour } from "@/components/homes/video-tour";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   AirVent, ArrowRight, ArrowUpDown, Bed, BedDouble, Briefcase, CalendarRange, CookingPot, Flame,
-  Images, Laptop, MessageCircle, PawPrint, Play, Ruler, ShieldCheck, Sofa, Sparkles, Sun,
+  Images, Laptop, MessageCircle, PawPrint, Ruler, ShieldCheck, Sofa, Sparkles, Sun,
   Utensils, WashingMachine, Wifi, type LucideIcon,
 } from "lucide-react";
 import { hasLocale, locales, type Locale } from "@/i18n/config";
@@ -114,7 +116,8 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
   const hood = neighborhoods.find((n) => n.id === apt.neighborhoodId)!;
   const agent = listings.agents.find((g) => g.id === apt.agentId) ?? agentById("ines")!;
   const total = totalMonthly(apt);
-  const gallery = (apt.images ?? [{ src: apt.image, alt: apt.imageAlt }]).slice(0, 5);
+  const allPhotos = apt.images ?? [{ src: apt.image, alt: apt.imageAlt }];
+  const gallery = allPhotos.slice(0, 5);
   const photos = gallery.map((p) => p.src);
   const last = photos.length - 1;
   // Stock / Creative Commons photos: credit the author and the license (required by CC BY)
@@ -184,6 +187,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
         >
           {photos.map((src, i) => (
             <figure key={src} className={`relative m-0 w-[86%] shrink-0 snap-center overflow-hidden rounded-xl bg-surface-sunk md:w-auto md:rounded-none ${tileClass(i, last)}`}>
+              <OpenPhotosButton index={i} label={tpl(t.viewer.open, { i: i + 1 })} className="absolute inset-0 z-[1] cursor-zoom-in focus-visible:outline-offset-[-4px]" />
               <Image
                 src={src}
                 alt={i === 0 ? apt.imageAlt[lang] : ""}
@@ -200,14 +204,19 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
                 </figcaption>
               )}
               {i === last && i > 0 && (
-                <a href="#overview" className="ld-btn ld-btn--sm absolute bottom-4 right-4 bg-surface text-ink shadow-float max-md:hidden">
+                <OpenPhotosButton className="ld-btn ld-btn--sm absolute bottom-4 right-4 z-[2] bg-surface text-ink shadow-float max-md:hidden">
                   <Images aria-hidden strokeWidth={1.75} />
-                  {tpl(t.seeAll, { n: photos.length })}
-                </a>
+                  {tpl(t.seeAll, { n: allPhotos.length })}
+                </OpenPhotosButton>
               )}
             </figure>
           ))}
         </section>
+        <OpenPhotosButton className="ld-btn ld-btn--sm mt-3 w-full justify-center md:hidden">
+          <Images aria-hidden strokeWidth={1.75} />
+          {tpl(t.seeAll, { n: allPhotos.length })}
+        </OpenPhotosButton>
+        <PhotoViewer photos={allPhotos.map((p) => ({ src: p.src, alt: p.alt?.[lang] ?? apt.imageAlt[lang] }))} t={t.viewer} />
         {credits.length > 0 && (
           <p className="m-0 mt-2 text-[12px] text-ink-muted">
             {t.photoCredits}:{" "}
@@ -269,17 +278,18 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
               <div className="grid grid-cols-1 overflow-hidden rounded-xl bg-ink text-white md:grid-cols-5">
                 <div className="relative min-h-[220px] md:col-span-3 md:min-h-[320px]">
                   <Image src={photos[1] ?? photos[0]} alt="" fill loading="lazy" sizes="(min-width: 768px) 560px, 100vw" className="object-cover opacity-80" />
-                  <a href="#video" aria-label={t.play} className="group absolute inset-0 grid place-items-center">
-                    <span className="grid h-20 w-20 place-items-center rounded-full bg-white/95 text-ink shadow-float transition-transform duration-200 ease-(--ease-out) group-hover:scale-105 group-active:scale-95 motion-reduce:transform-none">
-                      <Play aria-hidden size={30} strokeWidth={1.75} className="translate-x-0.5" />
-                    </span>
-                  </a>
-                  <span className="absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-[12px] font-semibold tabular-nums">4:12</span>
+                  <VideoTour url={apt.videoUrl} label={apt.videoUrl ? t.play : t.videoNoneLabel} close={t.viewer.close} title={t.videoTitle}>
+                    {!apt.videoUrl && (
+                      <span className="absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-[12px] font-semibold tabular-nums">
+                        {allPhotos.length} · {t.viewer.title}
+                      </span>
+                    )}
+                  </VideoTour>
                 </div>
                 <div className="flex flex-col justify-center gap-3 p-6 md:col-span-2 md:p-10">
                   <p className="overline m-0 uppercase text-[var(--electrico-400)]">{t.sections.video}</p>
-                  <h2 id="h-video" className="heading-l m-0">{t.videoTitle}</h2>
-                  <p className="body m-0 text-white/75">{tpl(t.videoBody, { minutes: 4, date: visited, agent: agent.name })}</p>
+                  <h2 id="h-video" className="heading-l m-0">{apt.videoUrl ? t.videoTitle : t.videoNoneTitle}</h2>
+                  <p className="body m-0 text-white/75">{apt.videoUrl ? tpl(t.videoBody, { minutes: 4, date: visited, agent: agent.name }) : t.videoNone}</p>
                 </div>
               </div>
             </section>
@@ -322,7 +332,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
                     ))}
                   </ul>
                   <p className="body-s m-0 text-ink-muted">{t.commuteNote}</p>
-                  <Link href={`/${lang}/apartments?city=${apt.cityId}&hoods=${hood.id}`} className="ld-btn ld-btn--secondary self-start">
+                  <Link href={`/${lang}/neighborhoods/${hood.id}`} className="ld-btn ld-btn--secondary self-start">
                     {tpl(t.seeGuide, { name: hood.name })}
                     <ArrowRight aria-hidden strokeWidth={1.75} />
                   </Link>

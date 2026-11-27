@@ -17,7 +17,7 @@ export async function POST(req: Request) {
 
   try {
     assertSameOrigin(req);
-    rateLimit(`owner-request:${clientIp(req)}`, 5, 10 * 60 * 1000);
+    await rateLimit(`owner-request:${clientIp(req)}`, 5, 10 * 60 * 1000);
     const body = await parseBody(req, ownerRequestSchema);
 
     // Honeypot filled: answer as if it worked, store nothing.

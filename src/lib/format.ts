@@ -25,8 +25,8 @@ export const formatDate = (iso: string, lang: Locale, opts?: Intl.DateTimeFormat
   }).format(new Date(`${iso}T12:00:00Z`));
 
 /**
- * Mock exchange rates (EUR → X). In production these come from an FX API with a cache,
- * and the UI always labels the result as an estimate.
+ * Fallback exchange rates (EUR → X), used only if the daily ECB rates (lib/server/fx.ts)
+ * can't be fetched. The UI always labels the result as an estimate.
  */
 export const fxRates = {
   USD: 1.08,

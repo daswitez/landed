@@ -21,7 +21,7 @@ export default async function PanelEmailsPage({ params }: PageProps<"/[lang]/pan
 
 async function Emails({ lang }: { lang: Locale }) {
   const p = panelCopy[lang];
-  const { supabase } = await getStaff(lang, `/${lang}/panel/emails`);
+  const { supabase, show } = await getStaff(lang, `/${lang}/panel/emails`);
   const { data, error } = await supabase.from("email_log").select("*").order("created_at", { ascending: false }).limit(200);
   return (
     <>
@@ -31,7 +31,7 @@ async function Emails({ lang }: { lang: Locale }) {
           {p.common.error} ({error.message})
         </p>
       )}
-      <EmailsBoard lang={lang} emails={(data ?? []) as EmailRow[]} p={p} />
+      <EmailsBoard lang={lang} emails={show((data ?? []) as EmailRow[])} p={p} />
     </>
   );
 }
