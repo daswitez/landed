@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-// Placeholder for routes that are designed but not built yet (/apartments, /neighborhoods, …).
+// Placeholder for routes that are designed but not built yet (/careers, /faq, …).
 export async function generateStaticParams() {
   return locales.flatMap((lang) =>
-    ["apartments", "neighborhoods", "sign-in"].map((s) => ({ lang, slug: [s] })),
+    ["careers"].map((s) => ({ lang, slug: [s] })),
   );
 }
 

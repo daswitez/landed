@@ -3,8 +3,9 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { CurrencySelect } from "@/components/ui/currency";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import { AccountButton } from "@/components/ui/account-button";
 
-export type NavKey = "home" | "homes" | "map" | "neighborhoods" | "how" | "owners";
+export type NavKey = "home" | "homes" | "map" | "neighborhoods" | "how" | "owners" | "account";
 
 /**
  * Site header. `overlay` sits on top of the hero photo (landing);
@@ -26,8 +27,7 @@ export function SiteHeader({
   const links: { key: NavKey; href: string; label: string }[] = [
     { key: "home", href: home, label: nav.home },
     { key: "homes", href: `/${lang}/apartments`, label: nav.homes },
-    { key: "map", href: `${home}#map`, label: nav.map },
-    { key: "neighborhoods", href: `/${lang}/neighborhoods`, label: nav.neighborhoods },
+    { key: "neighborhoods", href: `/${lang}/apartments#barrios`, label: nav.neighborhoods },
     { key: "owners", href: `/${lang}/owners`, label: nav.owners },
   ];
 
@@ -57,9 +57,7 @@ export function SiteHeader({
       <div className="flex items-center gap-2">
         <CurrencySelect label={nav.currency} tone={overlay ? "glass" : "light"} />
         <LanguageSwitcher lang={lang} label={nav.language} />
-        <Link href={`/${lang}/sign-in`} className="ld-btn ld-btn--sm ld-btn--primary">
-          {nav.signIn}
-        </Link>
+        <AccountButton lang={lang} signIn={nav.signIn} accountLabel={dict.auth.nav.account} />
       </div>
     </header>
   );

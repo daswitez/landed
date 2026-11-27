@@ -113,11 +113,52 @@ export const signUpSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
   accountType: z.enum(["tenant", "owner"]).default("tenant"),
   lang: lang.default("en"),
+  // Checkbox: "on" from a plain form post, true from fetch()
+  consent: z.union([z.literal("on"), z.literal(true)]),
 });
 
 export const signInSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(200),
   password: z.string().min(1).max(200),
+  next: z.string().max(300).optional(),
+});
+
+/** Empty form fields become null ("not set"). */
+const blankToNull = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
+const nullable = <T extends z.ZodType>(schema: T) => z.preprocess(blankToNull, schema.nullable().optional());
+
+export const profileUpdateSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  phone: nullable(z.string().trim().max(40).regex(/^[+\d][\d\s().-]{5,}$/)),
+  preferredLang: lang,
+  situation: nullable(z.enum(["employed", "freelance", "student"])),
+  moveIn: nullable(isoDate),
+  stayMonths: nullable(z.coerce.number().int().min(1).max(36)),
+  budgetMax: nullable(z.coerce.number().int().min(0).max(100000)),
+  timezone: nullable(
+    z.string().max(64).refine((tz) => {
+      try {
+        new Intl.DateTimeFormat("en", { timeZone: tz });
+        return true;
+      } catch {
+        return false;
+      }
+    }),
+  ),
+  about: nullable(z.string().trim().max(600)),
+});
+
+export const savedHomeSchema = z.object({
+  slug: z.string().trim().min(1).max(160).regex(/^[a-z0-9-]+$/),
+});
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(200),
+  lang: lang.default("en"),
+});
+
+export const resetPasswordSchema = z.object({
+  password: z.string().min(10).max(200),
 });
 
 export const assistantSchema = z.object({

@@ -11,9 +11,12 @@ export const env = {
   supabaseServiceRoleKey: process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
   deepseekApiKey: process.env.DEEPSEEK_API_KEY ?? "",
   deepseekModel: process.env.DEEPSEEK_MODEL ?? "deepseek-chat",
+  traveltimeAppId: process.env.TRAVELTIME_APP_ID ?? "",
+  traveltimeApiKey: process.env.TRAVELTIME_API_KEY ?? "",
   siteUrl: process.env.SITE_URL ?? "http://localhost:3100",
 };
 
 export const isSupabaseConfigured = () => Boolean(env.supabaseUrl && env.supabaseAnonKey);
 export const isServiceRoleConfigured = () => Boolean(env.supabaseUrl && env.supabaseServiceRoleKey);
 export const isDeepseekConfigured = () => Boolean(env.deepseekApiKey);
+export const isTravelTimeConfigured = () => Boolean(env.traveltimeAppId && env.traveltimeApiKey);

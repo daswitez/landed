@@ -35,7 +35,7 @@
     "budgetAny": "Cualquier presupuesto",
     "budgetUpTo": "Hasta {amount}",
     "commute": "Trayecto hasta",
-    "commutePlaceholder": "Tu oficina o universidad",
+    "commutePlaceholder": "Elige tu oficina o universidad",
     "submit": "Buscar pisos",
     "filters": "Filtros rápidos",
     "chips": [
@@ -82,25 +82,38 @@
     "allIncluded": "todo incluido",
     "estimate": "estimación",
     "from": "Desde el {date}",
-    "pets": "Aceptan mascotas"
+    "pets": "Aceptan mascotas",
+    "save": "Guardar casa",
+    "saved": "Guardada"
   },
   "map": {
-    "overline": "Buscar en el mapa",
-    "title": "Busca por lo que importa: tu camino al trabajo",
-    "body": "Elige dónde vas a pasar tus días. Te mostramos los pisos que entran en tu presupuesto y cuánto tardas en llegar.",
-    "office": "¿Adónde vas cada día?",
-    "maxCommute": "Trayecto máximo",
-    "minutes": "{n} min",
-    "budget": "Total al mes, hasta",
-    "zones": "Barrios",
-    "allZones": "Todos",
-    "results": "{n} pisos encajan",
-    "resultsOne": "1 piso encaja",
-    "none": "Todavía no encaja ningún piso. Prueba con un trayecto más largo o un presupuesto más alto.",
-    "commuteLabel": "≈ {n} min en transporte público",
-    "estimateNote": "Los tiempos son estimaciones en transporte público. Los precios son el total al mes.",
-    "open": "Abrir el mapa completo",
-    "loading": "Cargando el mapa…"
+    "overline": "Búsqueda por trayecto",
+    "title": "Empieza por donde vas a pasar tus días",
+    "body": "Marca tu trabajo o universidad. Te mostramos las casas que te dejan allí a tiempo, con tiempos reales en transporte público.",
+    "steps": [
+      "Marca tu lugar",
+      "Elige el trayecto máximo",
+      "Mira las casas que encajan"
+    ],
+    "cityGroup": "Ciudad",
+    "cta": "Ver las {n} casas en el mapa",
+    "ctaOne": "Ver la casa en el mapa",
+    "ctaAll": "Abrir el mapa completo",
+    "summary": "{n} casas a menos de {mins} min de {place}",
+    "summaryOne": "1 casa a menos de {mins} min de {place}",
+    "summaryAny": "{n} casas, primero las más cerca de {place}",
+    "none": "Todavía no hay casas tan cerca. Prueba un trayecto más largo.",
+    "from": "desde {amount}/mes",
+    "prompt": "Elige un lugar o haz clic en el mapa para empezar.",
+    "closest": "Las más cerca",
+    "loading": "Cargando el mapa…",
+    "mapLabel": "Mapa: casas y tiempo de trayecto hasta tu lugar",
+    "mapNote": "Los tiempos de trayecto son estimaciones en transporte público.",
+    "mapNoteLive": "Tiempos reales en transporte público, llegando a las 9:00 un día laborable. Datos: TravelTime.",
+    "pinHint": "Haz clic en el mapa para poner tu pin. Después puedes arrastrarlo.",
+    "pinButton": "Mover mi pin",
+    "pinCancel": "Cancelar",
+    "minutes": "{n} min"
   },
   "neighborhoods": {
     "overline": "Guía de barrios",
@@ -439,5 +452,304 @@
     "ctaAssistant": "Preguntar al asistente",
     "priceNote": "En Landed no se cobra nada. El contrato y los pagos se hacen después, con nuestro socio de firma.",
     "similarTitle": "Pisos parecidos cerca"
+  },
+  "homes": {
+    "metaTitle": "Pisos amueblados en Lisboa y Oporto · Landed",
+    "metaDescription": "Todas las casas visitadas en persona. Busca por el tiempo hasta tu trabajo o universidad, el precio total al mes y el barrio.",
+    "overline": "Todas las casas",
+    "titleBefore": "Casas en",
+    "groups": {
+      "university": "Universidades",
+      "work": "Zonas de trabajo",
+      "station": "Estaciones",
+      "own": "Otro lugar"
+    },
+    "pinName": "tu pin en el mapa",
+    "pinHint": "Haz clic en el mapa para poner tu pin. Después puedes arrastrarlo.",
+    "pinButton": "Mover mi pin",
+    "pinCancel": "Cancelar",
+    "anyTime": "cualquier tiempo",
+    "minutes": "{n} min",
+    "commuteGroup": "Tiempo máximo de trayecto",
+    "cityGroup": "Ciudad",
+    "price": "Precio",
+    "priceUpTo": "Hasta {amount}",
+    "priceHelp": "Total al mes: alquiler, gastos e internet.",
+    "priceAny": "Cualquier precio",
+    "bedrooms": "Habitaciones",
+    "bedsSummaryStudio": "Estudio",
+    "beds": [
+      "Estudio",
+      "1",
+      "2",
+      "3+"
+    ],
+    "bedsHelp": "Elige una o varias.",
+    "moveIn": "Entrada",
+    "moveInBy": "Antes del {date}",
+    "moveInHelp": "Casas disponibles en esta fecha o antes.",
+    "more": "Más",
+    "moreCount": "Más · {n}",
+    "pets": "Aceptan mascotas",
+    "goodFor": "Ideal para",
+    "hoods": "Barrios",
+    "hoodsCount": "{n} barrios",
+    "clear": "Borrar",
+    "done": "Listo",
+    "clearAll": "Borrar todo",
+    "results": "{n} casas",
+    "resultsOne": "1 casa",
+    "resultsNear": "{n} casas, primero las más cerca de {place}",
+    "sortLabel": "Ordenar por",
+    "sorts": {
+      "best": "Recomendadas",
+      "bestAnchor": "Trayecto más corto",
+      "price": "Precio más bajo",
+      "available": "Disponibles antes",
+      "visited": "Visitadas hace poco"
+    },
+    "commute": "≈ {n} min a {place}",
+    "availableFrom": "Disponible {date}",
+    "noneTitle": "Todavía nada cumple todos los filtros",
+    "noneBody": "Un pequeño cambio muestra más casas:",
+    "relax": {
+      "mins": "Hasta {n} min",
+      "minsAny": "Cualquier tiempo",
+      "max": "Hasta {amount}",
+      "beds": "Cualquier tamaño",
+      "from": "Cualquier fecha de entrada",
+      "pets": "Sin el filtro de mascotas",
+      "cats": "Sin “Ideal para”",
+      "hoods": "Todos los barrios",
+      "gain": "+{n}"
+    },
+    "mapLabel": "Mapa de las casas que coinciden",
+    "mapNote": "Los tiempos de trayecto son estimaciones en transporte público.",
+    "loading": "Cargando el mapa…",
+    "hoodsTitle": "Recorre las calles antes de elegir una",
+    "hoodsBody": "Cómo se vive en cada barrio, cuánto cuesta una casa típica y las casas que visitamos allí.",
+    "hoodHomes": "{n} casas visitadas",
+    "hoodHomesOne": "1 casa visitada",
+    "hoodTypical": "Piso de 1 hab. típico",
+    "hoodCommute": "A {place}",
+    "hoodEmpty": "Ahora no hay casas aquí. Visitamos nuevas cada semana.",
+    "searchNone": "No encontramos lugares. Prueba con el nombre de la calle o el código postal.",
+    "searchUnavailable": "La búsqueda de direcciones no está disponible ahora. Puedes poner un pin en el mapa.",
+    "searchCount": "{n} sugerencias",
+    "searchCountOne": "1 sugerencia",
+    "commuteLive": "{n} min en transporte público",
+    "commuteFar": "A más de 90 min",
+    "mapNoteLive": "Tiempos reales en transporte público, llegando a las 9:00 un día laborable. Datos: TravelTime.",
+    "liveLoading": "Calculando tiempos reales…",
+    "fieldPlaceholder": "Tu trabajo, universidad o cualquier dirección",
+    "popular": "Lugares populares",
+    "addresses": "Direcciones",
+    "clearPlace": "Quitar este lugar",
+    "pinChip": "Poner un pin en el mapa",
+    "mapHintEmpty": "Haz clic en el mapa para marcar dónde vas a pasar tus días",
+    "areaLegend": "Zona a menos de {n} min",
+    "sortedLive": "Ordenadas por tiempo real en transporte público a {place}",
+    "sortedEstimate": "Ordenadas por tiempo estimado a {place}",
+    "badgeFar": "90+ min",
+    "showMore": "Mostrar {n} más",
+    "showing": "Viendo {shown} de {total}",
+    "hoodBest": "El más cerca de tu lugar",
+    "hoodsSortedBy": "Ordenados por tiempo de trayecto a {place}",
+    "filters": "Filtros",
+    "filtersCount": "Filtros · {n}",
+    "showResults": "Ver {n} casas",
+    "showResultsOne": "Ver 1 casa",
+    "hoodsRail": "Barrios",
+    "allHoods": "Toda {city}",
+    "hoodHomesShort": "{n} casas",
+    "hoodHomesShortOne": "1 casa",
+    "clearHood": "Todos los barrios",
+    "addPlaceHint": "Añade dónde vas a pasar tus días para ver el tiempo real de trayecto desde cada casa.",
+    "addPlaceCta": "Añadir lugar",
+    "maxTrip": "Trayecto máx.",
+    "sortedBy": "Ordenar por"
+  },
+  "auth": {
+    "back": "Volver a Landed",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "email": "Email",
+    "emailError": "Escribe un email válido, como nombre@ejemplo.com.",
+    "password": "Contraseña",
+    "required": "obligatorio",
+    "panel": {
+      "title": "Una cuenta para toda tu mudanza",
+      "points": [
+        "Guarda casas y compáralas lado a lado",
+        "Agenda visitas por video en tu propia zona horaria",
+        "Sube tus documentos una vez y postula a cualquier casa"
+      ],
+      "quote": "Cada casa en Landed la visitó una persona de nuestro equipo."
+    },
+    "errors": {
+      "generic": "Algo salió mal. Inténtalo de nuevo en un momento.",
+      "rate_limited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "invalid_input": "Revisa los campos marcados e inténtalo de nuevo.",
+      "not_configured": "Las cuentas no están disponibles ahora.",
+      "invalid_credentials": "El email y la contraseña no coinciden. Revísalos e inténtalo de nuevo.",
+      "email_not_confirmed": "Primero confirma tu email: abre el enlace que te enviamos.",
+      "weak_password": "Elige una contraseña más segura: al menos 10 caracteres y poco común.",
+      "sign_up_failed": "No pudimos crear la cuenta. Revisa tus datos e inténtalo de nuevo.",
+      "link_failed": "Ese enlace expiró o ya se usó. Entra, o pide un enlace nuevo.",
+      "link_expired": "Tu enlace expiró. Pide uno nuevo.",
+      "reset_failed": "No pudimos guardar tu contraseña. Inténtalo de nuevo."
+    },
+    "signUp": {
+      "metaTitle": "Crear cuenta · Landed",
+      "title": "Crea tu cuenta",
+      "body": "Toma un minuto. Sin tarjeta, sin compromiso.",
+      "typeLegend": "¿Qué te trae a Landed?",
+      "types": {
+        "tenant": {
+          "title": "Busco casa",
+          "body": "Busca, visita por video y postula desde donde estés."
+        },
+        "owner": {
+          "title": "Tengo una casa para alquilar",
+          "body": "Un agente la visita, la publica y se ocupa de los inquilinos."
+        }
+      },
+      "name": "Nombre completo",
+      "nameError": "Escribe tu nombre, al menos 2 caracteres.",
+      "passwordHint": "Al menos 10 caracteres. Tu navegador puede sugerirte una segura.",
+      "passwordError": "Usa al menos 10 caracteres.",
+      "consentA": "Acepto los ",
+      "terms": "términos",
+      "consentB": " y la ",
+      "privacy": "política de privacidad",
+      "consentC": ".",
+      "consentError": "Necesitas aceptar para crear la cuenta.",
+      "submit": "Crear cuenta",
+      "sending": "Creando tu cuenta…",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "signInLink": "Entrar"
+    },
+    "check": {
+      "metaTitle": "Revisa tu email · Landed",
+      "title": "Revisa tu email",
+      "bodyWithEmail": "Te enviamos un enlace a {email}. Ábrelo para confirmar tu cuenta.",
+      "body": "Te enviamos un enlace. Ábrelo para confirmar tu cuenta.",
+      "tips": [
+        "Abre el enlace en este mismo navegador y dispositivo.",
+        "¿No lo encuentras? Busca en spam o promociones.",
+        "El enlace funciona una sola vez y caduca después de un tiempo."
+      ],
+      "cta": "Explorar casas mientras tanto"
+    },
+    "signIn": {
+      "metaTitle": "Entrar · Landed",
+      "title": "Qué bueno verte de nuevo",
+      "body": "Entra para ver tus casas guardadas, tus visitas y tus postulaciones.",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "submit": "Entrar",
+      "sending": "Entrando…",
+      "noAccount": "¿Primera vez en Landed?",
+      "signUpLink": "Crear cuenta"
+    },
+    "forgot": {
+      "metaTitle": "Restablecer contraseña · Landed",
+      "title": "Restablece tu contraseña",
+      "body": "Escribe el email de tu cuenta. Te enviamos un enlace para elegir una contraseña nueva.",
+      "submit": "Enviarme el enlace",
+      "sending": "Enviando…",
+      "sentTitle": "Revisa tu email",
+      "sentBody": "Si hay una cuenta con ese email, el enlace llega en unos minutos. Ábrelo en este mismo navegador.",
+      "back": "Volver a entrar"
+    },
+    "reset": {
+      "metaTitle": "Nueva contraseña · Landed",
+      "title": "Elige una contraseña nueva",
+      "body": "Usa al menos 10 caracteres. Tu navegador puede sugerirte una segura y recordarla.",
+      "password": "Contraseña nueva",
+      "submit": "Guardar contraseña nueva",
+      "sending": "Guardando…"
+    },
+    "account": {
+      "metaTitle": "Tu cuenta · Landed",
+      "hello": "Hola, {name}",
+      "welcome": "Tu email está confirmado. ¡Bienvenido a Landed!",
+      "passwordSaved": "Tu contraseña nueva está guardada.",
+      "roles": {
+        "tenant": "Busca casa",
+        "owner": "Propietario",
+        "agent": "Agente",
+        "admin": "Administrador"
+      },
+      "emailLabel": "Email",
+      "roleLabel": "Tipo de cuenta",
+      "next": {
+        "tenant": {
+          "title": "Empieza por las casas",
+          "body": "Marca dónde vas a pasar tus días y mira el tiempo real de trayecto desde cada casa.",
+          "cta": "Explorar casas"
+        },
+        "owner": {
+          "title": "Publica tu casa con un agente",
+          "body": "Cuéntanos de tu casa. Un agente te llama, la visita y la publica por ti.",
+          "cta": "Hablar con un agente"
+        },
+        "agent": {
+          "title": "Tu panel de agente está en camino",
+          "body": "Pronto vas a registrar casas y seguir las solicitudes de propietarios desde aquí.",
+          "cta": "Ver las casas"
+        },
+        "admin": {
+          "title": "Tu panel de administración está en camino",
+          "body": "Pronto vas a aprobar casas, fijar la comisión y gestionar roles desde aquí.",
+          "cta": "Ver las casas"
+        }
+      },
+      "signOut": "Salir",
+      "tabs": {
+        "saved": "Casas guardadas",
+        "profile": "Tus datos",
+        "docs": "Documentos"
+      },
+      "savedTitle": "Casas que guardaste",
+      "savedEmpty": "Todavía no guardaste ninguna casa. Toca el corazón de cualquier casa para tenerla aquí.",
+      "savedEmptyCta": "Explorar casas",
+      "savedCount": "{n} guardadas",
+      "remove": "Quitar",
+      "profile": {
+        "title": "Tus datos",
+        "body": "Ayudan a tu agente a preparar la visita y los documentos. Nunca te pedimos nacionalidad, edad ni situación familiar.",
+        "fullName": "Nombre completo",
+        "phone": "Teléfono (puede ser WhatsApp)",
+        "phoneError": "Escribe el número con el código de país, como +351 912 345 678.",
+        "preferredLang": "Idioma para hablar con tu agente",
+        "situation": "Tu situación",
+        "situationNone": "Elige una",
+        "situations": {
+          "employed": "Trabajo por cuenta ajena",
+          "freelance": "Autónomo o freelance",
+          "student": "Estudiante"
+        },
+        "moveIn": "Fecha de entrada",
+        "stayMonths": "Cuántos meses",
+        "budgetMax": "Máximo al mes (total)",
+        "timezone": "Tu zona horaria (para las visitas por video)",
+        "about": "Algo más que tu agente deba saber",
+        "aboutHint": "Mascotas, estacionamiento, una calle tranquila, un escritorio junto a la ventana…",
+        "optional": "opcional",
+        "save": "Guardar cambios",
+        "saving": "Guardando…",
+        "saved": "Cambios guardados.",
+        "error": "No pudimos guardar tus datos. Inténtalo de nuevo."
+      },
+      "docs": {
+        "title": "Documentos que vas a necesitar",
+        "body": "Según tu situación. Tu agente te dice si falta algo, y por qué.",
+        "choose": "Elige tu situación en “Tus datos” para ver tu lista."
+      },
+      "savedNotice": "Tus datos están guardados."
+    },
+    "nav": {
+      "account": "Tu cuenta"
+    }
   }
 }

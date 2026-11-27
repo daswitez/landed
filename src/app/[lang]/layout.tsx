@@ -4,6 +4,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { CurrencyProvider } from "@/components/ui/currency";
+import { SavedProvider } from "@/components/saved/saved-provider";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -47,7 +48,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       {/* Browser extensions (e.g. Grammarly) inject attributes on <body>; this only silences
           attribute mismatches on this element, not in its children. */}
       <body className="min-h-screen" suppressHydrationWarning>
-        <CurrencyProvider>{children}</CurrencyProvider>
+        <CurrencyProvider>
+          <SavedProvider lang={lang}>{children}</SavedProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

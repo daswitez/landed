@@ -35,7 +35,7 @@
     "budgetAny": "Any budget",
     "budgetUpTo": "Up to {amount}",
     "commute": "Commute to",
-    "commutePlaceholder": "Your office or university",
+    "commutePlaceholder": "Choose your office or university",
     "submit": "Search homes",
     "filters": "Quick filters",
     "chips": [
@@ -82,25 +82,38 @@
     "allIncluded": "all included",
     "estimate": "estimate",
     "from": "From {date}",
-    "pets": "Pets welcome"
+    "pets": "Pets welcome",
+    "save": "Save home",
+    "saved": "Saved"
   },
   "map": {
-    "overline": "Map search",
-    "title": "Search by what matters: your way to work",
-    "body": "Choose where you'll spend your days. We show the homes that fit your budget and how long the trip takes.",
-    "office": "Where do you go every day?",
-    "maxCommute": "Maximum commute",
-    "minutes": "{n} min",
-    "budget": "Total per month, up to",
-    "zones": "Neighborhoods",
-    "allZones": "All",
-    "results": "{n} homes match",
-    "resultsOne": "1 home matches",
-    "none": "No homes match yet. Try a longer commute or a higher budget.",
-    "commuteLabel": "≈ {n} min by public transport",
-    "estimateNote": "Commute times are estimates by public transport. Prices are the total per month.",
-    "open": "Open full map",
-    "loading": "Loading map…"
+    "overline": "Search by commute",
+    "title": "Start from where you'll spend your days",
+    "body": "Mark your work or university. We show which homes get you there in time, with real public transport times.",
+    "steps": [
+      "Mark your place",
+      "Choose your maximum trip",
+      "See the homes that fit"
+    ],
+    "cityGroup": "City",
+    "cta": "See the {n} homes on the map",
+    "ctaOne": "See the home on the map",
+    "ctaAll": "Open the full map",
+    "summary": "{n} homes within {mins} min of {place}",
+    "summaryOne": "1 home within {mins} min of {place}",
+    "summaryAny": "{n} homes, closest to {place} first",
+    "none": "No homes that close yet. Try a longer trip.",
+    "from": "from {amount}/month",
+    "prompt": "Pick a place or click the map to start.",
+    "closest": "Closest homes",
+    "loading": "Loading map…",
+    "mapLabel": "Map: homes and travel time to your place",
+    "mapNote": "Commute times are estimates by public transport.",
+    "mapNoteLive": "Real public transport times, arriving at 9:00 on a weekday. Data: TravelTime.",
+    "pinHint": "Click the map to drop your pin. You can drag it afterwards.",
+    "pinButton": "Move my pin",
+    "pinCancel": "Cancel",
+    "minutes": "{n} min"
   },
   "neighborhoods": {
     "overline": "Neighborhood guide",
@@ -439,5 +452,304 @@
     "ctaAssistant": "Ask the assistant",
     "priceNote": "Nothing is charged on Landed. The contract and payments happen later, with our signing partner.",
     "similarTitle": "Similar homes nearby"
+  },
+  "homes": {
+    "metaTitle": "Furnished homes in Lisboa and Porto · Landed",
+    "metaDescription": "Every home visited in person. Search by your commute to work or university, total monthly price and neighborhood.",
+    "overline": "All homes",
+    "titleBefore": "Homes in",
+    "groups": {
+      "university": "Universities",
+      "work": "Work areas",
+      "station": "Stations",
+      "own": "Somewhere else"
+    },
+    "pinName": "your pin on the map",
+    "pinHint": "Click the map to drop your pin. You can drag it afterwards.",
+    "pinButton": "Move my pin",
+    "pinCancel": "Cancel",
+    "anyTime": "any time",
+    "minutes": "{n} min",
+    "commuteGroup": "Maximum commute",
+    "cityGroup": "City",
+    "price": "Price",
+    "priceUpTo": "Up to {amount}",
+    "priceHelp": "Total per month: rent, bills and internet.",
+    "priceAny": "Any price",
+    "bedrooms": "Bedrooms",
+    "bedsSummaryStudio": "Studio",
+    "beds": [
+      "Studio",
+      "1",
+      "2",
+      "3+"
+    ],
+    "bedsHelp": "Pick one or more.",
+    "moveIn": "Move-in",
+    "moveInBy": "By {date}",
+    "moveInHelp": "Homes available on or before this date.",
+    "more": "More",
+    "moreCount": "More · {n}",
+    "pets": "Pets welcome",
+    "goodFor": "Good for",
+    "hoods": "Neighborhoods",
+    "hoodsCount": "{n} neighborhoods",
+    "clear": "Clear",
+    "done": "Done",
+    "clearAll": "Clear all",
+    "results": "{n} homes",
+    "resultsOne": "1 home",
+    "resultsNear": "{n} homes, closest to {place} first",
+    "sortLabel": "Sort by",
+    "sorts": {
+      "best": "Recommended",
+      "bestAnchor": "Shortest commute",
+      "price": "Lowest price",
+      "available": "Available soonest",
+      "visited": "Recently visited"
+    },
+    "commute": "≈ {n} min to {place}",
+    "availableFrom": "Available {date}",
+    "noneTitle": "Nothing fits every filter yet",
+    "noneBody": "One small change shows more homes:",
+    "relax": {
+      "mins": "Up to {n} min",
+      "minsAny": "Any commute",
+      "max": "Up to {amount}",
+      "beds": "Any size",
+      "from": "Any move-in date",
+      "pets": "Without the pets filter",
+      "cats": "Without “Good for”",
+      "hoods": "All neighborhoods",
+      "gain": "+{n}"
+    },
+    "mapLabel": "Map of the homes that match",
+    "mapNote": "Commute times are estimates by public transport.",
+    "loading": "Loading map…",
+    "hoodsTitle": "Walk the streets before you choose one",
+    "hoodsBody": "What each neighborhood feels like, what a typical home costs, and the homes we visited there.",
+    "hoodHomes": "{n} homes visited",
+    "hoodHomesOne": "1 home visited",
+    "hoodTypical": "Typical 1-bedroom",
+    "hoodCommute": "To {place}",
+    "hoodEmpty": "No homes here right now. We visit new ones every week.",
+    "searchNone": "No places found. Try a street name or a postcode.",
+    "searchUnavailable": "Address search isn't available right now. You can drop a pin on the map.",
+    "searchCount": "{n} suggestions",
+    "searchCountOne": "1 suggestion",
+    "commuteLive": "{n} min by public transport",
+    "commuteFar": "More than 90 min away",
+    "mapNoteLive": "Real public transport times, arriving at 9:00 on a weekday. Data: TravelTime.",
+    "liveLoading": "Calculating real times…",
+    "fieldPlaceholder": "Your work, university or any address",
+    "popular": "Popular places",
+    "addresses": "Addresses",
+    "clearPlace": "Remove this place",
+    "pinChip": "Drop a pin on the map",
+    "mapHintEmpty": "Click anywhere on the map to mark where you'll spend your days",
+    "areaLegend": "Area within {n} min",
+    "sortedLive": "Sorted by real time by public transport to {place}",
+    "sortedEstimate": "Sorted by estimated time to {place}",
+    "badgeFar": "90+ min",
+    "showMore": "Show {n} more",
+    "showing": "Showing {shown} of {total}",
+    "hoodBest": "Closest to your place",
+    "hoodsSortedBy": "Sorted by travel time to {place}",
+    "filters": "Filters",
+    "filtersCount": "Filters · {n}",
+    "showResults": "Show {n} homes",
+    "showResultsOne": "Show 1 home",
+    "hoodsRail": "Neighborhoods",
+    "allHoods": "All of {city}",
+    "hoodHomesShort": "{n} homes",
+    "hoodHomesShortOne": "1 home",
+    "clearHood": "All neighborhoods",
+    "addPlaceHint": "Add where you'll spend your days to see the real travel time from each home.",
+    "addPlaceCta": "Add a place",
+    "maxTrip": "Max. trip",
+    "sortedBy": "Sorted by"
+  },
+  "auth": {
+    "back": "Back to Landed",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "email": "Email",
+    "emailError": "Enter a valid email, like name@example.com.",
+    "password": "Password",
+    "required": "required",
+    "panel": {
+      "title": "One account for your whole move",
+      "points": [
+        "Save homes and compare them side by side",
+        "Book video visits in your own time zone",
+        "Upload your documents once and apply to any home"
+      ],
+      "quote": "Every home on Landed was visited by a person from our team."
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again in a moment.",
+      "rate_limited": "Too many attempts. Wait a few minutes and try again.",
+      "invalid_input": "Check the highlighted fields and try again.",
+      "not_configured": "Accounts aren't available right now.",
+      "invalid_credentials": "That email and password don't match. Check them and try again.",
+      "email_not_confirmed": "Confirm your email first: open the link we sent you.",
+      "weak_password": "Choose a stronger password: at least 10 characters, not a common one.",
+      "sign_up_failed": "We couldn't create the account. Check your details and try again.",
+      "link_failed": "That link expired or was already used. Sign in, or ask for a new link.",
+      "link_expired": "Your link expired. Ask for a new one.",
+      "reset_failed": "We couldn't save your password. Try again."
+    },
+    "signUp": {
+      "metaTitle": "Create your account · Landed",
+      "title": "Create your account",
+      "body": "It takes a minute. No card, no commitment.",
+      "typeLegend": "What brings you to Landed?",
+      "types": {
+        "tenant": {
+          "title": "I'm looking for a home",
+          "body": "Search, visit on video and apply from wherever you are."
+        },
+        "owner": {
+          "title": "I have a home to rent out",
+          "body": "An agent visits it, lists it and looks after the tenants."
+        }
+      },
+      "name": "Full name",
+      "nameError": "Write your name, at least 2 characters.",
+      "passwordHint": "At least 10 characters. Your browser can suggest a strong one.",
+      "passwordError": "Use at least 10 characters.",
+      "consentA": "I accept the ",
+      "terms": "terms",
+      "consentB": " and the ",
+      "privacy": "privacy policy",
+      "consentC": ".",
+      "consentError": "You need to accept to create an account.",
+      "submit": "Create account",
+      "sending": "Creating your account…",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in"
+    },
+    "check": {
+      "metaTitle": "Check your email · Landed",
+      "title": "Check your email",
+      "bodyWithEmail": "We sent a link to {email}. Open it to confirm your account.",
+      "body": "We sent you a link. Open it to confirm your account.",
+      "tips": [
+        "Open the link on this same browser and device.",
+        "Can't find it? Look in spam or promotions.",
+        "The link works once and expires after a while."
+      ],
+      "cta": "Explore homes meanwhile"
+    },
+    "signIn": {
+      "metaTitle": "Sign in · Landed",
+      "title": "Welcome back",
+      "body": "Sign in to see your saved homes, visits and applications.",
+      "forgot": "Forgot your password?",
+      "submit": "Sign in",
+      "sending": "Signing in…",
+      "noAccount": "New to Landed?",
+      "signUpLink": "Create an account"
+    },
+    "forgot": {
+      "metaTitle": "Reset your password · Landed",
+      "title": "Reset your password",
+      "body": "Enter the email of your account. We'll send you a link to choose a new password.",
+      "submit": "Send me the link",
+      "sending": "Sending…",
+      "sentTitle": "Check your email",
+      "sentBody": "If there's an account with that email, the link arrives in a few minutes. Open it on this same browser.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "metaTitle": "Choose a new password · Landed",
+      "title": "Choose a new password",
+      "body": "Use at least 10 characters. Your browser can suggest a strong one and remember it.",
+      "password": "New password",
+      "submit": "Save new password",
+      "sending": "Saving…"
+    },
+    "account": {
+      "metaTitle": "Your account · Landed",
+      "hello": "Hello, {name}",
+      "welcome": "Your email is confirmed. Welcome to Landed!",
+      "passwordSaved": "Your new password is saved.",
+      "roles": {
+        "tenant": "Looking for a home",
+        "owner": "Owner",
+        "agent": "Agent",
+        "admin": "Admin"
+      },
+      "emailLabel": "Email",
+      "roleLabel": "Account type",
+      "next": {
+        "tenant": {
+          "title": "Start with the homes",
+          "body": "Mark where you'll spend your days and see real travel times from every home.",
+          "cta": "Explore homes"
+        },
+        "owner": {
+          "title": "List your home with an agent",
+          "body": "Tell us about your home. An agent calls you, visits it and publishes it for you.",
+          "cta": "Ask an agent"
+        },
+        "agent": {
+          "title": "Your agent panel is on its way",
+          "body": "Soon you'll register homes and follow owner requests from here.",
+          "cta": "See the homes"
+        },
+        "admin": {
+          "title": "Your admin panel is on its way",
+          "body": "Soon you'll approve homes, set the commission and manage roles from here.",
+          "cta": "See the homes"
+        }
+      },
+      "signOut": "Sign out",
+      "tabs": {
+        "saved": "Saved homes",
+        "profile": "Your details",
+        "docs": "Documents"
+      },
+      "savedTitle": "Homes you saved",
+      "savedEmpty": "You haven't saved any homes yet. Tap the heart on any home to keep it here.",
+      "savedEmptyCta": "Explore homes",
+      "savedCount": "{n} saved",
+      "remove": "Remove",
+      "profile": {
+        "title": "Your details",
+        "body": "Helps your agent prepare the visit and the paperwork. We never ask for your nationality, age or family situation.",
+        "fullName": "Full name",
+        "phone": "Phone (WhatsApp is fine)",
+        "phoneError": "Write the number with the country code, like +351 912 345 678.",
+        "preferredLang": "Language to talk with your agent",
+        "situation": "Your situation",
+        "situationNone": "Choose one",
+        "situations": {
+          "employed": "Employed",
+          "freelance": "Freelance or self-employed",
+          "student": "Student"
+        },
+        "moveIn": "Move-in date",
+        "stayMonths": "How many months",
+        "budgetMax": "Maximum per month (total)",
+        "timezone": "Your time zone (for video visits)",
+        "about": "Anything else your agent should know",
+        "aboutHint": "Pets, parking, a quiet street, a desk by the window…",
+        "optional": "optional",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Changes saved.",
+        "error": "We couldn't save your details. Try again."
+      },
+      "docs": {
+        "title": "Documents you'll need",
+        "body": "Based on your situation. Your agent tells you if anything is missing, and why.",
+        "choose": "Choose your situation in “Your details” to see your list."
+      },
+      "savedNotice": "Your details are saved."
+    },
+    "nav": {
+      "account": "Your account"
+    }
   }
 }

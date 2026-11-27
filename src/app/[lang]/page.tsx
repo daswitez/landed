@@ -12,7 +12,7 @@ import {
 } from "@/lib/data/catalog";
 import { Hero } from "@/components/landing/hero";
 import { Featured } from "@/components/landing/featured";
-import { MapSearch } from "@/components/landing/map-search";
+import { CommuteTeaser } from "@/components/landing/commute-teaser";
 import {
   Assistant,
   AssistantLauncher,
@@ -53,14 +53,13 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
           categories={[...categories].sort((a, b) => a.sortOrder - b.sortOrder)}
           places={places}
         />
-        <MapSearch
+        <CommuteTeaser
           lang={lang}
-          labels={dict.map}
-          perMonth={dict.card.perMonth}
+          dict={dict}
+          cities={cities}
+          offices={offices}
           apartments={apartments}
           neighborhoods={neighborhoods}
-          offices={offices}
-          cities={cities}
         />
         <Neighborhoods lang={lang} dict={dict} items={lisbonHoods} />
         <Trust lang={lang} dict={dict} apartment={showcase} agent={agent} />

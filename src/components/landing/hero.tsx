@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { cities } from "@/lib/data/catalog";
+import { cities, offices } from "@/lib/data/catalog";
 import { formatEUR } from "@/lib/format";
 import { tpl } from "@/lib/tpl";
 import { SiteHeader } from "./site-header";
@@ -117,14 +117,20 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <label className="ld-field__label" htmlFor="s-commute">
                 {search.commute}
               </label>
-              <input
-                id="s-commute"
-                name="to"
-                type="text"
-                className="ld-field__control"
-                placeholder={search.commutePlaceholder}
-                autoComplete="street-address"
-              />
+              <select id="s-commute" name="to" className="ld-field__control" defaultValue="">
+                <option value="">{search.commutePlaceholder}</option>
+                {cities.map((c) => (
+                  <optgroup key={c.id} label={c.name}>
+                    {offices
+                      .filter((o) => o.cityId === c.id)
+                      .map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.label[lang]}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
+              </select>
             </div>
             <button type="submit" className="ld-btn ld-btn--highlight min-w-[180px]">
               {search.submit}

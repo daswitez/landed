@@ -21,6 +21,7 @@ import { PropertyCard, bedroomsLabel } from "@/components/ui/property-card";
 import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/sections";
 import { SectionNav } from "@/components/apartment/section-nav";
+import { SaveButton } from "@/components/saved/save-button";
 
 export async function generateStaticParams() {
   return apartments.map((a) => ({ slug: a.slug }));
@@ -318,6 +319,7 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
                   <Link href={`/${lang}/apartments/${apt.slug}/apply`} className="ld-btn ld-btn--secondary w-full">
                     {t.ctaApply}
                   </Link>
+                  <SaveButton slug={apt.slug} label={dict.card.save} savedLabel={dict.card.saved} variant="wide" />
                   <a href={`/${lang}#assistant`} className="ld-btn ld-btn--ghost w-full">
                     <Sparkles aria-hidden strokeWidth={1.75} />
                     {t.ctaAssistant}

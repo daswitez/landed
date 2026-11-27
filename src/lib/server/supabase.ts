@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { env } from "./env";
@@ -9,13 +10,20 @@ import { env } from "./env";
  * Row Level Security applies to every query made with it.
  */
 export async function supabaseForUser() {
+  // The auth client compares token expiry with Date.now(): it must never run while
+  // Next prerenders a page, only at request time (Cache Components).
+  await connection();
   const cookieStore = await cookies();
   return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (toSet) => {
-        for (const { name, value, options } of toSet) {
-          cookieStore.set(name, value, { ...options, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+        try {
+          for (const { name, value, options } of toSet) {
+            cookieStore.set(name, value, { ...options, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+          }
+        } catch {
+          // Server Components cannot set cookies; route handlers refresh the session instead.
         }
       },
     },

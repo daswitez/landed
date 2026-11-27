@@ -80,10 +80,7 @@ export function Neighborhoods({
       <div className="mb-10 flex items-end justify-between gap-10">
         <SectionHead id="hoods-title" overline={t.overline} title={t.title} body={t.body} />
         <div className="flex shrink-0 gap-3">
-          <Link href={`/${lang}/neighborhoods/compare`} className="ld-btn ld-btn--secondary">
-            {t.compare}
-          </Link>
-          <Link href={`/${lang}/neighborhoods`} className="ld-btn ld-btn--primary">
+          <Link href={`/${lang}/apartments#barrios`} className="ld-btn ld-btn--primary">
             {t.explore}
             <ArrowRight aria-hidden strokeWidth={1.75} />
           </Link>
@@ -93,7 +90,7 @@ export function Neighborhoods({
         {[first, ...rest].map((n, i) => (
           <li key={n.id} className={i === 0 ? "col-span-2 row-span-2" : i === 3 ? "col-span-2" : ""}>
             <Link
-              href={`/${lang}/neighborhoods/${n.id}`}
+              href={`/${lang}/apartments?city=${n.cityId}&hoods=${n.id}`}
               className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-lg text-white no-underline"
             >
               <Image

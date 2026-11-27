@@ -67,9 +67,13 @@ export interface Apartment {
   imageAlt: Localized;
 }
 
+export type PlaceKind = "university" | "work" | "station";
+
+/** A place people go every day (work, university, a station). Used to rank homes by commute. */
 export interface Office {
   id: string;
   cityId: CityId;
+  kind: PlaceKind;
   label: Localized;
   location: [number, number];
 }

@@ -1,10 +1,13 @@
-import { assertSameOrigin, handle, json } from "@/lib/server/api";
+import { assertSameOrigin, json } from "@/lib/server/api";
+import { formLang, wantsJson } from "@/lib/server/auth-forms";
+import { isSupabaseConfigured } from "@/lib/server/env";
 import { supabaseForUser } from "@/lib/server/supabase";
+import { NextResponse } from "next/server";
 
 /** POST /api/auth/sign-out — clears the session cookies. */
-export const POST = handle(async (req: Request) => {
+export async function POST(req: Request) {
+  const lang = await formLang(req);
   assertSameOrigin(req);
-  const supabase = await supabaseForUser();
-  await supabase.auth.signOut();
-  return json({ ok: true });
-});
+  if (isSupabaseConfigured()) await (await supabaseForUser()).auth.signOut();
+  return wantsJson(req) ? json({ ok: true }) : NextResponse.redirect(new URL(`/${lang}`, req.url), 303);
+}

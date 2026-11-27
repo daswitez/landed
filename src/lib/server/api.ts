@@ -19,10 +19,10 @@ export class ApiError extends Error {
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
 
 /** Wraps a route handler: maps ApiError to JSON and hides unexpected errors. */
-export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
+export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>, { needsSupabase = true } = {}) {
   return async (...args: A) => {
     try {
-      if (!isSupabaseConfigured()) throw new ApiError(503, "not_configured", "Supabase keys are missing");
+      if (needsSupabase && !isSupabaseConfigured()) throw new ApiError(503, "not_configured", "Supabase keys are missing");
       return await fn(...args);
     } catch (err) {
       if (err instanceof ApiError) return json({ error: err.code, message: err.message }, err.status);
