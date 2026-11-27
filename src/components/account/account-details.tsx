@@ -85,7 +85,7 @@ export function AccountDetails({
   const optional = <span className="font-normal text-ink-muted"> · {p.optional}</span>;
 
   return (
-    <div className="grid grid-cols-12 items-start gap-6">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
       <form
         ref={formRef}
         action="/api/me"
@@ -93,7 +93,7 @@ export function AccountDetails({
         onSubmit={onSubmit}
         onChange={() => state === "saved" && setState("idle")}
         aria-labelledby="profile-title"
-        className="col-span-7 flex flex-col gap-6 rounded-xl bg-surface p-10 shadow-card"
+        className="flex min-w-0 flex-col gap-6 rounded-xl bg-surface p-5 shadow-card sm:p-10 lg:col-span-7"
       >
         <input type="hidden" name="lang" value={lang} />
         <div className="flex flex-col gap-2">
@@ -103,7 +103,7 @@ export function AccountDetails({
           <p className="body-m m-0 text-ink-muted">{p.body}</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="ld-field">
             <label className="ld-field__label" htmlFor="p-name">{p.fullName}</label>
             <input id="p-name" name="fullName" autoComplete="name" required minLength={2} maxLength={120} defaultValue={initial.fullName} className="ld-field__control" />
@@ -154,7 +154,7 @@ export function AccountDetails({
             <label className="ld-field__label" htmlFor="p-movein">{p.moveIn}{optional}</label>
             <input id="p-movein" name="moveIn" type="date" defaultValue={initial.moveIn ?? ""} className="ld-field__control" />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="ld-field">
               <label className="ld-field__label" htmlFor="p-months">{p.stayMonths}</label>
               <input id="p-months" name="stayMonths" type="number" inputMode="numeric" min={1} max={36} defaultValue={initial.stayMonths ?? ""} className="ld-field__control" />
@@ -164,7 +164,7 @@ export function AccountDetails({
               <input id="p-budget" name="budgetMax" type="number" inputMode="numeric" min={0} max={100000} step={50} defaultValue={initial.budgetMax ?? ""} className="ld-field__control" />
             </div>
           </div>
-          <div className="ld-field col-span-2">
+          <div className="ld-field sm:col-span-2">
             <label className="ld-field__label" htmlFor="p-tz">{p.timezone}</label>
             <select id="p-tz" name="timezone" value={tzValue} onChange={(e) => setTz(e.target.value)} className="ld-field__control">
               <option value="">—</option>
@@ -173,7 +173,7 @@ export function AccountDetails({
               ))}
             </select>
           </div>
-          <div className="ld-field col-span-2">
+          <div className="ld-field sm:col-span-2">
             <label className="ld-field__label" htmlFor="p-about">{p.about}{optional}</label>
             <textarea id="p-about" name="about" rows={3} maxLength={600} defaultValue={initial.about ?? ""} placeholder={p.aboutHint} className="ld-field__control resize-y" />
           </div>
@@ -195,7 +195,7 @@ export function AccountDetails({
         </div>
       </form>
 
-      <aside aria-labelledby="docs-title" className="sticky top-6 col-span-5 flex flex-col gap-4 rounded-xl bg-telha-100 p-8">
+      <aside aria-labelledby="docs-title" className="flex min-w-0 flex-col gap-4 rounded-xl bg-telha-100 p-5 sm:p-8 lg:sticky lg:top-6 lg:col-span-5">
         <h2 id="docs-title" className="m-0 flex items-center gap-2 text-[22px] font-semibold tracking-[-0.01em]">
           <FileText aria-hidden size={22} strokeWidth={1.75} className="text-telha" />
           {t.docs.title}

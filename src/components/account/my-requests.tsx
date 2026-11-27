@@ -43,7 +43,7 @@ export function MyRequests({ lang, t, requests, visits, timeZone }: { lang: Loca
       ))}
 
       {requests.length === 0 ? (
-        <p className="body-l m-0 rounded-xl bg-surface-sunk p-8 text-ink-muted">{t.empty}</p>
+        <p className="body-l m-0 rounded-xl bg-surface-sunk p-5 text-ink-muted sm:p-8">{t.empty}</p>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {requests.map((r) => (

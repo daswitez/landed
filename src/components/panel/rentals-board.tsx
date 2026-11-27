@@ -257,7 +257,7 @@ export function RentalsBoard({
 
 function Step({ n, title, done, children }: { n: number; title: string; done: boolean; children: ReactNode }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+    <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
       <legend className="mb-3 flex items-center gap-2.5 p-0 text-[16px] font-semibold">
         <span className={`grid h-7 w-7 place-items-center rounded-full text-[13px] font-bold ${done ? "bg-success text-white" : "bg-ink text-white"}`}>
           {done ? <Check aria-hidden size={15} strokeWidth={2.5} /> : n}
@@ -307,7 +307,7 @@ function Picker<T extends { id?: string; key?: string }>({
       {shown.length === 0 ? (
         <p className="body-s m-0 text-ink-muted">{empty}</p>
       ) : (
-        <ul className={`m-0 grid max-h-[420px] list-none gap-2 overflow-y-auto p-0.5 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3"}`}>
+        <ul className={`m-0 grid max-h-[420px] list-none grid-cols-1 gap-2 overflow-y-auto p-0.5 [&>li]:min-w-0 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3"}`}>
           {shown.map((i) => (
             <li key={i.id ?? i.key}>{render(i)}</li>
           ))}

@@ -289,7 +289,7 @@ export function PropertyForm({
             </select>
           </Field>
         )}
-        <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+        <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
           <legend className="ld-field__label mb-2 p-0">{f.categories}</legend>
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
@@ -386,7 +386,7 @@ function AddressSearch({ lang, city, p, onPick }: { lang: Locale; city: string; 
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-4 rounded-xl border-0 bg-surface p-5 shadow-card sm:p-6">
+    <fieldset className="m-0 flex min-w-0 flex-col gap-4 rounded-xl border-0 bg-surface p-5 shadow-card sm:p-6">
       <legend className="float-left mb-1 p-0 text-[18px] font-semibold">{title}</legend>
       {children}
     </fieldset>

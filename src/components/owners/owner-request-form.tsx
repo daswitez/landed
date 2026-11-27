@@ -75,7 +75,7 @@ export function OwnerRequestForm({ lang, t, cities }: { lang: Locale; t: T; citi
         <input id="o-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <fieldset className="m-0 flex flex-col gap-5 border-0 p-0">
+      <fieldset className="m-0 flex min-w-0 flex-col gap-5 border-0 p-0">
         <legend className="heading-m mb-5 p-0">{t.sections.you}</legend>
         <div className="ld-field">
           <label className="ld-field__label" htmlFor="o-name">
@@ -85,7 +85,7 @@ export function OwnerRequestForm({ lang, t, cities }: { lang: Locale; t: T; citi
           <input id="o-name" name="name" className="ld-field__control" required minLength={2} maxLength={120} autoComplete="name" data-error="o-name-err" />
           <Err id="o-name-err" text={t.errors.name} />
         </div>
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="ld-field">
             <label className="ld-field__label" htmlFor="o-email">
               {f.email}
@@ -118,7 +118,7 @@ export function OwnerRequestForm({ lang, t, cities }: { lang: Locale; t: T; citi
         </div>
       </fieldset>
 
-      <fieldset className="m-0 flex flex-col gap-6 border-0 p-0">
+      <fieldset className="m-0 flex min-w-0 flex-col gap-6 border-0 p-0">
         <legend className="heading-m mb-5 p-0">{t.sections.home}</legend>
 
         <fieldset className="ld-choices m-0 border-0 p-0">
@@ -188,7 +188,7 @@ export function OwnerRequestForm({ lang, t, cities }: { lang: Locale; t: T; citi
           </div>
         </fieldset>
 
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div className="ld-field">
             <label className="ld-field__label" htmlFor="o-available">
               {f.available}

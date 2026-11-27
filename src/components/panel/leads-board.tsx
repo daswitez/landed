@@ -262,7 +262,7 @@ function Documents({ lead, files, p, onChange }: { lead: Lead; files: { id: stri
   const [got, setGot] = useState<string[]>(lead.documents_received ?? []);
   const label = p.tenants.situations[situation as keyof typeof p.tenants.situations] ?? situation;
   return (
-    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+    <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
       <legend className="mb-2 p-0 text-[13px] font-semibold text-ink-muted">
         {p.leads.docs} · {got.filter((d) => needed.includes(d)).length}/{needed.length}{" "}
         <span className="font-normal">({p.leads.docsFor.replace("{situation}", label.toLowerCase())})</span>

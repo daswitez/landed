@@ -192,7 +192,7 @@ export function SignUpForm({ lang, t, initialError, initialType }: { lang: Local
       <input type="hidden" name="lang" value={lang} />
       <FormAlert text={error} />
 
-      <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
+      <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
         <legend className="ld-field__label mb-3 p-0">{s.typeLegend}</legend>
         {(["tenant", "owner"] as const).map((type) => {
           const Icon = type === "tenant" ? KeyRound : Home;

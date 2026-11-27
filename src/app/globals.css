@@ -41,8 +41,13 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+fieldset {
+  min-inline-size: 0; /* default is min-content, which pushes narrow layouts sideways */
+}
 html {
   scroll-behavior: smooth;
+  /* No sideways rubber-band on phones (it doesn't clip anything, unlike overflow-x) */
+  overscroll-behavior-x: none;
 }
 a,
 button,

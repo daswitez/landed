@@ -63,7 +63,7 @@ export function MetricsBoard({ lang, m, p }: { lang: Locale; m: Metrics; p: Pane
         </div>
       </dl>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] [&>*]:min-w-0">
         {/* Requests per week: single series, one hue */}
         <figure className="m-0 flex flex-col gap-4 rounded-xl bg-surface p-5 shadow-card sm:p-6">
           <figcaption className="flex items-baseline justify-between gap-3">
@@ -125,7 +125,7 @@ export function MetricsBoard({ lang, m, p }: { lang: Locale; m: Metrics; p: Pane
         </section>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 [&>*]:min-w-0">
         <Ranked title={t.topSaved} unit={t.saves} items={m.topSaved} lang={lang} empty={p.common.empty} />
         <Ranked title={t.topRequested} unit={t.requests} items={m.topRequested} lang={lang} empty={p.common.empty} />
       </div>

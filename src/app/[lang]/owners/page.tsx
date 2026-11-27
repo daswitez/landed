@@ -27,10 +27,10 @@ export default async function OwnersPage({ params }: PageProps<"/[lang]/owners">
       <SiteHeader lang={lang} dict={dict} current="owners" />
       <main id="main">
         {/* Intro */}
-        <section className="container-ld grid grid-cols-12 items-stretch gap-6 pb-16 pt-6">
-          <div className="col-span-6 flex flex-col justify-center gap-6 rounded-xl bg-telha-100 p-14">
+        <section className="container-ld grid grid-cols-1 items-stretch gap-4 pb-12 pt-4 lg:grid-cols-12 lg:gap-6 lg:pb-16 lg:pt-6">
+          <div className="flex min-w-0 flex-col justify-center gap-5 rounded-xl bg-telha-100 p-6 sm:p-10 lg:col-span-6 lg:gap-6 lg:p-14">
             <p className="overline m-0 uppercase text-telha">{t.overline}</p>
-            <h1 className="m-0 text-balance text-[60px] font-light leading-[1.04] tracking-[-0.025em]">{t.title}</h1>
+            <h1 className="m-0 text-balance text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] font-light leading-[1.04] tracking-[-0.025em]">{t.title}</h1>
             <p className="body-l m-0 text-pretty text-ink-muted">{t.body}</p>
             <div>
               <a href="#owner-form" className="ld-btn ld-btn--primary">
@@ -38,8 +38,8 @@ export default async function OwnersPage({ params }: PageProps<"/[lang]/owners">
               </a>
             </div>
           </div>
-          <figure className="relative col-span-6 m-0 min-h-[520px] overflow-hidden rounded-xl">
-            <Image src="/placeholder/hood-2.webp" alt="" fill loading="eager" fetchPriority="high" sizes="680px" className="object-cover" />
+          <figure className="relative m-0 min-h-[260px] overflow-hidden rounded-xl sm:min-h-[380px] lg:col-span-6 lg:min-h-[520px]">
+            <Image src="/placeholder/hood-2.webp" alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 680px, 100vw" className="object-cover" />
             <figcaption className="absolute bottom-4 left-4 rounded-full bg-glass px-3 py-1 text-[12px] text-ink-muted backdrop-blur-md">
               {t.photoNote}
             </figcaption>
@@ -51,7 +51,7 @@ export default async function OwnersPage({ params }: PageProps<"/[lang]/owners">
           <h2 id="owner-steps" className="display-l m-0 mb-10">
             {t.stepsTitle}
           </h2>
-          <ol className="m-0 grid list-none grid-cols-4 gap-6 p-0">
+          <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {t.steps.map((s, i) => (
               <li key={s.title} className="flex flex-col gap-3 border-t-2 border-ink pt-6">
                 <span className="text-[48px] font-light leading-none tracking-[-0.03em] text-[var(--pedra-400)] tabular-nums">0{i + 1}</span>
@@ -64,8 +64,8 @@ export default async function OwnersPage({ params }: PageProps<"/[lang]/owners">
 
         {/* Form + aside */}
         <section id="owner-form" aria-labelledby="owner-form-title" className="bg-surface-sunk py-20">
-          <div className="container-ld grid grid-cols-12 gap-10">
-            <div className="col-span-7 flex flex-col gap-8 rounded-xl bg-surface p-12 shadow-card">
+          <div className="container-ld grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="flex min-w-0 flex-col gap-8 rounded-xl bg-surface p-5 shadow-card sm:p-10 lg:col-span-7 lg:p-12">
               <div className="flex flex-col gap-2">
                 <h2 id="owner-form-title" className="display-l m-0">
                   {t.formTitle}
@@ -75,7 +75,7 @@ export default async function OwnersPage({ params }: PageProps<"/[lang]/owners">
               <OwnerRequestForm lang={lang} t={t} cities={cities.map((c) => ({ id: c.id, name: c.name }))} />
             </div>
 
-            <aside className="col-span-5 flex flex-col gap-6">
+            <aside className="flex flex-col gap-6 lg:col-span-5">
               <div className="sticky top-6 flex flex-col gap-6">
                 <div className="flex flex-col gap-4 rounded-lg bg-surface p-8 shadow-card">
                   <h3 className="heading-m m-0">{t.nextTitle}</h3>

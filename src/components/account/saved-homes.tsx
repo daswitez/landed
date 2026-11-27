@@ -37,20 +37,20 @@ export function SavedHomes({
       </div>
 
       {signedIn === null ? (
-        <div className="grid grid-cols-3 gap-6" aria-hidden>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
           {[0, 1, 2].map((i) => (
             <div key={i} className="aspect-[4/3] animate-pulse rounded-lg bg-surface-sunk" />
           ))}
         </div>
       ) : homes.length === 0 ? (
-        <div className="flex items-center justify-between gap-6 rounded-xl border border-dashed border-[var(--pedra-400)] p-8">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-dashed border-[var(--pedra-400)] p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
           <p className="body-l m-0 max-w-[560px] text-ink-muted">{t.savedEmpty}</p>
           <Link href={`/${lang}/apartments`} className="ld-btn ld-btn--primary shrink-0">
             {t.savedEmptyCta}
           </Link>
         </div>
       ) : (
-        <ul className="m-0 grid list-none grid-cols-3 gap-x-6 gap-y-10 p-0">
+        <ul className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {homes.map((a) => (
             <li key={a.id}>
               <PropertyCard

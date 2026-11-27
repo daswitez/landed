@@ -135,7 +135,7 @@ export function InquiryDialog({
                   <input name="months" type="number" min={1} max={36} required inputMode="numeric" className="ld-field__control" />
                 </Field>
               </div>
-              <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+              <fieldset className="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
                 <legend className="ld-field__label mb-2 p-0">{t.situation}</legend>
                 <div className="flex flex-wrap gap-2">
                   {(Object.keys(situations) as (keyof typeof situations)[]).map((s, i) => (

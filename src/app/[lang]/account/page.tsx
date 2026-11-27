@@ -156,7 +156,7 @@ async function Account({
   const places = Object.fromEntries(neighborhoods.map((n) => [n.id, n.name]));
 
   return (
-    <div className="flex flex-col gap-14">
+    <div className="flex flex-col gap-10 lg:gap-14">
       {notice && (
         <p role="status" className="m-0 flex items-center gap-3 rounded-lg bg-[var(--success-100)] px-5 py-4 text-[15px] font-medium text-[var(--success-600)]">
           <CircleCheck aria-hidden size={20} strokeWidth={2} />
@@ -165,19 +165,19 @@ async function Account({
       )}
 
       {/* Who you are + what to do next */}
-      <div className="grid grid-cols-12 gap-6">
-        <section aria-labelledby="hello" className="col-span-8 flex items-center justify-between gap-6 rounded-xl bg-azulejo-100 px-10 py-8 text-azulejo-900">
-          <div className="flex items-center gap-5">
-            <span aria-hidden className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-brand text-[28px] font-semibold text-white">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
+        <section aria-labelledby="hello" className="flex min-w-0 flex-col items-start justify-between gap-5 rounded-xl bg-azulejo-100 p-5 text-azulejo-900 sm:flex-row sm:items-center sm:px-10 sm:py-8 lg:col-span-8">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+            <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand text-[20px] font-semibold text-white sm:h-20 sm:w-20 sm:text-[28px]">
               {initials}
             </span>
-            <div className="flex flex-col gap-2">
-              <h1 id="hello" className="m-0 text-[40px] font-light leading-none tracking-[-0.025em]">
+            <div className="flex min-w-0 flex-col gap-2">
+              <h1 id="hello" className="m-0 text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-light leading-none tracking-[-0.025em]">
                 {tpl(t.hello, { name: first })}
               </h1>
               <p className="m-0 flex flex-wrap items-center gap-2 text-[14px]">
                 <span className="rounded-full bg-surface px-3 py-1 font-semibold">{t.roles[role]}</span>
-                <span className="opacity-80">{user.email}</span>
+                <span className="min-w-0 break-all opacity-80">{user.email}</span>
               </p>
             </div>
           </div>
@@ -189,7 +189,7 @@ async function Account({
             </button>
           </form>
         </section>
-        <section aria-labelledby="next-title" className="col-span-4 flex flex-col justify-between gap-4 rounded-xl bg-surface p-8 shadow-card">
+        <section aria-labelledby="next-title" className="flex flex-col justify-between gap-4 rounded-xl bg-surface p-5 shadow-card sm:p-8 lg:col-span-4">
           <div className="flex flex-col gap-2">
             <h2 id="next-title" className="m-0 text-[20px] font-semibold leading-tight">
               {next.title}

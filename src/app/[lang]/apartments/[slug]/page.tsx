@@ -53,6 +53,14 @@ const AMENITY_ICON: Record<AmenityKey, LucideIcon> = {
  * with no holes whether there are 2, 3, 4 or 5 photos.
  */
 function tileClass(i: number, last: number) {
+  return desktopTile(i, last)
+    .split(" ")
+    .filter(Boolean)
+    .map((c) => `md:${c}`)
+    .join(" ");
+}
+
+function desktopTile(i: number, last: number) {
   if (i === 0) return last === 0 ? "col-span-4 row-span-2 rounded-xl" : "col-span-2 row-span-2 rounded-l-xl";
   const right = last; // photos on the right side
   if (right === 1) return "col-span-2 row-span-2 rounded-r-xl";
@@ -83,10 +91,10 @@ function DetailSkeleton() {
   return (
     <div aria-busy="true" className="container-ld pb-24 pt-6">
       <div className="mb-6 h-12 animate-pulse rounded-full bg-surface-sunk" />
-      <div className="grid h-[560px] grid-cols-4 grid-rows-2 gap-3">
-        <div className="col-span-2 row-span-2 animate-pulse rounded-l-xl bg-surface-sunk" />
-        <div className="col-span-2 animate-pulse rounded-tr-xl bg-surface-sunk" />
-        <div className="col-span-2 animate-pulse rounded-br-xl bg-surface-sunk" />
+      <div className="grid h-[260px] grid-cols-1 gap-3 md:h-[560px] md:grid-cols-4 md:grid-rows-2">
+        <div className="animate-pulse rounded-xl bg-surface-sunk md:col-span-2 md:row-span-2 md:rounded-r-none" />
+        <div className="hidden animate-pulse rounded-tr-xl bg-surface-sunk md:col-span-2 md:block" />
+        <div className="hidden animate-pulse rounded-br-xl bg-surface-sunk md:col-span-2 md:block" />
       </div>
       <div className="mt-8 h-14 w-2/3 animate-pulse rounded-lg bg-surface-sunk" />
     </div>
@@ -139,7 +147,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
   return (
     <>
       <SiteHeader lang={lang} dict={dict} current="homes" />
-      <main id="main" className="container-ld pb-24">
+      <main id="main" className="container-ld pb-32 lg:pb-24">
         {/* Structured data: lets search engines show the home with its price */}
         <script
           type="application/ld+json"
@@ -159,26 +167,29 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
           }}
         />
         {/* Breadcrumbs */}
-        <nav aria-label={t.breadcrumb} className="ld-breadcrumbs mb-5">
+        <nav aria-label={t.breadcrumb} className="ld-breadcrumbs mb-4 max-sm:[&_li:last-child]:hidden">
           <ol>
             <li><Link href={`/${lang}`}>Landed</Link></li>
             <li><Link href={`/${lang}/apartments`}>{t.homes}</Link></li>
             <li><Link href={`/${lang}/apartments?city=${apt.cityId}`}>{cityName}</Link></li>
-            <li><Link href={`/${lang}/neighborhoods/${hood.id}`}>{hood.name}</Link></li>
+            <li><Link href={`/${lang}/apartments?city=${apt.cityId}&hoods=${hood.id}`}>{hood.name}</Link></li>
             <li><Link href={`/${lang}/apartments/${apt.slug}`} aria-current="page">{apt.title[lang]}</Link></li>
           </ol>
         </nav>
 
         {/* Gallery */}
-        <section aria-label={tpl(t.photosFrom, { date: visited })} className="grid h-[560px] grid-cols-4 grid-rows-2 gap-3">
+        <section
+          aria-label={tpl(t.photosFrom, { date: visited })}
+          className="-mx-4 flex h-[260px] snap-x snap-mandatory gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:h-[360px] md:mx-0 md:grid md:h-[560px] md:grid-cols-4 md:grid-rows-2 md:gap-3 md:overflow-visible md:px-0"
+        >
           {photos.map((src, i) => (
-            <figure key={src} className={`relative m-0 overflow-hidden bg-surface-sunk ${tileClass(i, last)}`}>
+            <figure key={src} className={`relative m-0 w-[86%] shrink-0 snap-center overflow-hidden rounded-xl bg-surface-sunk md:w-auto md:rounded-none ${tileClass(i, last)}`}>
               <Image
                 src={src}
                 alt={i === 0 ? apt.imageAlt[lang] : ""}
                 fill
                 quality={90}
-                sizes={i === 0 ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 340px, 50vw"}
+                sizes={i === 0 ? "(min-width: 1024px) 680px, 90vw" : "(min-width: 1024px) 340px, 90vw"}
                 {...(i === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
                 className="object-cover"
               />
@@ -189,7 +200,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
                 </figcaption>
               )}
               {i === last && i > 0 && (
-                <a href="#overview" className="ld-btn ld-btn--sm absolute bottom-4 right-4 bg-surface text-ink shadow-float">
+                <a href="#overview" className="ld-btn ld-btn--sm absolute bottom-4 right-4 bg-surface text-ink shadow-float max-md:hidden">
                   <Images aria-hidden strokeWidth={1.75} />
                   {tpl(t.seeAll, { n: photos.length })}
                 </a>
@@ -225,10 +236,10 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
               {tpl(dict.card.visited, { date: visited })}
             </span>
           </div>
-          <h1 className="m-0 max-w-[900px] text-balance text-[56px] font-light leading-[1.05] tracking-[-0.025em]">{apt.title[lang]}</h1>
+          <h1 className="m-0 max-w-[900px] text-balance text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] font-light leading-[1.05] tracking-[-0.025em]">{apt.title[lang]}</h1>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {facts.map(({ icon: Icon, label, tone }) => (
-              <li key={label} className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold ${tone}`}>
+              <li key={label} className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] font-semibold sm:px-4 sm:py-2 sm:text-[14px] ${tone}`}>
                 <Icon aria-hidden size={18} strokeWidth={1.75} />
                 {label}
               </li>
@@ -237,13 +248,13 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
         </header>
 
         {/* Sticky in-page nav */}
-        <div className="sticky top-0 z-20 -mx-2 mt-8 bg-bg/90 px-2 py-3 backdrop-blur-md">
+        <div className="sticky top-0 z-20 -mx-4 mt-6 bg-bg/90 px-4 py-3 backdrop-blur-md md:-mx-2 md:mt-8 md:px-2">
           <SectionNav label={t.sectionsLabel} items={sections} />
         </div>
 
-        <div className="mt-8 grid grid-cols-12 gap-10">
+        <div className="mt-6 grid grid-cols-1 gap-10 md:mt-8 lg:grid-cols-12">
           {/* Main column */}
-          <div className="col-span-8 flex flex-col gap-16">
+          <div className="flex min-w-0 flex-col gap-12 lg:col-span-8 lg:gap-16">
             <section id="overview" tabIndex={-1} aria-labelledby="h-overview" className="ld-anchor flex flex-col gap-4">
               <h2 id="h-overview" className="heading-l m-0">{t.overviewTitle}</h2>
               <p className="body-l m-0 max-w-[720px] text-pretty text-ink-muted">
@@ -255,9 +266,9 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
             </section>
 
             <section id="video" tabIndex={-1} aria-labelledby="h-video" className="ld-anchor">
-              <div className="grid grid-cols-5 overflow-hidden rounded-xl bg-ink text-white">
-                <div className="relative col-span-3 min-h-[320px]">
-                  <Image src={photos[1]} alt="" fill loading="lazy" sizes="560px" className="object-cover opacity-80" />
+              <div className="grid grid-cols-1 overflow-hidden rounded-xl bg-ink text-white md:grid-cols-5">
+                <div className="relative min-h-[220px] md:col-span-3 md:min-h-[320px]">
+                  <Image src={photos[1] ?? photos[0]} alt="" fill loading="lazy" sizes="(min-width: 768px) 560px, 100vw" className="object-cover opacity-80" />
                   <a href="#video" aria-label={t.play} className="group absolute inset-0 grid place-items-center">
                     <span className="grid h-20 w-20 place-items-center rounded-full bg-white/95 text-ink shadow-float transition-transform duration-200 ease-(--ease-out) group-hover:scale-105 group-active:scale-95 motion-reduce:transform-none">
                       <Play aria-hidden size={30} strokeWidth={1.75} className="translate-x-0.5" />
@@ -265,7 +276,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
                   </a>
                   <span className="absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-1 text-[12px] font-semibold tabular-nums">4:12</span>
                 </div>
-                <div className="col-span-2 flex flex-col justify-center gap-3 p-10">
+                <div className="flex flex-col justify-center gap-3 p-6 md:col-span-2 md:p-10">
                   <p className="overline m-0 uppercase text-[var(--electrico-400)]">{t.sections.video}</p>
                   <h2 id="h-video" className="heading-l m-0">{t.videoTitle}</h2>
                   <p className="body m-0 text-white/75">{tpl(t.videoBody, { minutes: 4, date: visited, agent: agent.name })}</p>
@@ -275,7 +286,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
 
             <section id="included" tabIndex={-1} aria-labelledby="h-included" className="ld-anchor flex flex-col gap-6">
               <h2 id="h-included" className="heading-l m-0">{t.includedTitle}</h2>
-              <ul className="m-0 grid list-none grid-cols-2 gap-x-8 gap-y-4 p-0">
+              <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-4 p-0 sm:grid-cols-2">
                 {amenitiesFor(apt).map((k) => {
                   const Icon = AMENITY_ICON[k];
                   return (
@@ -291,11 +302,11 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
             </section>
 
             <section id="neighborhood" tabIndex={-1} aria-labelledby="h-hood" className="ld-anchor">
-              <div className="grid grid-cols-2 overflow-hidden rounded-xl bg-telha-100">
+              <div className="grid grid-cols-1 overflow-hidden rounded-xl bg-telha-100 md:grid-cols-2">
                 <div className="relative min-h-[340px]">
                   <Image src={hood.image} alt="" fill loading="lazy" sizes="460px" className="object-cover" />
                 </div>
-                <div className="flex flex-col gap-4 p-10">
+                <div className="flex flex-col gap-4 p-6 md:p-10">
                   <p className="overline m-0 uppercase text-telha">{t.neighborhoodTitle}</p>
                   <h2 id="h-hood" className="place-name m-0 text-[44px] leading-[48px] text-ink">{hood.name}</h2>
                   <p className="body m-0 text-ink-muted">{hood.vibe[lang]}</p>
@@ -320,8 +331,8 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
             </section>
 
             <section id="agent" tabIndex={-1} aria-labelledby="h-agent" className="ld-anchor">
-              <div className="flex items-center gap-8 rounded-xl bg-azulejo-100 p-10">
-                <span aria-hidden className="grid h-24 w-24 shrink-0 place-items-center rounded-full bg-brand text-[28px] font-semibold text-white">
+              <div className="flex flex-col items-start gap-5 rounded-xl bg-azulejo-100 p-6 sm:flex-row sm:items-center sm:gap-8 md:p-10">
+                <span aria-hidden className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand text-[22px] font-semibold text-white sm:h-24 sm:w-24 sm:text-[28px]">
                   {agent.initials}
                 </span>
                 <div className="flex flex-1 flex-col gap-2">
@@ -341,7 +352,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
 
             <section id="policies" tabIndex={-1} aria-labelledby="h-policies" className="ld-anchor flex flex-col gap-6">
               <h2 id="h-policies" className="heading-l m-0">{t.policiesTitle}</h2>
-              <dl className="m-0 grid grid-cols-2 gap-4">
+              <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {[
                   [t.deposit, tpl(t.depositValue, { n: apt.depositMonths, amount: formatEUR(apt.price.rent * apt.depositMonths, lang) })],
                   [t.cancellation, t.cancellationValue],
@@ -357,7 +368,7 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
               <div className="flex flex-col gap-4 rounded-xl bg-surface-sunk p-8">
                 <h3 className="heading-m m-0">{t.docsTitle}</h3>
                 <p className="body m-0 text-ink-muted">{t.docsBody}</p>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   {(Object.keys(requiredDocuments) as (keyof typeof requiredDocuments)[]).map((s) => (
                     <div key={s} className="flex flex-col gap-3 rounded-lg bg-surface p-5">
                       <p className="label m-0">{t.situations[s]}</p>
@@ -377,8 +388,8 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
           </div>
 
           {/* Price + actions */}
-          <aside className="col-span-4" aria-labelledby="h-price">
-            <div className="sticky top-24 flex flex-col gap-4">
+          <aside className="lg:col-span-4" aria-labelledby="h-price">
+            <div className="flex flex-col gap-4 lg:sticky lg:top-24">
               <div className="ld-price shadow-float">
                 <div className="ld-price__total">
                   <h2 id="h-price" className="label m-0 text-ink-muted">{t.priceTitle}</h2>
@@ -427,13 +438,23 @@ async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartmen
         {similar.length > 0 && (
           <section aria-labelledby="h-similar" className="mt-24 flex flex-col gap-8">
             <h2 id="h-similar" className="display-l m-0">{t.similarTitle}</h2>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {similar.map((s) => (
                 <PropertyCard key={s.id} apartment={s} lang={lang} labels={dict.card} place={places[s.neighborhoodId]} href={`/${lang}/apartments/${s.slug}`} />
               ))}
             </div>
           </section>
         )}
+        {/* Phones: price + main action always at hand */}
+        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-bg/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
+          <div className="flex min-w-0 flex-col">
+            <strong className="text-[20px] font-semibold leading-6 tabular-nums">{formatEUR(total, lang)}</strong>
+            <span className="truncate text-[12px] text-ink-muted">{t.priceTitle}</span>
+          </div>
+          <InquiryTrigger intent="visit" className="ld-btn ld-btn--highlight shrink-0">
+            {t.ctaVisit}
+          </InquiryTrigger>
+        </div>
         <InquiryDialog
           lang={lang}
           slug={apt.slug}

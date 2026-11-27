@@ -20,7 +20,7 @@ export function OwnerHomes({ lang, t, homes }: { lang: Locale; t: Dictionary["au
     <section aria-labelledby="owner-homes" className="flex flex-col gap-4">
       <h2 id="owner-homes" className="heading-l m-0">{t.title}</h2>
       {homes.length === 0 ? (
-        <p className="body-l m-0 rounded-xl bg-surface-sunk p-8 text-ink-muted">{t.empty}</p>
+        <p className="body-l m-0 rounded-xl bg-surface-sunk p-5 text-ink-muted sm:p-8">{t.empty}</p>
       ) : (
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {homes.map((h) => (

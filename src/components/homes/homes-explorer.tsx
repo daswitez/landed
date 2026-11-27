@@ -885,7 +885,7 @@ export function HomesExplorer({
 
 function FilterGroup({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <fieldset className="m-0 flex flex-col gap-3 border-0 border-b border-line p-0 pb-5 last:border-b-0 last:pb-0">
+    <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 border-b border-line p-0 pb-5 last:border-b-0 last:pb-0">
       <legend className="mb-3 p-0 text-[15px] font-semibold">{title}</legend>
       {hint && <p className="body-s m-0 -mt-2 text-ink-muted">{hint}</p>}
       {children}

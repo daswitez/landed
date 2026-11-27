@@ -23,15 +23,15 @@ export function AuthShell({
 }) {
   const t = dict.auth;
   return (
-    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-bg">
-      <div className="flex flex-col px-14 py-8">
+    <div className="grid min-h-dvh grid-cols-1 bg-bg lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col px-4 py-5 sm:px-10 sm:py-8 lg:px-14">
         <header className="flex items-center justify-between gap-4">
           <Link href={`/${lang}`} className="ld-nav__brand text-[22px] text-ink">
             Landed
           </Link>
           <LanguageSwitcher lang={lang} label={dict.nav.language} />
         </header>
-        <main id="main" className="flex flex-1 items-center justify-center py-12">
+        <main id="main" className="flex flex-1 items-center justify-center py-8 lg:py-12">
           <div className="w-full max-w-[460px]">{children}</div>
         </main>
         <Link href={`/${lang}`} className="flex items-center gap-2 self-start text-[14px] font-medium text-ink-muted no-underline hover:text-ink">
@@ -40,7 +40,7 @@ export function AuthShell({
         </Link>
       </div>
 
-      <aside className="sticky top-4 m-4 h-[calc(100dvh-2rem)] self-start overflow-hidden rounded-xl bg-surface-sunk" aria-label={t.panel.title}>
+      <aside className="sticky top-4 m-4 hidden h-[calc(100dvh-2rem)] self-start overflow-hidden rounded-xl bg-surface-sunk lg:block" aria-label={t.panel.title}>
         <Image src={image} alt="" fill loading="eager" sizes="50vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(27,29,31,0)_40%,rgba(27,29,31,0.55)_100%)]" />
         <div className="absolute inset-x-8 bottom-8 flex flex-col gap-5 rounded-xl bg-glass p-8 backdrop-blur-xl">

@@ -15,7 +15,7 @@ export function AssistantLauncher({ label }: { label: string }) {
   const slug = path.match(HOME_PAGE)?.[2] ?? null;
 
   return (
-    <div className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 lg:bottom-6 lg:right-6">
+    <div className={`pointer-events-none fixed right-4 z-50 lg:bottom-6 lg:right-6 ${slug ? "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]" : "bottom-[max(1rem,env(safe-area-inset-bottom))]"}`}>
       <button
         type="button"
         aria-label={label}

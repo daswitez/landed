@@ -71,17 +71,17 @@ async function Explorer({
 function ExplorerSkeleton({ label }: { label: string }) {
   return (
     <div aria-busy="true">
-      <div className="container-ld pb-10 pt-6">
-        <div className="h-[68px] w-[420px] animate-pulse rounded-lg bg-surface-sunk" />
-        <div className="mt-8 h-[110px] animate-pulse rounded-xl bg-azulejo-100" />
+      <div className="container-ld pb-6 pt-4 lg:pb-10 lg:pt-6">
+        <div className="h-[48px] w-full max-w-[420px] animate-pulse rounded-lg bg-surface-sunk lg:h-[68px]" />
+        <div className="mt-6 h-[110px] animate-pulse rounded-xl bg-azulejo-100 lg:mt-8" />
       </div>
-      <div className="grid h-[calc(100dvh-68px)] grid-cols-[minmax(0,5fr)_minmax(0,6fr)] border-t border-line">
-        <div className="grid place-items-center bg-[var(--calcario-200)] text-[14px] text-ink-muted">{label}</div>
-        <div className="grid grid-cols-2 content-start gap-6 p-8">
+      <div className="container-ld grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 content-start gap-6 sm:grid-cols-2">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="aspect-[4/3] animate-pulse rounded-lg bg-surface-sunk" />
           ))}
         </div>
+        <div className="hidden h-[calc(100dvh-32px)] place-items-center rounded-xl bg-[var(--calcario-200)] text-[14px] text-ink-muted lg:grid">{label}</div>
       </div>
     </div>
   );

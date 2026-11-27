@@ -24,7 +24,7 @@ export default async function CheckEmailPage({ params }: PageProps<"/[lang]/sign
         <span className="grid h-16 w-16 place-items-center rounded-full bg-azulejo-100 text-brand">
           <MailCheck aria-hidden size={30} strokeWidth={1.75} />
         </span>
-        <h1 id="auth-title" className="m-0 text-[44px] font-light leading-[1.05] tracking-[-0.025em]">
+        <h1 id="auth-title" className="m-0 text-[clamp(2rem,1.5rem+2vw,2.75rem)] font-light leading-[1.05] tracking-[-0.025em]">
           {t.title}
         </h1>
         <CheckEmailBody withEmail={t.bodyWithEmail} without={t.body} />
