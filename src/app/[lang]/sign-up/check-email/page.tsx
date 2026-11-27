@@ -19,7 +19,7 @@ export default async function CheckEmailPage({ params }: PageProps<"/[lang]/sign
   const dict = await getDictionary(lang);
   const t = dict.auth.check;
   return (
-    <AuthShell lang={lang} dict={dict} image="/placeholder/hero-lisboa.jpg">
+    <AuthShell lang={lang} dict={dict} image="/placeholder/hero-lisboa.webp">
       <div className="flex flex-col gap-6" role="status">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-azulejo-100 text-brand">
           <MailCheck aria-hidden size={30} strokeWidth={1.75} />

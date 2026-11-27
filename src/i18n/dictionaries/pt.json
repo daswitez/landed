@@ -4,6 +4,7 @@
     "description": "Arrendamento mobilado de média e longa duração para quem se muda para Portugal. Cada casa visitada pela nossa equipa, preço mensal total e um agente real que te ajuda a candidatar-te à distância."
   },
   "nav": {
+    "menu": "Menu",
     "home": "Início",
     "homes": "Casas",
     "map": "Pesquisa no mapa",
@@ -379,6 +380,7 @@
   "detail": {
     "breadcrumb": "Navegação estrutural",
     "homes": "Casas",
+    "photoCredits": "Fotos de exemplo",
     "photosFrom": "Fotos da visita · {date}",
     "seeAll": "Ver as {n} fotos",
     "photoNote": "Fotos provisórias",
@@ -567,7 +569,20 @@
     "addPlaceHint": "Adiciona onde vais passar os teus dias para veres o tempo real de viagem de cada casa.",
     "addPlaceCta": "Adicionar lugar",
     "maxTrip": "Viagem máx.",
-    "sortedBy": "Ordenar por"
+    "sortedBy": "Ordenar por",
+    "moreFilters": "Mais filtros",
+    "quickFilters": "Filtros rápidos",
+    "showMap": "Ver mapa",
+    "showList": "Ver lista",
+    "expandMap": "Ampliar mapa",
+    "closeMap": "Fechar mapa",
+    "modeGroup": "Como procurar",
+    "modeHood": "Por bairro",
+    "modePlace": "Perto do trabalho ou faculdade",
+    "alertCta": "Avisa-me de casas assim",
+    "alertSaved": "Pronto: escrevemos-te quando for publicada uma que encaixe.",
+    "alertError": "Não foi possível guardar o alerta.",
+    "alertSignIn": "Entra para receber alertas"
   },
   "auth": {
     "back": "Voltar à Landed",
@@ -694,14 +709,14 @@
           "cta": "Falar com um agente"
         },
         "agent": {
-          "title": "O teu painel de agente está a caminho",
-          "body": "Em breve vais registar casas e acompanhar os pedidos dos proprietários aqui.",
-          "cta": "Ver as casas"
+          "title": "O teu painel de agente",
+          "body": "Pedidos de visita e perguntas, novos proprietários, as tuas casas e as fotos.",
+          "cta": "Abrir o painel"
         },
         "admin": {
-          "title": "O teu painel de administração está a caminho",
-          "body": "Em breve vais aprovar casas, definir a comissão e gerir funções aqui.",
-          "cta": "Ver as casas"
+          "title": "O teu painel de administração",
+          "body": "Aprova casas, revê pedidos, gere a equipa e a comissão.",
+          "cta": "Abrir o painel"
         }
       },
       "signOut": "Sair",
@@ -746,10 +761,136 @@
         "body": "Segundo a tua situação. O teu agente diz-te se falta alguma coisa, e porquê.",
         "choose": "Escolhe a tua situação em “Os teus dados” para veres a tua lista."
       },
-      "savedNotice": "Os teus dados estão guardados."
+      "savedNotice": "Os teus dados estão guardados.",
+      "ownerHomes": {
+        "title": "As tuas casas na Landed",
+        "empty": "Ainda não há casas ligadas à tua conta. Quando o teu agente registar a tua, aparece aqui.",
+        "statuses": {
+          "draft": "Em preparação",
+          "pending_review": "Em revisão",
+          "published": "Publicada",
+          "reserved": "Reservada",
+          "rented": "Arrendada",
+          "archived": "Arquivada"
+        },
+        "rentedTo": "Arrendada desde {date} por {rent}/mês",
+        "view": "Ver anúncio"
+      },
+      "requests": {
+        "title": "Os teus pedidos",
+        "empty": "Ainda não pediste visitas nem fizeste perguntas. Em cada casa podes marcar uma visita por vídeo.",
+        "intents": {
+          "visit": "Visita",
+          "apply": "Candidatura",
+          "ask": "Pergunta",
+          "contact": "Mensagem",
+          "assistant": "Assistente"
+        },
+        "statuses": {
+          "new": "Recebido",
+          "contacted": "O teu agente escreveu-te",
+          "visit_scheduled": "Visita marcada",
+          "closed": "Fechado"
+        },
+        "visit": "Visita por vídeo",
+        "join": "Entrar na videochamada",
+        "with": "com"
+      },
+      "documents": {
+        "title": "Os teus documentos",
+        "body": "Carrega-os uma vez e o teu agente vê-os nos teus pedidos. Só tu e a equipa da Landed os veem.",
+        "for": "Para {situation}",
+        "upload": "Carregar",
+        "uploading": "A carregar…",
+        "replace": "Adicionar outro",
+        "remove": "Remover",
+        "open": "Ver",
+        "pending": "Pendente",
+        "done": "Entregue",
+        "error": "Não foi possível carregar. PDF ou foto, máximo 10 MB.",
+        "private": "Privado"
+      },
+      "alerts": {
+        "title": "Os teus alertas",
+        "empty": "Ainda não tens alertas. Na lista de casas, toca em «Avisa-me de casas assim».",
+        "remove": "Remover alerta",
+        "last": "Último aviso: {date}"
+      }
     },
     "nav": {
       "account": "A tua conta"
     }
+  },
+  "inquiry": {
+    "titles": {
+      "visit": "Marcar visita por vídeo",
+      "apply": "Candidatar-me a esta casa",
+      "ask": "Pergunta à/ao {name}"
+    },
+    "intros": {
+      "visit": "{name} mostra-te a casa em direto por vídeo e responde ao que quiseres ver. Diz-nos quando te dá jeito.",
+      "apply": "Conta-nos o essencial. {name} confirma que encaixa no que o proprietário pede e diz-te que documentos são precisos.",
+      "ask": "Escreve a tua pergunta. {name} esteve na casa e responde-te por email."
+    },
+    "name": "Nome",
+    "email": "Email",
+    "phone": "Telefone (opcional)",
+    "times": "Quando te dá jeito?",
+    "timesHint": "Por exemplo: terça ou quinta à tarde. Usamos o teu fuso horário: {tz}.",
+    "moveIn": "Data de entrada",
+    "months": "Meses",
+    "situation": "A tua situação",
+    "message": "Mensagem",
+    "messageOptional": "Mensagem (opcional)",
+    "messagePlaceholder": "Há algo que o agente deva saber?",
+    "askPlaceholder": "Por exemplo: o prédio tem elevador? Como é o barulho à noite?",
+    "consent": "Aceito que a Landed use estes dados para me responder, conforme a",
+    "privacy": "política de privacidade",
+    "send": "Enviar",
+    "sending": "A enviar…",
+    "close": "Fechar",
+    "sentTitle": "Enviado",
+    "sent": "{name} escreve-te para {email}, normalmente em menos de 24 horas. Nada é reservado nem cobrado até confirmares.",
+    "error": "Não foi possível enviar. Revê os dados e tenta outra vez.",
+    "rateLimited": "Enviaste vários pedidos seguidos. Espera uns minutos."
+  },
+  "chat": {
+    "title": "Assistente Landed",
+    "aiTag": "IA",
+    "greeting": "Olá. Ajudo-te a preparar a tua procura em Lisboa ou no Porto. Para que cidade te mudas e quando gostavas de entrar?",
+    "placeholder": "Escreve a tua mensagem…",
+    "send": "Enviar",
+    "close": "Fechar o chat",
+    "thinking": "A escrever…",
+    "handoff": "Pronto: um agente tem os teus dados e escreve-te em breve.",
+    "docs": "Documentos de que vais precisar:",
+    "unavailable": "O assistente não está disponível agora. Escreve-nos e responde-te uma pessoa.",
+    "contactCta": "Escrever à equipa",
+    "error": "Não consegui responder. Tenta outra vez.",
+    "note": "Respostas geradas por IA. Uma pessoa confirma tudo antes de se reservar o que quer que seja.",
+    "greetingHome": "Olá. Tens dúvidas sobre «{title}»? Pergunta-me pelo preço, a caução, as datas ou o que inclui. Também procuro casas parecidas.",
+    "homesTitle": "Casas que encaixam",
+    "minutesTo": "≈ {n} min",
+    "greetingThisHome": "Olá. Tens dúvidas sobre esta casa? Pergunta-me pelo preço, a caução ou as datas, ou pede uma visita por vídeo.",
+    "handoffVisit": "Pronto: {agent} tem o teu pedido de visita e escreve-te para confirmar o dia e a hora."
+  },
+  "contact": {
+    "metaTitle": "Contacto · Landed",
+    "overline": "Contacto",
+    "title": "Escreve-nos, responde-te uma pessoa",
+    "body": "Na tua língua e normalmente no mesmo dia útil. Se for sobre uma casa concreta, usa o botão na página dela e chega diretamente ao agente que a visitou.",
+    "formTitle": "A tua mensagem",
+    "messagePlaceholder": "Como te podemos ajudar?",
+    "where": "Onde estamos",
+    "whereBody": "Lisboa e Porto. Trabalhamos à distância com pessoas de todo o mundo.",
+    "hours": "Horário",
+    "hoursBody": "Segunda a sexta, 9:00 – 19:00 (hora de Lisboa)"
+  },
+  "faqPage": {
+    "metaTitle": "Perguntas frequentes · Landed"
+  },
+  "legal": {
+    "draft": "Rascunho: a aguardar revisão jurídica antes do lançamento.",
+    "updated": "Última atualização: {date}"
   }
 }

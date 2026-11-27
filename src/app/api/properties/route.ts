@@ -1,4 +1,6 @@
 import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { logActivity } from "@/lib/server/activity";
+import { refreshListings } from "@/lib/server/listings-cache";
 import { propertyCreateSchema } from "@/lib/server/schemas";
 import { supabaseForUser } from "@/lib/server/supabase";
 
@@ -80,5 +82,7 @@ export const POST = handle(async (req: Request) => {
       .eq("id", b.ownerRequestId);
   }
 
+  await logActivity(supabase, profile.id, "property", property.id, b.submitForReview ? "submitted" : "created");
+  refreshListings();
   return json({ data: property }, 201);
 });

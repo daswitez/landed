@@ -1,21 +1,13 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import {
-  agentById,
-  apartments,
-  categories,
-  cities,
-  getFeatured,
-  neighborhoods,
-  offices,
-} from "@/lib/data/catalog";
+import { agentById, cities, offices } from "@/lib/data/catalog";
+import { featuredOf, getListings } from "@/lib/data/listings";
 import { Hero } from "@/components/landing/hero";
 import { Featured } from "@/components/landing/featured";
 import { CommuteTeaser } from "@/components/landing/commute-teaser";
 import {
   Assistant,
-  AssistantLauncher,
   CtaBand,
   Faq,
   Neighborhoods,
@@ -31,10 +23,12 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
 
-  const featured = getFeatured();
+  const listings = await getListings();
+  const { apartments, neighborhoods, categories } = listings;
+  const featured = featuredOf(listings);
   const places = Object.fromEntries(neighborhoods.map((n) => [n.id, n.name]));
   const showcase = featured[2];
-  const agent = agentById(showcase.agentId)!;
+  const agent = listings.agents.find((g) => g.id === showcase.agentId) ?? agentById("ines")!;
   const lisbonHoods = neighborhoods.filter((n) => n.cityId === "lisboa").slice(0, 4);
 
   return (
@@ -66,11 +60,10 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
         <Steps dict={dict} />
         <Assistant dict={dict} agent={agentById("ines")!} />
         <OwnersBand lang={lang} dict={dict} />
-        <Faq dict={dict} />
+        <Faq lang={lang} dict={dict} />
         <CtaBand lang={lang} dict={dict} />
       </main>
       <SiteFooter lang={lang} dict={dict} />
-      <AssistantLauncher dict={dict} />
     </>
   );
 }

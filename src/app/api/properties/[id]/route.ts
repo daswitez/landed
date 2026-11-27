@@ -1,4 +1,6 @@
 import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { logActivity } from "@/lib/server/activity";
+import { refreshListings } from "@/lib/server/listings-cache";
 import { propertyUpdateSchema } from "@/lib/server/schemas";
 
 type Ctx = RouteContext<"/api/properties/[id]">;
@@ -54,6 +56,8 @@ export const PATCH = handle(async (req: Request, ctx: Ctx) => {
     }
   }
 
+  await logActivity(supabase, profile.id, "property", id, b.status === "pending_review" ? "submitted" : b.featured !== undefined ? "featured" : "updated", b.featured !== undefined ? { featured: b.featured } : {});
+  refreshListings();
   const { data } = await supabase.from("properties").select("*").eq("id", id).single();
   return json({ data });
 });
@@ -65,5 +69,6 @@ export const DELETE = handle(async (req: Request, ctx: Ctx) => {
   const { supabase } = await requireUser("admin");
   const { error } = await supabase.from("properties").delete().eq("id", id);
   if (error) throw new ApiError(400, "delete_failed", error.message);
+  refreshListings();
   return json({ ok: true });
 });

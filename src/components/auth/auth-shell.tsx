@@ -13,7 +13,7 @@ import { LanguageSwitcher } from "@/components/ui/language-switcher";
 export function AuthShell({
   lang,
   dict,
-  image = "/placeholder/hood-1.jpg",
+  image = "/placeholder/hood-1.webp",
   children,
 }: {
   lang: Locale;

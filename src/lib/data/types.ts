@@ -65,6 +65,15 @@ export interface Apartment {
   agentId: string;
   image: string;
   imageAlt: Localized;
+  /** All photos, cover first (from Supabase Storage). */
+  images?: Photo[];
+}
+
+export interface Photo {
+  src: string;
+  alt: Localized;
+  /** Stock / Creative Commons photos keep their author and license. */
+  credit?: { title?: string | null; author?: string | null; author_url?: string | null; license?: string; license_url?: string; source_url?: string };
 }
 
 export type PlaceKind = "university" | "work" | "station";

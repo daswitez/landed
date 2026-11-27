@@ -1,7 +1,7 @@
 import { ApiError, assertSameOrigin, clientIp, handle, json, parseBody, rateLimit, requireUser } from "@/lib/server/api";
 import { savedHomeSchema } from "@/lib/server/schemas";
 import { supabaseForUser } from "@/lib/server/supabase";
-import { apartmentBySlug } from "@/lib/data/catalog";
+import { getApartment } from "@/lib/data/listings";
 
 /** GET /api/saved: the slugs this person saved, newest first. Signed out: an empty list, not an error. */
 export const GET = handle(async () => {
@@ -25,7 +25,7 @@ export const POST = handle(async (req: Request) => {
   rateLimit(`saved:${clientIp(req)}`, 60, 60 * 1000);
   const { user, supabase } = await requireUser();
   const { slug } = await parseBody(req, savedHomeSchema);
-  if (!apartmentBySlug(slug)) throw new ApiError(404, "unknown_home");
+  if (!(await getApartment(slug))) throw new ApiError(404, "unknown_home");
   const { error } = await supabase
     .from("saved_homes")
     .upsert({ user_id: user.id, home_slug: slug }, { onConflict: "user_id,home_slug", ignoreDuplicates: true });

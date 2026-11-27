@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { apartments, categories, cities, neighborhoods, offices } from "@/lib/data/catalog";
+import { cities, offices } from "@/lib/data/catalog";
+import { getListings } from "@/lib/data/listings";
 import { parseFilters } from "@/lib/search/filters";
 import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/sections";
@@ -48,7 +49,10 @@ async function Explorer({
   dict: Awaited<ReturnType<typeof getDictionary>>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const initial = parseFilters(await searchParams, offices);
+  const [initial, { apartments, neighborhoods, categories }] = await Promise.all([
+    searchParams.then((sp) => parseFilters(sp, offices)),
+    getListings(),
+  ]);
   return (
     <HomesExplorer
       lang={lang}

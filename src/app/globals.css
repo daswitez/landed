@@ -34,8 +34,21 @@
   --radius-xl: 28px;
 }
 
+/* Motion: strong custom curves; the built-in ones are too soft */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 html {
   scroll-behavior: smooth;
+}
+a,
+button,
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -128,8 +141,12 @@ body {
     inset 0 0 0 6px var(--azulejo-600),
     var(--shadow-card);
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms ease;
 }
+a.ld-placa:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
 a.ld-placa:hover {
   transform: translateY(-2px);
   box-shadow:
@@ -137,6 +154,7 @@ a.ld-placa:hover {
     inset 0 0 0 5px var(--white),
     inset 0 0 0 6px var(--azulejo-600),
     var(--shadow-float);
+}
 }
 .ld-placa--soon {
   color: var(--pedra-600);
@@ -315,7 +333,36 @@ select.ld-field__control {
     padding-inline-end: var(--space-4);
   }
   select.ld-field__control::picker-icon {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    background: currentColor;
     color: var(--ink);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 200ms var(--ease-out);
+  }
+  select.ld-field__control:open::picker-icon {
+    rotate: 180deg;
+  }
+  /* Picker grows out of the field it belongs to */
+  select.ld-field__control::picker(select) {
+    transform-origin: top center;
+    /* Longhands: allow-discrete inside the shorthand makes older browsers drop it */
+    transition-property: opacity, scale, overlay, display;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+  select.ld-field__control:not(:open)::picker(select) {
+    opacity: 0;
+    scale: 0.97;
+    transition-duration: 120ms;
+  }
+  @starting-style {
+    select.ld-field__control:open::picker(select) {
+      opacity: 0;
+      scale: 0.97;
+    }
   }
   select.ld-field__control::picker(select) {
     margin-block: 6px;
@@ -549,7 +596,10 @@ progress.ld-spinner:indeterminate {
   border: 1.5px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  transition: transform 200ms var(--ease-out), background-color 150ms ease, color 150ms ease, opacity 200ms ease;
+}
+.ld-pin:active {
+  transform: scale(0.95);
 }
 .ld-pin[data-active="true"] {
   background: var(--ink);
@@ -660,6 +710,26 @@ details > summary::-webkit-details-marker {
   }
 }
 
+/* Pill select that sits in a toolbar (sort) */
+select.ld-field__control.ld-select-pill {
+  min-height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-weight: 500;
+}
+select.ld-field__control.ld-select-pill.ld-select-pill--on {
+  background-color: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+}
+select.ld-field__control.ld-select-pill.ld-select-pill--on::picker(select) {
+  color: var(--ink);
+}
+select.ld-field__control.ld-select-pill.ld-select-pill--on::picker-icon {
+  color: var(--surface);
+}
+
 /* Small select (sort) */
 select.ld-field__control.ld-field__control--sm {
   inline-size: auto;
@@ -682,9 +752,16 @@ select.ld-field__control.ld-field__control--sm {
   font: 500 14px/16px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
+  user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
 }
-.ld-filter-btn:hover {
-  border-color: var(--pedra-400);
+.ld-filter-btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-filter-btn:hover {
+    border-color: var(--pedra-400);
+  }
 }
 .ld-filter-btn:focus-visible {
   outline: 2px solid var(--focus);
@@ -711,6 +788,26 @@ select.ld-field__control.ld-field__control--sm {
 .ld-filter-pop:popover-open {
   display: flex;
 }
+/* Opens out of its trigger, closes a little faster than it opens */
+.ld-filter-pop {
+  transform-origin: top center;
+  /* Longhands: allow-discrete inside the shorthand makes older browsers drop it */
+  transition-property: opacity, transform, overlay, display;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+.ld-filter-pop:not(:popover-open) {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transition-duration: 140ms;
+}
+@starting-style {
+  .ld-filter-pop:popover-open {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
 @supports (position-area: block-end) {
   .ld-filter-pop {
     inset: auto;
@@ -718,6 +815,7 @@ select.ld-field__control.ld-field__control--sm {
     margin-block-start: 8px;
     position-area: block-end span-inline-end;
     position-try-fallbacks: flip-inline;
+    transform-origin: top left;
   }
 }
 
@@ -738,9 +836,11 @@ select.ld-field__control.ld-field__control--sm {
   color: var(--brand);
   font-weight: 600;
 }
-.ld-chip--pin:hover {
-  background: var(--surface);
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .ld-chip--pin:hover {
+    background: var(--surface);
+    border-color: var(--brand);
+  }
 }
 
 /* ---------- Auth ---------- */
@@ -755,10 +855,15 @@ select.ld-field__control.ld-field__control--sm {
   border-radius: var(--radius-lg);
   background: var(--surface);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--ease-out);
 }
-.ld-choice-card:hover {
-  border-color: var(--pedra-400);
+.ld-choice-card:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-choice-card:hover {
+    border-color: var(--pedra-400);
+  }
 }
 .ld-choice-card:has(input:checked) {
   border-color: var(--brand);
@@ -776,6 +881,7 @@ select.ld-field__control.ld-field__control--sm {
   border: 2px solid var(--pedra-400);
   border-radius: 50%;
   background: var(--surface);
+  transition: border-width 200ms var(--ease-out), border-color 150ms ease;
 }
 .ld-choice-card:has(input:checked) .ld-choice-card__dot {
   border: 6px solid var(--brand);
@@ -813,11 +919,24 @@ select.ld-field__control.ld-field__control--sm {
   border: 0;
   border-radius: var(--radius-lg);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
-.ld-hood-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-float);
+.ld-hood-card img {
+  transition: scale 400ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-hood-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+  .ld-hood-card:hover img {
+    scale: 1.04;
+  }
+}
+.ld-hood-card:active {
+  transform: scale(0.98);
+  transition-duration: 120ms;
 }
 .ld-hood-card:focus-visible {
   outline: 3px solid var(--focus);
@@ -828,9 +947,13 @@ select.ld-field__control.ld-field__control--sm {
 }
 @media (prefers-reduced-motion: reduce) {
   .ld-hood-card,
-  .ld-hood-card:hover {
-    transition: none;
+  .ld-hood-card:hover,
+  .ld-hood-card:active {
     transform: none;
+  }
+  .ld-hood-card img,
+  .ld-hood-card:hover img {
+    scale: none;
   }
 }
 
@@ -844,10 +967,15 @@ select.ld-field__control.ld-field__control--sm {
   font: italic 300 17px/20px var(--font-serif);
   white-space: nowrap;
   cursor: pointer;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition: opacity 200ms ease, background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
 }
-.ld-hood-pin:hover {
-  background: var(--surface);
+.ld-hood-pin:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ld-hood-pin:hover {
+    background: var(--surface);
+  }
 }
 .ld-hood-pin[data-active="true"] {
   background: var(--telha-600);
@@ -865,5 +993,363 @@ select.ld-field__control.ld-field__control--sm {
   .ld-filter-pop--wide {
     position-area: block-end span-inline-start;
     position-try-fallbacks: flip-inline;
+    transform-origin: top right;
+  }
+}
+
+/* ---------- Motion: entrances ---------- */
+/* Things that appear because of what you did slide up a few px and fade in.
+   @starting-style means no JS mount flags; transitions stay interruptible. */
+.ld-rise {
+  transition:
+    opacity 320ms var(--ease-out),
+    translate 320ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+@starting-style {
+  .ld-rise {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* Small floating lists (combobox) grow from the field above them */
+.ld-pop-in {
+  transform-origin: top center;
+  transition:
+    opacity 160ms var(--ease-out),
+    scale 160ms var(--ease-out);
+}
+@starting-style {
+  .ld-pop-in {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+/* Pressable bits built with utilities (icon buttons, segmented controls) */
+.ld-press {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 160ms var(--ease-out);
+}
+.ld-press:active {
+  transform: scale(0.95);
+}
+
+/* Heart fill eases in instead of snapping */
+.ld-heart svg {
+  transition: fill 150ms ease, color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-rise {
+    translate: none;
+    transition-property: opacity;
+    transition-delay: 0ms;
+  }
+  @starting-style {
+    .ld-rise {
+      translate: none;
+    }
+  }
+  .ld-pop-in,
+  .ld-filter-pop,
+  .ld-filter-pop:not(:popover-open) {
+    scale: none;
+    transform: none;
+  }
+  .ld-btn:not([disabled]):active,
+  .ld-chip:active,
+  .ld-press:active,
+  .ld-filter-btn:active,
+  .ld-pin:active,
+  .ld-hood-pin:active,
+  .ld-choice-card:active,
+  a.ld-placa:active {
+    transform: none;
+  }
+}
+
+/* ---------- Small screens ---------- */
+/* Gutter grows with the viewport: 16px on phones, 40px on desktop */
+.container-ld {
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+.display-l {
+  font-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+  line-height: 1.14;
+}
+.ld-stat__value {
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+@media (width < 640px) {
+  .ld-accordion summary {
+    padding: 18px 16px;
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .ld-search {
+    padding: 16px;
+  }
+}
+
+/* Site navigation: a popover under the Menu button below 1024px, inline above */
+.ld-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 600 14px/1 var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+  anchor-name: --site-menu-btn;
+}
+.ld-sitemenu__prefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--calcario-200);
+}
+@media (width < 1024px) {
+  .ld-sitemenu {
+    position: fixed;
+    inset: auto;
+    /* Without anchor positioning this offset (about the header height) is kept */
+    inset-block-start: 4.5rem;
+    inset-block-start: anchor(--site-menu-btn bottom);
+    inset-inline-end: 16px;
+    inline-size: min(calc(100dvw - 32px), 22rem);
+    max-block-size: calc(100dvh - 6rem);
+    margin: 8px 0 0;
+    overflow: auto;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-float);
+    flex-direction: column;
+    gap: 4px;
+    transform-origin: top right;
+    transition-property: opacity, scale, overlay, display;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+  .ld-sitemenu:popover-open {
+    display: flex;
+  }
+  .ld-sitemenu:not(:popover-open) {
+    opacity: 0;
+    scale: 0.97;
+    transition-duration: 120ms;
+  }
+  .ld-sitemenu .ld-nav__links {
+    flex-direction: column;
+    padding: 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .ld-sitemenu .ld-nav__link {
+    display: flex;
+    align-items: center;
+    min-block-size: 48px;
+    padding-inline: 16px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+  }
+  .ld-sitemenu .ld-nav__link[aria-current="page"] {
+    background: var(--surface-sunk);
+    box-shadow: none;
+  }
+}
+@starting-style {
+  .ld-sitemenu:popover-open {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@media (width >= 1024px) {
+  .ld-menu-btn,
+  .ld-sitemenu__prefs {
+    display: none;
+  }
+  /* The popover element steps aside so its links sit inline in the header */
+  .ld-sitemenu {
+    display: contents;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-sitemenu,
+  .ld-sitemenu:not(:popover-open) {
+    scale: none;
+  }
+}
+
+/* Big map dialog: centered modal, scroll stays inside it */
+dialog.ld-map-dialog:modal {
+  margin: auto;
+  inline-size: calc(100dvw - 48px);
+  block-size: calc(100dvh - 48px);
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--calcario-200);
+  box-shadow: var(--shadow-float);
+  transition-property: opacity, scale, overlay, display;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+dialog.ld-map-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(27 29 31 / 0.55);
+  transition-property: opacity, overlay, display;
+  transition-duration: 220ms;
+  transition-behavior: allow-discrete;
+}
+@starting-style {
+  dialog.ld-map-dialog:modal {
+    opacity: 0;
+    scale: 0.97;
+  }
+  dialog.ld-map-dialog:modal::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.ld-map-dialog:modal {
+    scale: none;
+  }
+}
+
+/* Form dialogs (inquiry, panel forms): centered card that scrolls inside itself */
+dialog.ld-dialog:modal {
+  margin: auto;
+  inline-size: min(560px, calc(100dvw - 32px));
+  max-block-size: calc(100dvh - 32px);
+  padding: 24px;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transition-property: opacity, scale, overlay, display;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+dialog.ld-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(27 29 31 / 0.5);
+  transition-property: opacity, overlay, display;
+  transition-duration: 200ms;
+  transition-behavior: allow-discrete;
+}
+@starting-style {
+  dialog.ld-dialog:modal {
+    opacity: 0;
+    scale: 0.97;
+  }
+  dialog.ld-dialog:modal::backdrop {
+    opacity: 0;
+  }
+}
+@media (width < 640px) {
+  /* Phones: a sheet from the bottom edge */
+  dialog.ld-dialog:modal {
+    margin: auto 0 0;
+    inline-size: 100dvw;
+    max-inline-size: none;
+    max-block-size: calc(100dvh - 24px);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding: 20px 16px max(20px, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.ld-dialog:modal {
+    scale: none;
+  }
+}
+
+/* Assistant chat: a panel in the bottom corner on desktop, a full sheet on phones */
+dialog.ld-chat:modal {
+  margin: auto 24px 24px auto;
+  inline-size: 420px;
+  block-size: min(640px, calc(100dvh - 48px));
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transform-origin: bottom right;
+  transition-property: opacity, scale, translate, overlay, display;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+dialog.ld-chat::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(27 29 31 / 0.25);
+}
+@starting-style {
+  dialog.ld-chat:modal {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 8px;
+  }
+}
+@media (width < 640px) {
+  dialog.ld-chat:modal {
+    margin: auto 0 0;
+    inline-size: 100dvw;
+    block-size: calc(100dvh - 24px);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.ld-chat:modal {
+    scale: none;
+    translate: none;
   }
 }

@@ -9,18 +9,22 @@
   min-height: 48px; padding: var(--space-3) var(--space-6);
   border-radius: var(--radius-pill); border: 1.5px solid transparent;
   font: 600 14px/18px var(--font-sans); text-align: center; cursor: pointer;
-  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
 }
 .ld-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.ld-btn:active { transform: translateY(1px); }
+/* Press feedback: the button tells you it heard you */
+.ld-btn:not([disabled]):active { transform: scale(0.97); }
 .ld-btn--primary { background: var(--ink); color: var(--white); }
-.ld-btn--primary:hover { background: var(--azulejo-900); }
 .ld-btn--highlight { background: var(--highlight); color: var(--ink); }
-.ld-btn--highlight:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 .ld-btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--pedra-400); }
-.ld-btn--secondary:hover { border-color: var(--ink); }
 .ld-btn--ghost { background: transparent; color: var(--brand); padding-inline: var(--space-3); }
-.ld-btn--ghost:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .ld-btn--primary:not([disabled]):hover { background: var(--azulejo-900); }
+  .ld-btn--highlight:not([disabled]):hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .ld-btn--secondary:not([disabled]):hover { border-color: var(--ink); }
+  .ld-btn--ghost:not([disabled]):hover { text-decoration: underline; text-underline-offset: 3px; }
+}
 .ld-btn--sm { min-height: 40px; padding: var(--space-2) var(--space-4); font-size: 13px; }
 .ld-btn--icon { width: 48px; padding: 0; }
 .ld-btn[disabled] { background: var(--calcario-100); color: var(--pedra-600); border-color: transparent; cursor: not-allowed; box-shadow: none; }
@@ -32,8 +36,11 @@
   min-height: 36px; padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-pill); border: 1px solid var(--calcario-200);
   background: var(--surface); color: var(--ink); font: 500 13px/16px var(--font-sans); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
 }
-.ld-chip:hover { border-color: var(--pedra-400); }
+@media (hover: hover) and (pointer: fine) { .ld-chip:hover { border-color: var(--pedra-400); } }
+button.ld-chip:active, label.ld-chip:active { transform: scale(0.96); }
 .ld-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .ld-chip[aria-pressed="true"] { background: var(--azulejo-100); border-color: var(--brand); color: var(--brand); font-weight: 600; }
 .ld-chip--glass { background: var(--glass); border-color: transparent; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
@@ -49,7 +56,7 @@
   appearance: none;
 }
 .ld-field__control::placeholder { color: var(--pedra-600); }
-.ld-field__control:hover { border-color: var(--pedra-400); }
+@media (hover: hover) and (pointer: fine) { .ld-field__control:hover { border-color: var(--pedra-400); } }
 .ld-field__control:focus { outline: 2px solid var(--focus); outline-offset: 1px; background: var(--surface); border-color: var(--pedra-400); }
 .ld-field__hint { font: 400 13px/19px var(--font-sans); color: var(--ink-muted); }
 .ld-field--error .ld-field__control { border-color: var(--danger-600); background: var(--surface); }
@@ -63,7 +70,8 @@
   border-radius: var(--radius-pill); background: var(--glass);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.ld-nav__link { padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font: 500 13px/16px var(--font-sans); color: var(--ink); text-decoration: none; }
+.ld-nav__link { padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); font: 500 13px/16px var(--font-sans); color: var(--ink); text-decoration: none; transition: background-color 150ms ease; }
+@media (hover: hover) and (pointer: fine) { .ld-nav__link:not([aria-current="page"]):hover { background: rgb(255 255 255 / 0.6); } }
 .ld-nav__link[aria-current="page"] { background: var(--surface); box-shadow: var(--shadow-card); font-weight: 600; }
 .ld-nav__end { display: flex; align-items: center; gap: var(--space-3); }
 

@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { cityStaffIds, sendEmail, staffContacts } from "@/lib/server/email";
+import { ownerRequestToAgents } from "@/lib/server/email-templates";
 import { ApiError, assertSameOrigin, clientIp, handle, json, parseBody, rateLimit, requireUser } from "@/lib/server/api";
 import { isServiceRoleConfigured } from "@/lib/server/env";
 import { ownerRequestSchema } from "@/lib/server/schemas";
@@ -21,7 +23,7 @@ export async function POST(req: Request) {
     // Honeypot filled: answer as if it worked, store nothing.
     if (!body.website) {
       if (!isServiceRoleConfigured()) throw new ApiError(503, "not_configured", "Supabase keys are missing");
-      const { error } = await supabaseAdmin()
+      const { data: created, error } = await supabaseAdmin()
         .from("owner_requests")
         .insert({
           full_name: body.name,
@@ -36,12 +38,20 @@ export async function POST(req: Request) {
           expected_rent: body.expectedRent,
           message: body.message,
           consent_at: new Date().toISOString(),
-        });
+        })
+        .select("id")
+        .single();
       if (error) {
         console.error("[owner-requests] insert", error.message);
         throw new ApiError(500, "insert_failed");
       }
-      // TODO: notify the agents of that city (email) once an email provider is chosen.
+      after(async () => {
+        const agents = await staffContacts(await cityStaffIds(body.city));
+        for (const a of agents) {
+          const m = ownerRequestToAgents({ lang: a.lang, name: body.name, email: body.email, city: body.city, address: body.address, type: body.type });
+          await sendEmail({ to: a.email, ...m, template: "owner_request", relatedId: created?.id });
+        }
+      });
     }
 
     if (wantsJson) return json({ ok: true }, 201);

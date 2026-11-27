@@ -20,7 +20,7 @@ export default async function SignInPage({ params, searchParams }: PageProps<"/[
   const dict = await getDictionary(lang);
   const t = dict.auth;
   return (
-    <AuthShell lang={lang} dict={dict} image="/placeholder/hood-4.jpg">
+    <AuthShell lang={lang} dict={dict} image="/placeholder/hood-4.webp">
       <AuthHeading title={t.signIn.title} body={t.signIn.body} />
       <Suspense fallback={<SignInForm lang={lang} t={t} />}>
         <WithParams lang={lang} t={t} searchParams={searchParams} />

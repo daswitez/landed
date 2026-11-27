@@ -20,7 +20,7 @@ export default async function ForgotPage({ params, searchParams }: PageProps<"/[
   const dict = await getDictionary(lang);
   const t = dict.auth;
   return (
-    <AuthShell lang={lang} dict={dict} image="/placeholder/hood-2.jpg">
+    <AuthShell lang={lang} dict={dict} image="/placeholder/hood-2.webp">
       <AuthHeading title={t.forgot.title} body={t.forgot.body} />
       <Suspense fallback={<ForgotForm lang={lang} t={t} />}>
         <WithParams lang={lang} t={t} searchParams={searchParams} />

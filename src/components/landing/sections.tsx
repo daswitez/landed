@@ -10,6 +10,7 @@ import type { Agent, Apartment, Neighborhood } from "@/lib/data/types";
 import { totalMonthly } from "@/lib/data/types";
 import { formatDate, formatEUR } from "@/lib/format";
 import { tpl } from "@/lib/tpl";
+import { AssistantTrigger } from "@/components/assistant/assistant-chat";
 
 function SectionHead({
   overline,
@@ -45,13 +46,13 @@ const STAT_TONES = [
 
 export function Stats({ dict }: { dict: Dictionary }) {
   return (
-    <section aria-label="Landed in numbers" className="container-ld pt-16">
-      <dl className="m-0 grid grid-cols-4 gap-4">
+    <section aria-label="Landed in numbers" className="container-ld pt-10 lg:pt-16">
+      <dl className="m-0 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         {dict.stats.map((s, i) => {
           const tone = STAT_TONES[i % STAT_TONES.length];
           const Icon = tone.icon;
           return (
-            <div key={s.label} className={`flex flex-col gap-3 rounded-lg p-6 ${tone.tile}`}>
+            <div key={s.label} className={`flex flex-col gap-3 rounded-lg p-4 sm:p-6 ${tone.tile}`}>
               <Icon aria-hidden size={22} strokeWidth={1.75} className={tone.value} />
               <dd className={`ld-stat__value order-2 m-0 ${tone.value}`}>{s.value}</dd>
               <dt className="order-3 text-[14px] leading-5 text-ink">{s.label}</dt>
@@ -76,8 +77,8 @@ export function Neighborhoods({
   const t = dict.neighborhoods;
   const [first, ...rest] = items;
   return (
-    <section aria-labelledby="hoods-title" className="container-ld py-24">
-      <div className="mb-10 flex items-end justify-between gap-10">
+    <section aria-labelledby="hoods-title" className="container-ld py-14 lg:py-24">
+      <div className="mb-8 flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between md:gap-10 lg:mb-10">
         <SectionHead id="hoods-title" overline={t.overline} title={t.title} body={t.body} />
         <div className="flex shrink-0 gap-3">
           <Link href={`/${lang}/apartments#barrios`} className="ld-btn ld-btn--primary">
@@ -86,27 +87,27 @@ export function Neighborhoods({
           </Link>
         </div>
       </div>
-      <ul className="m-0 grid list-none grid-cols-4 grid-rows-2 gap-6 p-0">
+      <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 lg:gap-6">
         {[first, ...rest].map((n, i) => (
-          <li key={n.id} className={i === 0 ? "col-span-2 row-span-2" : i === 3 ? "col-span-2" : ""}>
+          <li key={n.id} className={i === 0 ? "sm:col-span-2 lg:row-span-2" : i === 3 ? "sm:col-span-2" : ""}>
             <Link
               href={`/${lang}/apartments?city=${n.cityId}&hoods=${n.id}`}
-              className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-lg text-white no-underline"
+              className="group relative flex h-full min-h-[260px] flex-col justify-end overflow-hidden rounded-lg text-white no-underline transition-transform duration-200 ease-(--ease-out) active:scale-[0.99] motion-reduce:transform-none"
             >
               <Image
                 src={n.image}
                 alt=""
                 fill
                 loading="lazy"
-                sizes={i === 0 ? "660px" : "330px"}
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                sizes={i === 0 ? "(min-width: 1024px) 660px, 100vw" : "(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw"}
+                className="object-cover transition-transform duration-[400ms] ease-(--ease-out) group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               <span
                 aria-hidden
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(27,29,31,0)_40%,rgba(27,29,31,0.65)_100%)]"
               />
-              <span className="relative flex flex-col gap-1 p-6">
-                <span className={`place-name ${i === 0 ? "text-[52px] leading-[56px]" : "text-[34px] leading-[40px]"}`}>
+              <span className="relative flex flex-col gap-1 p-5 lg:p-6">
+                <span className={`place-name ${i === 0 ? "text-[40px] leading-[44px] lg:text-[52px] lg:leading-[56px]" : "text-[30px] leading-[36px] lg:text-[34px] lg:leading-[40px]"}`}>
                   {n.name}
                 </span>
                 <span className="text-[14px] leading-5 text-white/90">{n.vibe[lang]}</span>
@@ -136,20 +137,20 @@ export function Trust({
 }) {
   const t = dict.trust;
   return (
-    <section aria-labelledby="trust-title" className="bg-surface-sunk py-24">
+    <section aria-labelledby="trust-title" className="bg-surface-sunk py-14 lg:py-24">
       <div className="container-ld">
         <SectionHead id="trust-title" overline={t.overline} title={t.title} className="mb-10" />
-        <div className="grid grid-cols-12 gap-6">
-          <figure className="relative col-span-7 m-0 min-h-[560px] overflow-hidden rounded-xl">
-            <Image src={apartment.image} alt={apartment.imageAlt[lang]} fill loading="lazy" sizes="780px" className="object-cover" />
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-6">
+          <figure className="relative m-0 min-h-[300px] overflow-hidden rounded-xl sm:min-h-[420px] lg:col-span-7 lg:min-h-[560px]">
+            <Image src={apartment.image} alt={apartment.imageAlt[lang]} fill loading="lazy" sizes="(min-width: 1024px) 780px, 100vw" className="object-cover" />
             <figcaption className="ld-verified ld-verified--on-photo absolute left-5 top-5">
               <ShieldCheck aria-hidden strokeWidth={1.75} />
               {tpl(t.photo, { date: formatDate(apartment.visitedOn, lang) })}
             </figcaption>
           </figure>
 
-          <div className="col-span-5 flex flex-col gap-6">
-            <div className="flex items-start gap-4 rounded-lg bg-ink p-6 text-white">
+          <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-6">
+            <div className="flex items-start gap-4 rounded-lg bg-ink p-5 text-white sm:p-6">
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white text-ink">
                 <Play aria-hidden size={22} strokeWidth={1.75} className="translate-x-px" />
               </span>
@@ -158,7 +159,7 @@ export function Trust({
                 <p className="body m-0 text-white/75">{t.videoBody}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 rounded-lg bg-azulejo-100 p-6">
+            <div className="flex items-center gap-4 rounded-lg bg-azulejo-100 p-5 sm:p-6">
               <span
                 aria-hidden
                 className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand text-[15px] font-semibold text-white"
@@ -213,21 +214,21 @@ const STEP_TONES = [
 export function Steps({ dict }: { dict: Dictionary }) {
   const t = dict.steps;
   return (
-    <section id="how" aria-labelledby="how-title" className="container-ld py-24">
-      <SectionHead id="how-title" overline={t.overline} title={t.title} className="mb-12" />
-      <ol className="m-0 grid list-none grid-cols-4 gap-4 p-0">
+    <section id="how" aria-labelledby="how-title" className="container-ld py-14 lg:py-24">
+      <SectionHead id="how-title" overline={t.overline} title={t.title} className="mb-8 lg:mb-12" />
+      <ol className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         {t.items.map((s, i) => {
           const tone = STEP_TONES[i % STEP_TONES.length];
           const Icon = tone.icon;
           return (
-          <li key={s.title} className={`flex flex-col gap-3 rounded-lg p-7 ${tone.tile}`}>
+          <li key={s.title} className={`flex flex-col gap-3 rounded-lg p-5 sm:p-7 ${tone.tile}`}>
             <div className="flex items-center justify-between">
               <span className={`grid h-12 w-12 place-items-center rounded-full ${tone.badge}`}>
                 <Icon aria-hidden size={22} strokeWidth={1.75} />
               </span>
               <span className="text-[44px] font-light leading-none tracking-[-0.03em] text-ink/25 tabular-nums">0{i + 1}</span>
             </div>
-            <h3 className="heading-m m-0 mt-4">{s.title}</h3>
+            <h3 className="heading-m m-0 sm:mt-4">{s.title}</h3>
             <p className="body m-0 text-ink-muted">{s.body}</p>
           </li>
           );
@@ -241,9 +242,9 @@ export function Steps({ dict }: { dict: Dictionary }) {
 export function Assistant({ dict, agent }: { dict: Dictionary; agent: Agent }) {
   const t = dict.assistant;
   return (
-    <section id="assistant" aria-labelledby="assistant-title" className="container-ld pb-24">
-      <div className="grid grid-cols-12 items-center gap-12 rounded-xl bg-azulejo-900 p-16 text-white">
-        <div className="col-span-6 flex flex-col gap-6">
+    <section id="assistant" aria-labelledby="assistant-title" className="container-ld pb-14 lg:pb-24">
+      <div className="grid grid-cols-1 items-center gap-8 rounded-xl bg-azulejo-900 p-6 text-white sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-16">
+        <div className="flex flex-col gap-6 lg:col-span-6">
           <p className="overline m-0 inline-flex items-center gap-2 uppercase text-[var(--electrico-100)]">
             <Sparkles aria-hidden size={14} strokeWidth={1.75} />
             {t.overline}
@@ -264,15 +265,15 @@ export function Assistant({ dict, agent }: { dict: Dictionary; agent: Agent }) {
           </ul>
           <p className="body-s m-0 text-white/70">{t.honesty}</p>
           <div>
-            <button type="button" className="ld-btn bg-white text-ink hover:bg-[var(--calcario-100)]">
+            <AssistantTrigger className="ld-btn bg-white text-ink hover:bg-[var(--calcario-100)]">
               {t.cta}
               <ArrowRight aria-hidden strokeWidth={1.75} />
-            </button>
+            </AssistantTrigger>
           </div>
         </div>
 
         {/* Chat preview */}
-        <div className="col-span-6 flex flex-col gap-4 rounded-lg bg-bg p-6 text-ink shadow-float" aria-label={t.chatTitle}>
+        <div className="flex flex-col gap-4 rounded-lg bg-bg p-4 text-ink shadow-float sm:p-6 lg:col-span-6" aria-label={t.chatTitle}>
           <div className="flex items-center justify-between border-b border-line pb-4">
             <span className="heading-s">{t.chatTitle}</span>
             <span className="rounded-full bg-surface-sunk px-2.5 py-1 text-[11px] font-bold tracking-[0.08em] text-ink-muted">
@@ -328,14 +329,15 @@ export function Assistant({ dict, agent }: { dict: Dictionary; agent: Agent }) {
 }
 
 /* ---------- FAQ ---------- */
-export function Faq({ dict }: { dict: Dictionary }) {
+export function Faq({ lang, dict, asPage = false }: { lang: Locale; dict: Dictionary; asPage?: boolean }) {
+  const Heading = asPage ? "h1" : "h2";
   const t = dict.faq;
   return (
-    <section aria-labelledby="faq-title" className="container-ld grid grid-cols-12 gap-12 pb-24">
-      <div className="col-span-4 flex flex-col gap-3">
-        <h2 id="faq-title" className="display-l m-0 text-balance">
+    <section aria-labelledby="faq-title" className="container-ld grid grid-cols-1 gap-8 pb-14 lg:grid-cols-12 lg:gap-12 lg:pb-24">
+      <div className="flex flex-col gap-3 lg:col-span-4">
+        <Heading id="faq-title" className="display-l m-0 text-balance">
           {t.title}
-        </h2>
+        </Heading>
         <p className="body-l m-0 text-ink-muted">{t.body}</p>
         <div className="mt-6 flex flex-col gap-3 rounded-lg bg-telha-100 p-6">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-telha text-white">
@@ -343,14 +345,14 @@ export function Faq({ dict }: { dict: Dictionary }) {
           </span>
           <h3 className="heading-s m-0">{t.helpTitle}</h3>
           <p className="body-s m-0 text-ink">{t.helpBody}</p>
-          <a href="#assistant" className="ld-btn ld-btn--sm ld-btn--primary self-start">{t.helpCta}</a>
+          <Link href={`/${lang}/contact`} className="ld-btn ld-btn--sm ld-btn--primary self-start">{t.helpCta}</Link>
         </div>
       </div>
-      <div className="ld-accordion col-span-8 flex flex-col gap-3">
+      <div className="ld-accordion flex flex-col gap-3 lg:col-span-8">
         {t.items.map((item, i) => (
           <details key={item.q} open={i === 0}>
             <summary>{item.q}</summary>
-            <p className="body-l m-0 px-6 pb-6 pl-[58px] text-ink-muted">{item.a}</p>
+            <p className="body-l m-0 px-4 pb-5 text-ink-muted sm:px-6 sm:pb-6 sm:pl-[58px]">{item.a}</p>
           </details>
         ))}
       </div>
@@ -363,12 +365,12 @@ export function CtaBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.cta;
   return (
     <section aria-labelledby="cta-title" className="container-ld pb-6">
-      <div className="grid min-h-[440px] grid-cols-12 overflow-hidden rounded-xl">
-        <div className="relative col-span-12">
-          <Image src="/placeholder/cta.jpg" alt="" fill loading="lazy" sizes="900px" className="object-cover object-[center_40%]" />
+      <div className="grid min-h-[380px] overflow-hidden rounded-xl lg:min-h-[440px]">
+        <div className="relative">
+          <Image src="/placeholder/cta.webp" alt="" fill loading="lazy" sizes="(min-width: 1024px) 1360px, 100vw" className="object-cover object-[center_40%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(27,29,31,0.62)_0%,rgba(27,29,31,0.2)_70%)]" />
-          <div className="relative flex h-full max-w-[600px] flex-col justify-center gap-5 p-16 text-white">
-            <h2 id="cta-title" className="m-0 text-[52px] font-light leading-[58px] tracking-[-0.02em] text-balance">
+          <div className="relative flex h-full max-w-[600px] flex-col justify-center gap-5 p-6 text-white sm:p-10 lg:p-16">
+            <h2 id="cta-title" className="m-0 text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] font-light leading-[1.12] tracking-[-0.02em] text-balance">
               {t.title}
             </h2>
             <p className="body-l m-0 text-white/85">{t.body}</p>
@@ -377,9 +379,9 @@ export function CtaBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 {t.primary}
                 <ArrowRight aria-hidden strokeWidth={1.75} />
               </Link>
-              <a href="#assistant" className="ld-btn bg-glass text-ink backdrop-blur-md">
+              <Link href={`/${lang}/contact`} className="ld-btn bg-glass text-ink backdrop-blur-md">
                 {t.secondary}
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -396,22 +398,22 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <footer className="mt-6">
       {/* The sea you crossed: Rossio's wave pavement. Decorative; the sentence sits on a solid plaque. */}
-      <div className="ld-calcada relative grid h-[220px] place-items-center px-6">
-        <p className="m-0 max-w-[560px] rounded-lg bg-bg px-8 py-5 text-balance text-center text-[22px] font-light leading-[30px] tracking-[-0.01em] text-ink shadow-float">
+      <div className="ld-calcada relative grid h-[180px] place-items-center px-4 sm:h-[220px] sm:px-6">
+        <p className="m-0 max-w-[560px] rounded-lg bg-bg px-5 py-4 text-balance text-center text-[18px] font-light leading-[26px] sm:px-8 sm:py-5 sm:text-[22px] sm:leading-[30px] tracking-[-0.01em] text-ink shadow-float">
           {t.seaLine}
         </p>
       </div>
 
       {/* Solid ground */}
       <div className="border-t-4 border-ink bg-bg">
-        <div className="container-ld pb-10 pt-16">
-          <div className="grid grid-cols-12 gap-8 border-b border-line pb-12">
-            <div className="col-span-4 flex flex-col gap-4">
-              <span className="text-[88px] font-semibold leading-none tracking-[-0.04em]">Landed</span>
+        <div className="container-ld pb-24 pt-12 lg:pb-10 lg:pt-16">
+          <div className="grid grid-cols-2 gap-8 border-b border-line pb-12 lg:grid-cols-12">
+            <div className="col-span-2 flex flex-col gap-4 lg:col-span-4">
+              <span className="text-[64px] lg:text-[88px] font-semibold leading-none tracking-[-0.04em]">Landed</span>
               <p className="body-l m-0 max-w-[340px] text-ink-muted">{t.tagline}</p>
             </div>
 
-            <nav aria-label={t.citiesLabel} className="col-span-4 flex flex-col gap-4">
+            <nav aria-label={t.citiesLabel} className="col-span-2 flex flex-col gap-4 lg:col-span-4">
               <span className="label text-ink-muted">{t.citiesLabel}</span>
               <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0">
                 <li>
@@ -439,13 +441,13 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               </ul>
             </nav>
 
-            <nav aria-label={t.company} className={`col-span-2 ${col}`}>
+            <nav aria-label={t.company} className={`lg:col-span-2 ${col}`}>
               <span className="label text-ink-muted">{t.company}</span>
               <Link className={link} href={`/${lang}#how`}>{t.links.how}</Link>
               <Link className={link} href={`/${lang}/owners`}>{t.links.owners}</Link>
               <Link className={link} href={`/${lang}/careers`}>{t.links.careers}</Link>
             </nav>
-            <nav aria-label={t.help} className={`col-span-2 ${col}`}>
+            <nav aria-label={t.help} className={`lg:col-span-2 ${col}`}>
               <span className="label text-ink-muted">{t.help}</span>
               <Link className={link} href={`/${lang}/faq`}>{t.links.faq}</Link>
               <Link className={link} href={`/${lang}/contact`}>{t.links.contact}</Link>
@@ -465,26 +467,13 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   );
 }
 
-/* ---------- Floating assistant launcher ---------- */
-export function AssistantLauncher({ dict }: { dict: Dictionary }) {
-  return (
-    <a
-      href="#assistant"
-      className="ld-btn ld-btn--primary fixed bottom-6 right-6 z-50 shadow-float"
-    >
-      <Sparkles aria-hidden strokeWidth={1.75} />
-      {dict.assistant.launcher}
-    </a>
-  );
-}
-
 /* ---------- Owners band ---------- */
 export function OwnersBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = dict.ownersBand;
   return (
-    <section aria-labelledby="owners-band-title" className="container-ld pb-24">
-      <div className="grid grid-cols-12 overflow-hidden rounded-xl bg-telha-100">
-        <div className="col-span-7 flex flex-col justify-center gap-5 p-16">
+    <section aria-labelledby="owners-band-title" className="container-ld pb-14 lg:pb-24">
+      <div className="grid grid-cols-1 overflow-hidden rounded-xl bg-telha-100 lg:grid-cols-12">
+        <div className="flex flex-col justify-center gap-5 p-6 sm:p-10 lg:col-span-7 lg:p-16">
           <p className="overline m-0 uppercase text-telha">{t.overline}</p>
           <h2 id="owners-band-title" className="display-l m-0 text-balance">
             {t.title}
@@ -497,8 +486,8 @@ export function OwnersBand({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </Link>
           </div>
         </div>
-        <div className="relative col-span-5 min-h-[380px]">
-          <Image src="/placeholder/hood-3.jpg" alt="" fill loading="lazy" sizes="560px" className="object-cover" />
+        <div className="relative min-h-[240px] lg:col-span-5 lg:min-h-[380px]">
+          <Image src="/placeholder/hood-3.webp" alt="" fill loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
         </div>
       </div>
     </section>

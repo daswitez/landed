@@ -56,6 +56,7 @@ export function HomesMap({
   area,
   estimateArea,
   cooperative = false,
+  canPick = true,
   hoods = [],
   selectedHood = null,
   onHood,
@@ -81,6 +82,8 @@ export function HomesMap({
   estimateArea: boolean;
   /** Require Ctrl/two fingers to zoom, so the page scrolls normally (landing). */
   cooperative?: boolean;
+  /** Whether clicking the map can set the person's place (off when browsing by neighborhood). */
+  canPick?: boolean;
   /** Neighborhood names drawn on the map; clicking one selects it. */
   hoods?: { id: string; name: string; center: [number, number] }[];
   selectedHood?: string | null;
@@ -95,14 +98,15 @@ export function HomesMap({
   const [ready, setReady] = useState(false);
 
   // Latest callbacks for listeners registered once
-  const cb = useRef({ onActive, onPinClick, onPick, onHood, picking, hasAnchor: Boolean(anchor) });
+  const cb = useRef({ onActive, onPinClick, onPick, onHood, picking, canPick, hasAnchor: Boolean(anchor) });
   useEffect(() => {
-    cb.current = { onActive, onPinClick, onPick, onHood, picking, hasAnchor: Boolean(anchor) };
+    cb.current = { onActive, onPinClick, onPick, onHood, picking, canPick, hasAnchor: Boolean(anchor) };
   });
   const hoodMarkers = useRef<Map<string, { marker: Marker; el: HTMLButtonElement }>>(new Map());
 
   useEffect(() => {
     let cancelled = false;
+    let ro: ResizeObserver | null = null;
     (async () => {
       const maplibre = await import("maplibre-gl");
       if (cancelled || !el.current) return;
@@ -120,7 +124,7 @@ export function HomesMap({
       m.addControl(new maplibre.NavigationControl({ showCompass: false }), "bottom-right");
       m.on("click", (e) => {
         // Without a place yet, any click on the map sets it: the most direct way to say "here".
-        if (!cb.current.picking && cb.current.hasAnchor) return;
+        if (!cb.current.canPick || (!cb.current.picking && cb.current.hasAnchor)) return;
         cb.current.onPick([e.lngLat.lng, e.lngLat.lat]);
       });
       m.once("style.load", () => {
@@ -135,9 +139,13 @@ export function HomesMap({
         setReady(true);
       });
       map.current = m;
+      // The map lives in a card that changes size (sticky column, list/map toggle on phones)
+      ro = new ResizeObserver(() => m.resize());
+      ro.observe(el.current);
     })();
     return () => {
       cancelled = true;
+      ro?.disconnect();
       map.current?.remove();
       map.current = null;
     };
@@ -152,8 +160,8 @@ export function HomesMap({
   // Picking mode → cursor
   useEffect(() => {
     const canvas = map.current?.getCanvas();
-    if (canvas) canvas.style.cursor = picking || !anchor ? "crosshair" : "";
-  }, [picking, ready, anchor]);
+    if (canvas) canvas.style.cursor = canPick && (picking || !anchor) ? "crosshair" : "";
+  }, [picking, ready, anchor, canPick]);
 
   // Anchor marker + reachable area
   const anchorKey = anchor?.join(",") ?? "";
@@ -244,11 +252,14 @@ export function HomesMap({
     const m = map.current;
     const maplibre = lib.current;
     if (!ready || !m || !maplibre || !fitKey || results.length === 0) return;
+    const width = el.current?.clientWidth ?? 0;
+    if (!width) return; // hidden (list view on phones): the next refit frames it
     const bounds = new maplibre.LngLatBounds();
     results.forEach((r) => bounds.extend(r.a.location));
     if (anchor) bounds.extend(anchor);
     // First frame jumps (no animation on load), later ones glide
-    m.fitBounds(bounds, { padding: 90, maxZoom: anchor ? 14.5 : 13, duration: fitKey === 1 ? 0 : 800 });
+    m.resize();
+    m.fitBounds(bounds, { padding: Math.min(90, Math.round(width * 0.12)), maxZoom: anchor ? 14.5 : 13, duration: fitKey === 1 ? 0 : 800 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, fitKey]);
 
@@ -268,24 +279,24 @@ export function HomesMap({
         <p className="absolute inset-0 m-0 grid place-items-center text-[14px] text-ink-muted">{labels.loading}</p>
       )}
 
-      {ready && !anchor && !picking && (
+      {ready && canPick && !anchor && !picking && (
         <div className="pointer-events-none absolute inset-x-0 top-5 flex justify-center px-5">
-          <p className="m-0 flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-white shadow-float">
+          <p className="ld-rise m-0 flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-white shadow-float">
             <MousePointerClick aria-hidden size={18} strokeWidth={1.75} />
             {labels.mapHintEmpty}
           </p>
         </div>
       )}
 
-      <div className={`absolute left-5 top-5 flex flex-col items-start gap-2 ${!anchor && !picking ? "hidden" : ""}`}>
+      <div className={`absolute left-5 top-5 flex flex-col items-start gap-2 ${!canPick || (!anchor && !picking) ? "hidden" : ""}`}>
         {picking ? (
-          <div className="flex items-center gap-3 rounded-full bg-ink py-2 pl-4 pr-2 text-[14px] text-white shadow-float" role="status">
+          <div className="ld-rise flex items-center gap-3 rounded-full bg-ink py-2 pl-4 pr-2 text-[14px] text-white shadow-float" role="status">
             <MapPin aria-hidden size={16} strokeWidth={1.75} />
             {labels.pinHint}
             <button
               type="button"
               onClick={() => onPickingChange(false)}
-              className="grid h-8 w-8 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25"
+              className="ld-press grid h-8 w-8 place-items-center rounded-full bg-white/15 text-white hover:bg-white/25"
               aria-label={labels.pinCancel}
             >
               <X aria-hidden size={16} strokeWidth={1.75} />

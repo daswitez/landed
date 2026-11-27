@@ -81,10 +81,10 @@ export function CommuteTeaser({
   };
 
   return (
-    <section id="map" aria-labelledby="map-title" className="bg-surface-sunk py-24">
-      <div className="container-ld grid grid-cols-12 gap-10">
+    <section id="map" aria-labelledby="map-title" className="bg-surface-sunk py-14 lg:py-24">
+      <div className="container-ld grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
         {/* ---------- Left: explain + controls + result ---------- */}
-        <div className="col-span-5 flex flex-col gap-7">
+        <div className="flex min-w-0 flex-col gap-7 lg:col-span-5">
           <div className="flex flex-col gap-3">
             <p className="overline m-0 uppercase text-telha">{t.overline}</p>
             <h2 id="map-title" className="display-l m-0 text-balance">
@@ -97,7 +97,7 @@ export function CommuteTeaser({
             {t.steps.map((label, i) => {
               const Icon = STEP_ICONS[i];
               return (
-                <li key={label} className="flex flex-1 flex-col gap-2 rounded-lg bg-surface p-3 text-[13px] font-semibold leading-[18px]">
+                <li key={label} className="flex min-w-0 flex-1 flex-col gap-2 rounded-lg bg-surface p-3 text-[13px] font-semibold leading-[18px]">
                   <span className="flex items-center gap-2 text-brand">
                     <span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[12px] font-bold text-white">{i + 1}</span>
                     <Icon aria-hidden size={16} strokeWidth={1.75} />
@@ -108,7 +108,7 @@ export function CommuteTeaser({
             })}
           </ol>
 
-          <div className="flex flex-col gap-4 rounded-xl bg-azulejo-100 p-6 text-azulejo-900">
+          <div className="flex flex-col gap-4 rounded-xl bg-azulejo-100 p-4 text-azulejo-900 sm:p-6">
             <div className="flex gap-1 self-start rounded-full bg-surface/70 p-1" role="group" aria-label={t.cityGroup}>
               {cities.map((c) => (
                 <button
@@ -214,7 +214,7 @@ export function CommuteTeaser({
         </div>
 
         {/* ---------- Right: the map is the input too ---------- */}
-        <div className="col-span-7 h-[760px] overflow-hidden rounded-xl shadow-card">
+        <div className="h-[440px] overflow-hidden rounded-xl shadow-card sm:h-[540px] lg:col-span-7 lg:h-[760px]">
           <HomesMap
             lang={lang}
             city={city}

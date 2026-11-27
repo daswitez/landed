@@ -7,15 +7,24 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { isSupabaseConfigured } from "@/lib/server/env";
 import { supabaseForUser } from "@/lib/server/supabase";
-import { apartments, neighborhoods, requiredDocuments } from "@/lib/data/catalog";
+import { requiredDocuments } from "@/lib/data/catalog";
+import { getListings } from "@/lib/data/listings";
 import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/sections";
 import { SavedHomes } from "@/components/account/saved-homes";
+import { OwnerHomes, type OwnerHome } from "@/components/account/owner-homes";
+import { MyRequests, type MyRequest, type MyVisit } from "@/components/account/my-requests";
+import type { MyDocument } from "@/components/account/my-documents";
+import { MyAlerts, type MyAlert } from "@/components/account/my-alerts";
+import { photoUrl } from "@/lib/data/listings";
 import { AccountDetails, type ProfileValues } from "@/components/account/account-details";
 import { tpl } from "@/lib/tpl";
 import { param } from "@/lib/search-param";
 
 type Role = "tenant" | "owner" | "agent" | "admin";
+
+// Request-time render (cookies): read the clock outside of render helpers
+const requestTime = () => Date.now();
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/account">): Promise<Metadata> {
   const { lang } = await params;
@@ -73,7 +82,8 @@ async function Account({
     .map((w: string) => w[0]?.toUpperCase())
     .join("");
   const next = t.next[role];
-  const nextHref = role === "owner" ? `/${lang}/owners#owner-form` : `/${lang}/apartments`;
+  const nextHref =
+    role === "agent" || role === "admin" ? `/${lang}/panel` : role === "owner" ? `/${lang}/owners#owner-form` : `/${lang}/apartments`;
   const notice = param(sp.welcome) ? t.welcome : param(sp.password) ? t.passwordSaved : param(sp.saved) ? t.savedNotice : null;
 
   const initial: ProfileValues = {
@@ -87,6 +97,62 @@ async function Account({
     timezone: profile?.timezone ?? null,
     about: profile?.about ?? null,
   };
+  const { apartments, neighborhoods } = await getListings();
+
+  // People who rent: their requests, next visits and documents (RLS returns only their own rows)
+  let myRequests: MyRequest[] = [];
+  let myVisits: MyVisit[] = [];
+  let myDocs: MyDocument[] = [];
+  let myAlerts: MyAlert[] = [];
+  {
+    // Staff can read everyone's rows (RLS), so always filter to this person explicitly
+    const email = (user.email ?? "").toLowerCase().replace(/"/g, "");
+    const since = new Date(requestTime() - 2 * 3600 * 1000).toISOString();
+    const [reqs, visits, docs, alerts] = await Promise.all([
+      supabase.from("assistant_leads").select("id, intent, status, created_at, properties(slug, title)").or(`user_id.eq.${user.id},email.eq."${email}"`).order("created_at", { ascending: false }).limit(50),
+      supabase.from("visits").select("id, starts_at, duration_min, meeting_url, status, properties(title)").eq("status", "scheduled").eq("tenant_email", email).gte("starts_at", since).order("starts_at"),
+      supabase.from("tenant_documents").select("id, doc_type, file_name, created_at").eq("user_id", user.id).order("created_at", { ascending: false }),
+      supabase.from("saved_searches").select("id, label, last_notified_at").eq("user_id", user.id).order("created_at", { ascending: false }),
+    ]);
+    const title = (t: unknown) => (t as Record<string, string> | null)?.[lang] ?? (t as Record<string, string> | null)?.en ?? "";
+    myRequests = (reqs.data ?? []).map((r) => {
+      const home = r.properties as unknown as { slug: string; title: unknown } | null;
+      return { id: r.id, intent: r.intent, status: r.status, created_at: r.created_at, home: home ? { slug: home.slug, title: title(home.title) } : null };
+    });
+    myVisits = (visits.data ?? []).map((v) => ({
+      id: v.id,
+      starts_at: v.starts_at,
+      duration_min: v.duration_min,
+      meeting_url: v.meeting_url,
+      home: v.properties ? title((v.properties as unknown as { title: unknown }).title) : null,
+      agent: null,
+    }));
+    myDocs = (docs.data ?? []) as MyDocument[];
+    myAlerts = (alerts.data ?? []) as MyAlert[];
+  }
+
+  // Owners: the homes linked to their account (RLS lets an owner read their own properties)
+  let ownerHomes: OwnerHome[] = [];
+  if (role === "owner") {
+    const { data } = await supabase
+      .from("properties")
+      .select("id, slug, title, status, total_monthly, property_images(storage_path, sort_order), rentals(start_date, monthly_rent, status)")
+      .eq("owner_id", user.id)
+      .order("created_at", { ascending: false });
+    ownerHomes = (data ?? []).map((h) => {
+      const img = [...((h.property_images as { storage_path: string; sort_order: number }[]) ?? [])].sort((a, b) => a.sort_order - b.sort_order)[0];
+      const active = ((h.rentals as { start_date: string; monthly_rent: number; status: string }[]) ?? []).find((r) => r.status === "active");
+      return {
+        id: h.id,
+        slug: h.slug,
+        title: (h.title as Record<string, string>)[lang] ?? (h.title as Record<string, string>).en,
+        status: h.status,
+        total: h.total_monthly,
+        cover: img ? photoUrl(img.storage_path) : null,
+        rental: active ? { start: active.start_date, rent: active.monthly_rent } : null,
+      };
+    });
+  }
   const places = Object.fromEntries(neighborhoods.map((n) => [n.id, n.name]));
 
   return (
@@ -137,9 +203,17 @@ async function Account({
         </section>
       </div>
 
+      {role === "owner" && <OwnerHomes lang={lang} t={t.ownerHomes} homes={ownerHomes} />}
+
+      {role !== "owner" && <MyRequests lang={lang} t={t.requests} requests={myRequests} visits={myVisits} timeZone={profile?.timezone ?? null} />}
+
+      {role !== "owner" && <MyAlerts lang={lang} t={t.alerts} alerts={myAlerts} />}
+
+
+
       <SavedHomes lang={lang} t={t} card={dict.card} apartments={apartments} places={places} />
 
-      <AccountDetails lang={lang} t={t} initial={initial} documents={requiredDocuments} docLabels={dict.detail.docs} />
+      <AccountDetails lang={lang} t={t} initial={initial} documents={requiredDocuments} docLabels={dict.detail.docs} uploaded={myDocs} docsT={t.documents} />
     </div>
   );
 }

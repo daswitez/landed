@@ -4,6 +4,7 @@
     "description": "Medium and long-term furnished rentals for people moving to Portugal. Every home visited by our team, total monthly price, and a real agent who helps you apply from abroad."
   },
   "nav": {
+    "menu": "Menu",
     "home": "Home",
     "homes": "Homes",
     "map": "Map search",
@@ -379,6 +380,7 @@
   "detail": {
     "breadcrumb": "Breadcrumbs",
     "homes": "Homes",
+    "photoCredits": "Sample photos",
     "photosFrom": "Photos from the visit · {date}",
     "seeAll": "See all {n} photos",
     "photoNote": "Placeholder photos",
@@ -567,7 +569,20 @@
     "addPlaceHint": "Add where you'll spend your days to see the real travel time from each home.",
     "addPlaceCta": "Add a place",
     "maxTrip": "Max. trip",
-    "sortedBy": "Sorted by"
+    "sortedBy": "Sorted by",
+    "moreFilters": "More filters",
+    "quickFilters": "Quick filters",
+    "showMap": "Show map",
+    "showList": "Show list",
+    "expandMap": "Expand map",
+    "closeMap": "Close map",
+    "modeGroup": "How to search",
+    "modeHood": "By neighborhood",
+    "modePlace": "Near my work or uni",
+    "alertCta": "Alert me about homes like these",
+    "alertSaved": "Done: we'll email you when a matching home is published.",
+    "alertError": "Couldn't save the alert.",
+    "alertSignIn": "Sign in to get alerts"
   },
   "auth": {
     "back": "Back to Landed",
@@ -694,14 +709,14 @@
           "cta": "Ask an agent"
         },
         "agent": {
-          "title": "Your agent panel is on its way",
-          "body": "Soon you'll register homes and follow owner requests from here.",
-          "cta": "See the homes"
+          "title": "Your agent panel",
+          "body": "Visit requests and questions, new owners, your homes and their photos.",
+          "cta": "Open the panel"
         },
         "admin": {
-          "title": "Your admin panel is on its way",
-          "body": "Soon you'll approve homes, set the commission and manage roles from here.",
-          "cta": "See the homes"
+          "title": "Your admin panel",
+          "body": "Approve homes, review requests, manage the team and the commission.",
+          "cta": "Open the panel"
         }
       },
       "signOut": "Sign out",
@@ -746,10 +761,136 @@
         "body": "Based on your situation. Your agent tells you if anything is missing, and why.",
         "choose": "Choose your situation in “Your details” to see your list."
       },
-      "savedNotice": "Your details are saved."
+      "savedNotice": "Your details are saved.",
+      "ownerHomes": {
+        "title": "Your homes on Landed",
+        "empty": "No homes are linked to your account yet. Once your agent registers yours, it will show up here.",
+        "statuses": {
+          "draft": "Being prepared",
+          "pending_review": "In review",
+          "published": "Live",
+          "reserved": "Reserved",
+          "rented": "Rented",
+          "archived": "Archived"
+        },
+        "rentedTo": "Rented since {date} for {rent}/month",
+        "view": "See listing"
+      },
+      "requests": {
+        "title": "Your requests",
+        "empty": "You haven't asked for visits or questions yet. You can book a video visit from any home.",
+        "intents": {
+          "visit": "Visit",
+          "apply": "Application",
+          "ask": "Question",
+          "contact": "Message",
+          "assistant": "Assistant"
+        },
+        "statuses": {
+          "new": "Received",
+          "contacted": "Your agent wrote to you",
+          "visit_scheduled": "Visit booked",
+          "closed": "Closed"
+        },
+        "visit": "Video visit",
+        "join": "Join the video call",
+        "with": "with"
+      },
+      "documents": {
+        "title": "Your documents",
+        "body": "Upload them once and your agent sees them on your requests. Only you and the Landed team can see them.",
+        "for": "For {situation}",
+        "upload": "Upload",
+        "uploading": "Uploading…",
+        "replace": "Add another",
+        "remove": "Remove",
+        "open": "Open",
+        "pending": "Pending",
+        "done": "Handed in",
+        "error": "Upload failed. PDF or photo, 10 MB max.",
+        "private": "Private"
+      },
+      "alerts": {
+        "title": "Your alerts",
+        "empty": "No alerts yet. On the homes list, tap “Alert me about homes like these”.",
+        "remove": "Remove alert",
+        "last": "Last alert: {date}"
+      }
     },
     "nav": {
       "account": "Your account"
     }
+  },
+  "inquiry": {
+    "titles": {
+      "visit": "Book a video visit",
+      "apply": "Apply for this home",
+      "ask": "Ask {name}"
+    },
+    "intros": {
+      "visit": "{name} shows you the home live on video and answers anything you want to see. Tell us when suits you.",
+      "apply": "Tell us the basics. {name} checks it fits what the owner needs and tells you which documents you'll need.",
+      "ask": "Write your question. {name} visited the home and answers by email."
+    },
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "times": "When suits you?",
+    "timesHint": "For example: Tuesday or Thursday afternoon. We use your time zone: {tz}.",
+    "moveIn": "Move-in date",
+    "months": "Months",
+    "situation": "Your situation",
+    "message": "Message",
+    "messageOptional": "Message (optional)",
+    "messagePlaceholder": "Anything the agent should know?",
+    "askPlaceholder": "For example: does the building have a lift? How noisy is it at night?",
+    "consent": "I agree that Landed uses this information to reply to me, as described in the",
+    "privacy": "privacy policy",
+    "send": "Send",
+    "sending": "Sending…",
+    "close": "Close",
+    "sentTitle": "Sent",
+    "sent": "{name} will write to {email}, usually within 24 hours. Nothing is booked or charged until you confirm.",
+    "error": "We couldn't send it. Check the details and try again.",
+    "rateLimited": "You've sent several requests in a row. Please wait a few minutes."
+  },
+  "chat": {
+    "title": "Landed assistant",
+    "aiTag": "AI",
+    "greeting": "Hi. I'll help you get your search ready in Lisboa or Porto. Which city are you moving to, and when would you like to move in?",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "close": "Close the chat",
+    "thinking": "Typing…",
+    "handoff": "Done: an agent has your details and will write to you soon.",
+    "docs": "Documents you'll need:",
+    "unavailable": "The assistant isn't available right now. Write to us and a person will reply.",
+    "contactCta": "Write to the team",
+    "error": "I couldn't reply. Please try again.",
+    "note": "AI-generated replies. A person confirms everything before anything is booked.",
+    "greetingHome": "Hi. Any questions about “{title}”? Ask me about the price, deposit, dates or what's included. I can also find similar homes.",
+    "homesTitle": "Homes that fit",
+    "minutesTo": "≈ {n} min",
+    "greetingThisHome": "Hi. Any questions about this home? Ask me about the price, deposit or dates, or ask for a video visit.",
+    "handoffVisit": "Done: {agent} has your visit request and will write to confirm the day and time."
+  },
+  "contact": {
+    "metaTitle": "Contact · Landed",
+    "overline": "Contact",
+    "title": "Write to us, a person replies",
+    "body": "In your language, usually the same working day. If it's about a specific home, use the button on its page and it goes straight to the agent who visited it.",
+    "formTitle": "Your message",
+    "messagePlaceholder": "How can we help?",
+    "where": "Where we are",
+    "whereBody": "Lisboa and Porto. We work remotely with people from all over the world.",
+    "hours": "Hours",
+    "hoursBody": "Monday to Friday, 9:00 – 19:00 (Lisbon time)"
+  },
+  "faqPage": {
+    "metaTitle": "Questions · Landed"
+  },
+  "legal": {
+    "draft": "Draft: pending legal review before launch.",
+    "updated": "Last updated: {date}"
   }
 }

@@ -30,8 +30,8 @@ export function Featured({
   const list = active === "all" ? apartments : apartments.filter((a) => a.categoryIds.includes(active));
 
   return (
-    <section id="homes" aria-labelledby="featured-title" className="container-ld py-24">
-      <div className="mb-10 flex items-end justify-between gap-10">
+    <section id="homes" aria-labelledby="featured-title" className="container-ld py-14 lg:py-24">
+      <div className="mb-8 flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between md:gap-10 lg:mb-10">
         <div className="flex max-w-[640px] flex-col gap-3">
           <p className="overline m-0 uppercase text-telha">{labels.overline}</p>
           <h2 id="featured-title" className="display-l m-0 text-balance">
@@ -62,7 +62,7 @@ export function Featured({
       {list.length === 0 ? (
         <p className="body text-ink-muted">{labels.empty}</p>
       ) : (
-        <div className="grid grid-cols-3 gap-x-6 gap-y-12">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
           {list.map((a) => (
             <PropertyCard
               key={a.id}

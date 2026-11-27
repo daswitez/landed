@@ -207,7 +207,7 @@ export function PlaceField({
   return (
     <div className="flex flex-col gap-3">
       {selected ? (
-        <div className={`flex items-center gap-3 rounded-full bg-surface pl-1.5 pr-1.5 shadow-card ${compact ? "h-12" : "h-14"}`}>
+        <div className={`ld-rise flex items-center gap-3 rounded-full bg-surface pl-1.5 pr-1.5 shadow-card ${compact ? "h-12" : "h-14"}`}>
           <span className={`grid shrink-0 place-items-center rounded-full bg-brand text-white ${compact ? "h-9 w-9" : "h-10 w-10"}`}>
             <SelectedIcon aria-hidden size={18} strokeWidth={1.75} />
           </span>
@@ -219,7 +219,7 @@ export function PlaceField({
               focusAfterClear.current = true;
             }}
             aria-label={labels.clearPlace}
-            className="grid h-10 w-10 place-items-center rounded-full text-ink-muted hover:bg-surface-sunk hover:text-ink"
+            className="ld-press grid h-10 w-10 place-items-center rounded-full text-ink-muted hover:bg-surface-sunk hover:text-ink"
           >
             <X aria-hidden size={18} strokeWidth={1.75} />
           </button>
@@ -271,7 +271,7 @@ export function PlaceField({
             role="listbox"
             aria-label={labels.fieldPlaceholder}
             hidden={!expanded}
-            className="absolute inset-x-0 top-[calc(100%+8px)] z-40 m-0 flex max-h-[380px] list-none flex-col overflow-y-auto rounded-lg border border-line bg-surface p-1.5 shadow-float"
+            className="ld-pop-in absolute inset-x-0 top-[calc(100%+8px)] z-40 m-0 flex max-h-[380px] list-none flex-col overflow-y-auto rounded-lg border border-line bg-surface p-1.5 shadow-float"
           >
             {local.length > 0 && (
               <li role="presentation" className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">

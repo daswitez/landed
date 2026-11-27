@@ -38,7 +38,7 @@ export function AccountButton({ lang, signIn, accountLabel }: { lang: Locale; si
     <Link
       href={`/${lang}/account`}
       aria-label={`${accountLabel}: ${session.name}`}
-      className="flex h-10 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-4 text-[14px] font-semibold text-ink no-underline shadow-card hover:bg-surface-sunk"
+      className="ld-press flex h-10 items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-4 text-[14px] font-semibold text-ink no-underline shadow-card hover:bg-surface-sunk"
     >
       <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-brand text-[12px] font-bold text-white">
         {initials}

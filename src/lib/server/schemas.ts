@@ -167,4 +167,63 @@ export const assistantSchema = z.object({
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(2000) }))
     .min(1)
     .max(30),
+  // The page the chat was opened from (a listing), so "this flat" makes sense
+  context: z.object({ slug: z.string().trim().max(160).regex(/^[a-z0-9-]+$/).optional() }).optional(),
+});
+
+/** Public: a person asks about a home (visit, apply, question) or writes to us (contact). */
+export const leadSchema = z.object({
+  lang: lang.default("en"),
+  website: z.string().optional(), // honeypot
+  intent: z.enum(["visit", "apply", "ask", "contact"]),
+  slug: z.string().trim().max(160).regex(/^[a-z0-9-]+$/).optional(),
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().email().max(200),
+  phone: optionalText(40),
+  message: optionalText(2000),
+  preferredTimes: optionalText(300),
+  moveIn: isoDate.optional().or(z.literal("").transform(() => undefined)),
+  months: z.coerce.number().int().min(1).max(36).optional().or(z.literal("").transform(() => undefined)),
+  situation: z.enum(["employed", "freelance", "student"]).optional().or(z.literal("").transform(() => undefined)),
+  timeZone: optionalText(64),
+  consent: z.union([z.literal("on"), z.literal("yes"), z.literal(true)]),
+});
+
+export const leadUpdateSchema = z.object({
+  status: z.enum(["new", "contacted", "visit_scheduled", "closed"]).optional(),
+  assignToMe: z.boolean().optional(),
+  assignedAgentId: z.uuid().nullable().optional(), // admin only
+  agentNotes: z.string().max(5000).optional(),
+  documentsReceived: z.array(z.string().regex(/^[a-z0-9_]+$/).max(40)).max(20).optional(),
+});
+
+/** Staff book a video visit (from a request or for anyone). */
+export const visitCreateSchema = z.object({
+  leadId: z.uuid().optional(),
+  propertyId: z.uuid().optional(),
+  tenantName: z.string().trim().min(1).max(120),
+  tenantEmail: z.string().trim().toLowerCase().email().max(200),
+  tenantTimeZone: z.string().max(64).optional(),
+  lang: lang.default("en"),
+  startsAt: z.iso.datetime({ offset: true }),
+  durationMin: z.number().int().min(10).max(120).default(30),
+  meetingUrl: z.url().max(300).optional(),
+  notes: z.string().max(2000).optional(),
+});
+
+export const visitUpdateSchema = z.object({
+  status: z.enum(["scheduled", "done", "cancelled", "no_show"]).optional(),
+  notes: z.string().max(2000).optional(),
+});
+
+export const userUpdateSchema = z.object({
+  role: z.enum(["admin", "agent", "tenant", "owner"]).optional(),
+  cityId: z.string().nullable().optional(),
+  fullName: z.string().trim().min(2).max(120).optional(),
+  languages: z.array(z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/)).max(8).optional(),
+});
+
+export const imageUpdateSchema = z.object({
+  cover: z.boolean().optional(), // move this photo to the front
+  alt: localized.partial().optional(),
 });

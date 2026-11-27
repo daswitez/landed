@@ -14,6 +14,9 @@ export const env = {
   traveltimeAppId: process.env.TRAVELTIME_APP_ID ?? "",
   traveltimeApiKey: process.env.TRAVELTIME_API_KEY ?? "",
   siteUrl: process.env.SITE_URL ?? "http://localhost:3100",
+  // Optional: real emails through Resend. Without a key, emails are logged as "simulated" in the panel.
+  resendApiKey: process.env.RESEND_API_KEY ?? "",
+  emailFrom: process.env.EMAIL_FROM ?? "Landed <onboarding@resend.dev>",
 };
 
 export const isSupabaseConfigured = () => Boolean(env.supabaseUrl && env.supabaseAnonKey);

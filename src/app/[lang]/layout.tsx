@@ -5,6 +5,9 @@ import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { CurrencyProvider } from "@/components/ui/currency";
 import { SavedProvider } from "@/components/saved/saved-provider";
+import { AssistantChat } from "@/components/assistant/assistant-chat";
+import { AssistantLauncher } from "@/components/assistant/assistant-launcher";
+import { env } from "@/lib/server/env";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -29,6 +32,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return {
+    // Absolute URLs for share cards (OG images) and canonical links
+    metadataBase: new URL(env.siteUrl),
+    openGraph: { siteName: "Landed", type: "website", locale: { en: "en_GB", pt: "pt_PT", es: "es_ES" }[lang] },
     title: dict.meta.title,
     description: dict.meta.description,
     alternates: {
@@ -40,6 +46,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
 
   return (
     // data-scroll-behavior: Next 16 only disables our CSS smooth scrolling during route
@@ -49,7 +56,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           attribute mismatches on this element, not in its children. */}
       <body className="min-h-screen" suppressHydrationWarning>
         <CurrencyProvider>
-          <SavedProvider lang={lang}>{children}</SavedProvider>
+          <SavedProvider lang={lang}>
+            {children}
+            <AssistantChat lang={lang} labels={dict.chat} docs={dict.detail.docs} />
+            <AssistantLauncher label={dict.assistant.launcher} />
+          </SavedProvider>
         </CurrencyProvider>
       </body>
     </html>

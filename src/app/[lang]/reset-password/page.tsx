@@ -20,7 +20,7 @@ export default async function ResetPage({ params, searchParams }: PageProps<"/[l
   const dict = await getDictionary(lang);
   const t = dict.auth;
   return (
-    <AuthShell lang={lang} dict={dict} image="/placeholder/hood-3.jpg">
+    <AuthShell lang={lang} dict={dict} image="/placeholder/hood-3.webp">
       <AuthHeading title={t.reset.title} body={t.reset.body} />
       <Suspense fallback={<ResetForm lang={lang} t={t} />}>
         <WithParams lang={lang} t={t} searchParams={searchParams} />

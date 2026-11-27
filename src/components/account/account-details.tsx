@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { CircleAlert, CircleCheck, FileText } from "lucide-react";
+import { MyDocuments, type MyDocument } from "./my-documents";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { useValidityAria } from "@/components/ui/use-validity-aria";
@@ -40,12 +41,17 @@ export function AccountDetails({
   initial,
   documents,
   docLabels,
+  uploaded,
+  docsT,
 }: {
   lang: Locale;
   t: T;
   initial: ProfileValues;
   documents: Record<Situation, string[]>;
   docLabels: Record<string, string>;
+  /** Files already uploaded, and the uploader's copy (people who rent can hand documents in). */
+  uploaded?: MyDocument[];
+  docsT?: Dictionary["auth"]["account"]["documents"];
 }) {
   const p = t.profile;
   const formRef = useRef<HTMLFormElement>(null);
@@ -195,15 +201,27 @@ export function AccountDetails({
           {t.docs.title}
         </h2>
         <p className="body-m m-0 text-ink-muted">{situation ? t.docs.body : t.docs.choose}</p>
-        {docs.length > 0 && (
-          <ul aria-live="polite" className="m-0 flex list-none flex-col gap-2 p-0">
-            {docs.map((d) => (
-              <li key={d} className="flex items-center gap-3 rounded-md bg-surface px-4 py-3 text-[15px] font-medium">
-                <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-telha" />
-                {docLabels[d] ?? d}
-              </li>
-            ))}
-          </ul>
+        {docsT && uploaded ? (
+          <MyDocuments
+            lang={lang}
+            t={docsT}
+            needed={documents[situation ?? "employed"]}
+            labels={docLabels}
+            situationLabel={p.situations[situation ?? "employed"]}
+            docs={uploaded}
+            variant="aside"
+          />
+        ) : (
+          docs.length > 0 && (
+            <ul aria-live="polite" className="m-0 flex list-none flex-col gap-2 p-0">
+              {docs.map((d) => (
+                <li key={d} className="flex items-center gap-3 rounded-md bg-surface px-4 py-3 text-[15px] font-medium">
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-telha" />
+                  {docLabels[d] ?? d}
+                </li>
+              ))}
+            </ul>
+          )
         )}
       </aside>
     </div>

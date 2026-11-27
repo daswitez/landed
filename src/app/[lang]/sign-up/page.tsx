@@ -21,7 +21,7 @@ export default async function SignUpPage({ params, searchParams }: PageProps<"/[
   const dict = await getDictionary(lang);
   const t = dict.auth;
   return (
-    <AuthShell lang={lang} dict={dict} image="/placeholder/hero-lisboa.jpg">
+    <AuthShell lang={lang} dict={dict} image="/placeholder/hero-lisboa.webp">
       <AuthHeading title={t.signUp.title} body={t.signUp.body} />
       <Suspense fallback={<SignUpForm lang={lang} t={t} />}>
         <WithParams lang={lang} t={t} searchParams={searchParams} />

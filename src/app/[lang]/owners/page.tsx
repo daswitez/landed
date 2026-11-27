@@ -39,7 +39,7 @@ export default async function OwnersPage({ params }: PageProps<"/[lang]/owners">
             </div>
           </div>
           <figure className="relative col-span-6 m-0 min-h-[520px] overflow-hidden rounded-xl">
-            <Image src="/placeholder/hood-2.jpg" alt="" fill loading="eager" fetchPriority="high" sizes="680px" className="object-cover" />
+            <Image src="/placeholder/hood-2.webp" alt="" fill loading="eager" fetchPriority="high" sizes="680px" className="object-cover" />
             <figcaption className="absolute bottom-4 left-4 rounded-full bg-glass px-3 py-1 text-[12px] text-ink-muted backdrop-blur-md">
               {t.photoNote}
             </figcaption>

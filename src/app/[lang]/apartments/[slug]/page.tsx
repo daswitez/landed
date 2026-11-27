@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -9,10 +10,8 @@ import {
 } from "lucide-react";
 import { hasLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import {
-  agentById, amenitiesFor, apartmentBySlug, apartments, galleryFor, neighborhoodById, neighborhoods,
-  offices, requiredDocuments, type AmenityKey,
-} from "@/lib/data/catalog";
+import { agentById, amenitiesFor, offices, requiredDocuments, type AmenityKey } from "@/lib/data/catalog";
+import { getListings } from "@/lib/data/listings";
 import { totalMonthly, type Apartment } from "@/lib/data/types";
 import { commuteMinutes, formatDate, formatEUR } from "@/lib/format";
 import { tpl } from "@/lib/tpl";
@@ -22,18 +21,24 @@ import { SiteHeader } from "@/components/landing/site-header";
 import { SiteFooter } from "@/components/landing/sections";
 import { SectionNav } from "@/components/apartment/section-nav";
 import { SaveButton } from "@/components/saved/save-button";
+import { InquiryDialog, InquiryTrigger } from "@/components/apartment/inquiry";
+import { AssistantTrigger } from "@/components/assistant/assistant-chat";
 
 export async function generateStaticParams() {
+  const { apartments } = await getListings();
   return apartments.map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/apartments/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
-  const apt = apartmentBySlug(slug);
+  const { apartments, neighborhoods } = await getListings();
+  const apt = apartments.find((a) => a.slug === slug);
   if (!hasLocale(lang) || !apt) return {};
-  const place = neighborhoodById(apt.neighborhoodId)?.name ?? "";
+  const place = neighborhoods.find((n) => n.id === apt.neighborhoodId)?.name ?? "";
   return {
     title: `${apt.title[lang]} · ${place} · Landed`,
+    description: `${apt.title[lang]} · ${place} · ${formatEUR(totalMonthly(apt), lang)}`,
+    openGraph: { title: `${apt.title[lang]} · ${place}`, type: "article" },
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/apartments/${slug}`])) },
   };
 }
@@ -43,24 +48,69 @@ const AMENITY_ICON: Record<AmenityKey, LucideIcon> = {
   ac: AirVent, linens: Bed, kitchen: CookingPot, balcony: Sun, elevator: ArrowUpDown,
 };
 
+/**
+ * Gallery grid (4 columns × 2 rows): the cover takes the left half; the rest fill the right half
+ * with no holes whether there are 2, 3, 4 or 5 photos.
+ */
+function tileClass(i: number, last: number) {
+  if (i === 0) return last === 0 ? "col-span-4 row-span-2 rounded-xl" : "col-span-2 row-span-2 rounded-l-xl";
+  const right = last; // photos on the right side
+  if (right === 1) return "col-span-2 row-span-2 rounded-r-xl";
+  if (right === 2) return i === 1 ? "col-span-2 rounded-tr-xl" : "col-span-2 rounded-br-xl";
+  if (right === 3) return i === 1 ? "" : i === 2 ? "rounded-tr-xl" : "col-span-2 rounded-br-xl";
+  return i === 2 ? "rounded-tr-xl" : i === 4 ? "rounded-br-xl" : "";
+}
+
 /** "Studio" / "2-bedroom home" / "T2" / "Piso de 2 hab." for the description sentence. */
 function homeType(a: Apartment, lang: Locale) {
   if (a.bedrooms === 0) return { en: "studio", pt: "Estúdio", es: "Estudio" }[lang];
   return { en: `${a.bedrooms}-bedroom home`, pt: `T${a.bedrooms}`, es: `Piso de ${a.bedrooms} hab.` }[lang];
 }
 
-export default async function ApartmentPage({ params }: PageProps<"/[lang]/apartments/[slug]">) {
+/**
+ * The slug is URL data: everything that depends on it streams in behind Suspense,
+ * so the shared App Shell (skeleton) shows instantly on navigation.
+ */
+export default function ApartmentPage({ params }: PageProps<"/[lang]/apartments/[slug]">) {
+  return (
+    <Suspense fallback={<DetailSkeleton />}>
+      <ApartmentDetail params={params} />
+    </Suspense>
+  );
+}
+
+function DetailSkeleton() {
+  return (
+    <div aria-busy="true" className="container-ld pb-24 pt-6">
+      <div className="mb-6 h-12 animate-pulse rounded-full bg-surface-sunk" />
+      <div className="grid h-[560px] grid-cols-4 grid-rows-2 gap-3">
+        <div className="col-span-2 row-span-2 animate-pulse rounded-l-xl bg-surface-sunk" />
+        <div className="col-span-2 animate-pulse rounded-tr-xl bg-surface-sunk" />
+        <div className="col-span-2 animate-pulse rounded-br-xl bg-surface-sunk" />
+      </div>
+      <div className="mt-8 h-14 w-2/3 animate-pulse rounded-lg bg-surface-sunk" />
+    </div>
+  );
+}
+
+async function ApartmentDetail({ params }: { params: PageProps<"/[lang]/apartments/[slug]">["params"] }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const apt = apartmentBySlug(slug);
+  const listings = await getListings();
+  const { apartments, neighborhoods } = listings;
+  const apt = apartments.find((a) => a.slug === slug);
   if (!apt) notFound();
 
   const dict = await getDictionary(lang);
   const t = dict.detail;
-  const hood = neighborhoodById(apt.neighborhoodId)!;
-  const agent = agentById(apt.agentId)!;
+  const hood = neighborhoods.find((n) => n.id === apt.neighborhoodId)!;
+  const agent = listings.agents.find((g) => g.id === apt.agentId) ?? agentById("ines")!;
   const total = totalMonthly(apt);
-  const photos = galleryFor(apt);
+  const gallery = (apt.images ?? [{ src: apt.image, alt: apt.imageAlt }]).slice(0, 5);
+  const photos = gallery.map((p) => p.src);
+  const last = photos.length - 1;
+  // Stock / Creative Commons photos: credit the author and the license (required by CC BY)
+  const credits = gallery.flatMap((p) => (p.credit?.license && p.credit.license !== "Unsplash License" ? [p.credit] : []));
   const visited = formatDate(apt.visitedOn, lang);
   const cityName = apt.cityId === "lisboa" ? "Lisboa" : "Porto";
   const similar = apartments
@@ -90,6 +140,24 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
     <>
       <SiteHeader lang={lang} dict={dict} current="homes" />
       <main id="main" className="container-ld pb-24">
+        {/* Structured data: lets search engines show the home with its price */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Apartment",
+              name: apt.title[lang],
+              numberOfRooms: Math.max(1, apt.bedrooms),
+              floorSize: { "@type": "QuantitativeValue", value: apt.areaM2, unitCode: "MTK" },
+              petsAllowed: apt.petsAllowed,
+              image: photos.slice(0, 3),
+              address: { "@type": "PostalAddress", addressLocality: cityName, addressRegion: hood.name, addressCountry: "PT" },
+              geo: { "@type": "GeoCoordinates", latitude: apt.location[1], longitude: apt.location[0] },
+              offers: { "@type": "Offer", price: total, priceCurrency: "EUR", availability: "https://schema.org/InStock", availabilityStarts: apt.availableFrom },
+            }).replace(/</g, "<"),
+          }}
+        />
         {/* Breadcrumbs */}
         <nav aria-label={t.breadcrumb} className="ld-breadcrumbs mb-5">
           <ol>
@@ -104,12 +172,13 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
         {/* Gallery */}
         <section aria-label={tpl(t.photosFrom, { date: visited })} className="grid h-[560px] grid-cols-4 grid-rows-2 gap-3">
           {photos.map((src, i) => (
-            <figure key={src} className={`relative m-0 overflow-hidden bg-surface-sunk ${i === 0 ? "col-span-2 row-span-2 rounded-l-xl" : ""} ${i === 2 ? "rounded-tr-xl" : ""} ${i === 4 ? "rounded-br-xl" : ""}`}>
+            <figure key={src} className={`relative m-0 overflow-hidden bg-surface-sunk ${tileClass(i, last)}`}>
               <Image
                 src={src}
                 alt={i === 0 ? apt.imageAlt[lang] : ""}
                 fill
-                sizes={i === 0 ? "680px" : "340px"}
+                quality={90}
+                sizes={i === 0 ? "(min-width: 1024px) 680px, 100vw" : "(min-width: 1024px) 340px, 50vw"}
                 {...(i === 0 ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
                 className="object-cover"
               />
@@ -119,15 +188,29 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
                   {tpl(t.photosFrom, { date: visited })}
                 </figcaption>
               )}
-              {i === 4 && (
+              {i === last && i > 0 && (
                 <a href="#overview" className="ld-btn ld-btn--sm absolute bottom-4 right-4 bg-surface text-ink shadow-float">
                   <Images aria-hidden strokeWidth={1.75} />
-                  {tpl(t.seeAll, { n: 18 })}
+                  {tpl(t.seeAll, { n: photos.length })}
                 </a>
               )}
             </figure>
           ))}
         </section>
+        {credits.length > 0 && (
+          <p className="m-0 mt-2 text-[12px] text-ink-muted">
+            {t.photoCredits}:{" "}
+            {credits.map((c, i) => (
+              <span key={i}>
+                {i > 0 && " · "}
+                <a href={c.source_url} className="underline-offset-2 hover:underline" rel="noopener noreferrer license" target="_blank">
+                  {c.author || c.title || "Openverse"}
+                </a>{" "}
+                (<a href={c.license_url} rel="license noopener noreferrer" target="_blank" className="underline-offset-2 hover:underline">{c.license}</a>)
+              </span>
+            ))}
+          </p>
+        )}
         <p className="m-0 mt-2 text-right text-[12px] text-ink-muted">{t.photoNote}</p>
 
         {/* Title */}
@@ -175,8 +258,8 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
               <div className="grid grid-cols-5 overflow-hidden rounded-xl bg-ink text-white">
                 <div className="relative col-span-3 min-h-[320px]">
                   <Image src={photos[1]} alt="" fill loading="lazy" sizes="560px" className="object-cover opacity-80" />
-                  <a href="#video" aria-label={t.play} className="absolute inset-0 grid place-items-center">
-                    <span className="grid h-20 w-20 place-items-center rounded-full bg-white/95 text-ink shadow-float transition-transform hover:scale-105">
+                  <a href="#video" aria-label={t.play} className="group absolute inset-0 grid place-items-center">
+                    <span className="grid h-20 w-20 place-items-center rounded-full bg-white/95 text-ink shadow-float transition-transform duration-200 ease-(--ease-out) group-hover:scale-105 group-active:scale-95 motion-reduce:transform-none">
                       <Play aria-hidden size={30} strokeWidth={1.75} className="translate-x-0.5" />
                     </span>
                   </a>
@@ -228,7 +311,7 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
                     ))}
                   </ul>
                   <p className="body-s m-0 text-ink-muted">{t.commuteNote}</p>
-                  <Link href={`/${lang}/neighborhoods/${hood.id}`} className="ld-btn ld-btn--secondary self-start">
+                  <Link href={`/${lang}/apartments?city=${apt.cityId}&hoods=${hood.id}`} className="ld-btn ld-btn--secondary self-start">
                     {tpl(t.seeGuide, { name: hood.name })}
                     <ArrowRight aria-hidden strokeWidth={1.75} />
                   </Link>
@@ -249,10 +332,10 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
                     {tpl(t.agentLangs, { langs: agent.languages.join(" · ") })} · {t.agentReply}
                   </p>
                 </div>
-                <Link href={`/${lang}/apartments/${apt.slug}/ask`} className="ld-btn ld-btn--primary shrink-0">
+                <InquiryTrigger intent="ask" className="ld-btn ld-btn--primary shrink-0">
                   <MessageCircle aria-hidden strokeWidth={1.75} />
                   {tpl(t.askAgent, { name: agent.name.split(" ")[0] })}
-                </Link>
+                </InquiryTrigger>
               </div>
             </section>
 
@@ -313,17 +396,17 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
                   <li className="ld-price__row"><span>{t.available}</span><span>{formatDate(apt.availableFrom, lang)}</span></li>
                 </ul>
                 <div className="flex flex-col gap-2">
-                  <Link href={`/${lang}/apartments/${apt.slug}/visit`} className="ld-btn ld-btn--highlight w-full">
+                  <InquiryTrigger intent="visit" className="ld-btn ld-btn--highlight w-full">
                     {t.ctaVisit}
-                  </Link>
-                  <Link href={`/${lang}/apartments/${apt.slug}/apply`} className="ld-btn ld-btn--secondary w-full">
+                  </InquiryTrigger>
+                  <InquiryTrigger intent="apply" className="ld-btn ld-btn--secondary w-full">
                     {t.ctaApply}
-                  </Link>
+                  </InquiryTrigger>
                   <SaveButton slug={apt.slug} label={dict.card.save} savedLabel={dict.card.saved} variant="wide" />
-                  <a href={`/${lang}#assistant`} className="ld-btn ld-btn--ghost w-full">
+                  <AssistantTrigger className="ld-btn ld-btn--ghost w-full" context={{ slug: apt.slug, title: apt.title[lang] }}>
                     <Sparkles aria-hidden strokeWidth={1.75} />
                     {t.ctaAssistant}
-                  </a>
+                  </AssistantTrigger>
                 </div>
                 <p className="ld-price__note m-0">{t.priceNote}</p>
               </div>
@@ -351,6 +434,14 @@ export default async function ApartmentPage({ params }: PageProps<"/[lang]/apart
             </div>
           </section>
         )}
+        <InquiryDialog
+          lang={lang}
+          slug={apt.slug}
+          homeTitle={apt.title[lang]}
+          agentName={agent.name}
+          labels={dict.inquiry}
+          situations={t.situations}
+        />
       </main>
       <SiteFooter lang={lang} dict={dict} />
     </>

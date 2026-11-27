@@ -4,6 +4,7 @@
     "description": "Alquiler amueblado de media y larga estancia para quien se muda a Portugal. Cada piso visitado por nuestro equipo, precio mensual total y un agente real que te ayuda a aplicar desde donde estés."
   },
   "nav": {
+    "menu": "Menú",
     "home": "Inicio",
     "homes": "Pisos",
     "map": "Buscar en el mapa",
@@ -379,6 +380,7 @@
   "detail": {
     "breadcrumb": "Ruta de navegación",
     "homes": "Pisos",
+    "photoCredits": "Fotos de muestra",
     "photosFrom": "Fotos de la visita · {date}",
     "seeAll": "Ver las {n} fotos",
     "photoNote": "Fotos provisionales",
@@ -567,7 +569,20 @@
     "addPlaceHint": "Añade dónde vas a pasar tus días para ver el tiempo real de trayecto desde cada casa.",
     "addPlaceCta": "Añadir lugar",
     "maxTrip": "Trayecto máx.",
-    "sortedBy": "Ordenar por"
+    "sortedBy": "Ordenar por",
+    "moreFilters": "Más filtros",
+    "quickFilters": "Filtros rápidos",
+    "showMap": "Ver mapa",
+    "showList": "Ver lista",
+    "expandMap": "Ampliar mapa",
+    "closeMap": "Cerrar mapa",
+    "modeGroup": "Cómo buscar",
+    "modeHood": "Por barrio",
+    "modePlace": "Cerca de mi trabajo o uni",
+    "alertCta": "Avísame de pisos así",
+    "alertSaved": "Listo: te escribimos cuando se publique uno que encaje.",
+    "alertError": "No se pudo guardar la alerta.",
+    "alertSignIn": "Entra para recibir alertas"
   },
   "auth": {
     "back": "Volver a Landed",
@@ -694,14 +709,14 @@
           "cta": "Hablar con un agente"
         },
         "agent": {
-          "title": "Tu panel de agente está en camino",
-          "body": "Pronto vas a registrar casas y seguir las solicitudes de propietarios desde aquí.",
-          "cta": "Ver las casas"
+          "title": "Tu panel de agente",
+          "body": "Solicitudes de visitas y preguntas, propietarios nuevos, tus pisos y sus fotos.",
+          "cta": "Abrir el panel"
         },
         "admin": {
-          "title": "Tu panel de administración está en camino",
-          "body": "Pronto vas a aprobar casas, fijar la comisión y gestionar roles desde aquí.",
-          "cta": "Ver las casas"
+          "title": "Tu panel de administración",
+          "body": "Aprueba pisos, revisa solicitudes, gestiona el equipo y la comisión.",
+          "cta": "Abrir el panel"
         }
       },
       "signOut": "Salir",
@@ -746,10 +761,136 @@
         "body": "Según tu situación. Tu agente te dice si falta algo, y por qué.",
         "choose": "Elige tu situación en “Tus datos” para ver tu lista."
       },
-      "savedNotice": "Tus datos están guardados."
+      "savedNotice": "Tus datos están guardados.",
+      "ownerHomes": {
+        "title": "Tus casas en Landed",
+        "empty": "Todavía no hay casas ligadas a tu cuenta. Cuando tu agente registre la tuya, aparecerá aquí.",
+        "statuses": {
+          "draft": "En preparación",
+          "pending_review": "En revisión",
+          "published": "Publicada",
+          "reserved": "Reservada",
+          "rented": "Alquilada",
+          "archived": "Archivada"
+        },
+        "rentedTo": "Alquilada desde el {date} por {rent}/mes",
+        "view": "Ver anuncio"
+      },
+      "requests": {
+        "title": "Tus solicitudes",
+        "empty": "Todavía no has pedido visitas ni hecho preguntas. Desde cada piso puedes agendar una visita por video.",
+        "intents": {
+          "visit": "Visita",
+          "apply": "Aplicación",
+          "ask": "Pregunta",
+          "contact": "Mensaje",
+          "assistant": "Asistente"
+        },
+        "statuses": {
+          "new": "Recibida",
+          "contacted": "Tu agente te escribió",
+          "visit_scheduled": "Visita agendada",
+          "closed": "Cerrada"
+        },
+        "visit": "Visita por video",
+        "join": "Entrar a la videollamada",
+        "with": "con"
+      },
+      "documents": {
+        "title": "Tus documentos",
+        "body": "Súbelos una vez y tu agente los ve en tus solicitudes. Solo los ven tú y el equipo de Landed.",
+        "for": "Para {situation}",
+        "upload": "Subir",
+        "uploading": "Subiendo…",
+        "replace": "Añadir otro",
+        "remove": "Quitar",
+        "open": "Ver",
+        "pending": "Pendiente",
+        "done": "Entregado",
+        "error": "No se pudo subir. PDF o foto, máximo 10 MB.",
+        "private": "Privado"
+      },
+      "alerts": {
+        "title": "Tus alertas",
+        "empty": "No tienes alertas. En la lista de pisos, pulsa «Avísame de pisos así».",
+        "remove": "Quitar alerta",
+        "last": "Último aviso: {date}"
+      }
     },
     "nav": {
       "account": "Tu cuenta"
     }
+  },
+  "inquiry": {
+    "titles": {
+      "visit": "Agendar visita por video",
+      "apply": "Aplicar a este piso",
+      "ask": "Pregunta a {name}"
+    },
+    "intros": {
+      "visit": "{name} te enseña el piso en directo por video y responde lo que quieras ver. Dinos cuándo te viene bien.",
+      "apply": "Cuéntanos lo básico. {name} revisa que encaje con el propietario y te dice qué documentos hacen falta.",
+      "ask": "Escribe tu pregunta. {name} estuvo en el piso y te responde por email."
+    },
+    "name": "Nombre",
+    "email": "Email",
+    "phone": "Teléfono (opcional)",
+    "times": "¿Cuándo te viene bien?",
+    "timesHint": "Por ejemplo: martes o jueves por la tarde. Usamos tu zona horaria: {tz}.",
+    "moveIn": "Fecha de entrada",
+    "months": "Meses",
+    "situation": "Tu situación",
+    "message": "Mensaje",
+    "messageOptional": "Mensaje (opcional)",
+    "messagePlaceholder": "¿Hay algo que el agente deba saber?",
+    "askPlaceholder": "Por ejemplo: ¿el edificio tiene ascensor? ¿Cómo es el ruido por la noche?",
+    "consent": "Acepto que Landed use estos datos para responderme, según la",
+    "privacy": "política de privacidad",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "close": "Cerrar",
+    "sentTitle": "Enviado",
+    "sent": "{name} te escribe a {email}, normalmente en menos de 24 horas. No se reserva ni se cobra nada hasta que tú confirmes.",
+    "error": "No se pudo enviar. Revisa los datos e inténtalo de nuevo.",
+    "rateLimited": "Has enviado varias solicitudes seguidas. Espera unos minutos."
+  },
+  "chat": {
+    "title": "Asistente de Landed",
+    "aiTag": "IA",
+    "greeting": "Hola. Te ayudo a preparar tu búsqueda en Lisboa u Oporto. ¿A qué ciudad te mudas y cuándo te gustaría entrar?",
+    "placeholder": "Escribe tu mensaje…",
+    "send": "Enviar",
+    "close": "Cerrar el chat",
+    "thinking": "Escribiendo…",
+    "handoff": "Listo: un agente tiene tu información y te escribe pronto.",
+    "docs": "Documentos que vas a necesitar:",
+    "unavailable": "El asistente no está disponible ahora mismo. Escríbenos y te responde una persona.",
+    "contactCta": "Escribir al equipo",
+    "error": "No pude responder. Inténtalo otra vez.",
+    "note": "Respuestas generadas por IA. Una persona confirma todo antes de reservar nada.",
+    "greetingHome": "Hola. ¿Tienes dudas sobre «{title}»? Pregúntame por el precio, el depósito, las fechas o qué incluye. También te busco pisos parecidos.",
+    "homesTitle": "Pisos que encajan",
+    "minutesTo": "≈ {n} min",
+    "greetingThisHome": "Hola. ¿Tienes dudas sobre este piso? Pregúntame por el precio, el depósito o las fechas, o pídeme una visita por video.",
+    "handoffVisit": "Listo: {agent} tiene tu solicitud de visita y te escribe para confirmar el día y la hora."
+  },
+  "contact": {
+    "metaTitle": "Contacto · Landed",
+    "overline": "Contacto",
+    "title": "Escríbenos, te responde una persona",
+    "body": "En tu idioma y normalmente el mismo día hábil. Si es sobre un piso concreto, usa el botón de su ficha y le llega directo al agente que lo visitó.",
+    "formTitle": "Tu mensaje",
+    "messagePlaceholder": "¿En qué te ayudamos?",
+    "where": "Dónde estamos",
+    "whereBody": "Lisboa y Oporto. Trabajamos en remoto con personas de todo el mundo.",
+    "hours": "Horario",
+    "hoursBody": "Lunes a viernes, 9:00 – 19:00 (hora de Lisboa)"
+  },
+  "faqPage": {
+    "metaTitle": "Preguntas frecuentes · Landed"
+  },
+  "legal": {
+    "draft": "Borrador: pendiente de revisión legal antes del lanzamiento.",
+    "updated": "Última actualización: {date}"
   }
 }

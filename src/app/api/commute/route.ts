@@ -2,7 +2,8 @@ import { z } from "zod";
 import { ApiError, assertSameOrigin, clientIp, handle, json, parseBody, rateLimit } from "@/lib/server/api";
 import { isTravelTimeConfigured } from "@/lib/server/env";
 import { commuteTimes, reachableArea } from "@/lib/server/traveltime";
-import { apartments, cities } from "@/lib/data/catalog";
+import { cities } from "@/lib/data/catalog";
+import { getListings } from "@/lib/data/listings";
 
 const schema = z.object({
   city: z.enum(["lisboa", "porto"]),
@@ -30,6 +31,7 @@ export const POST = handle(
       throw new ApiError(400, "out_of_area");
     }
 
+    const { apartments } = await getListings();
     const homes = apartments.filter((a) => a.cityId === body.city).map((a) => ({ id: a.id, location: a.location }));
     const [times, area] = await Promise.all([
       commuteTimes(to, homes),

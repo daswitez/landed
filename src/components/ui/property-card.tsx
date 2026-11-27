@@ -57,7 +57,8 @@ export function PropertyCard({
             alt={apartment.imageAlt[lang]}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            quality={90}
+            className="object-cover transition-transform duration-[400ms] ease-(--ease-out) group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
           <div className="absolute left-3 right-16 top-3 flex flex-wrap gap-2">
             <span className="ld-verified ld-verified--on-photo">

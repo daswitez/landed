@@ -1,0 +1,1337 @@
+{
+ "properties": {
+  "bright-t2-balcony-arroios": [
+   {
+    "path": "properties/bright-t2-balcony-arroios/1.webp",
+    "alt": {
+     "en": "Living room with a sofa and a desk by the window",
+     "pt": "Sala com sofá e secretária junto à janela",
+     "es": "Salón con sofá y escritorio junto a la ventana"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   },
+   {
+    "path": "properties/bright-t2-balcony-arroios/2.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Free modern living room interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5915137/image-light-public-domain-plants"
+    }
+   },
+   {
+    "path": "properties/bright-t2-balcony-arroios/3.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Apartment Bed",
+     "author": "Medhat Ayad",
+     "author_url": "https://stocksnap.io/author/55811",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/apartment-bed-EGXWIV409M"
+    }
+   },
+   {
+    "path": "properties/bright-t2-balcony-arroios/4.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5925293/photo-image-public-domain-kitchen-living-room"
+    }
+   }
+  ],
+  "studio-near-metro-anjos": [
+   {
+    "path": "properties/studio-near-metro-anjos/1.webp",
+    "alt": {
+     "en": "Bright studio with plants and a sofa",
+     "pt": "Estúdio luminoso com plantas e sofá",
+     "es": "Estudio luminoso con plantas y sofá"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   },
+   {
+    "path": "properties/studio-near-metro-anjos/2.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Interior Design",
+     "author": "Kristin Hardwick",
+     "author_url": "https://www.kristinhardwick.com",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/interior-design-HIH67XC5G0"
+    }
+   },
+   {
+    "path": "properties/studio-near-metro-anjos/3.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Bedroom decor interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043349/photo-image-public-domain-wood-house"
+    }
+   },
+   {
+    "path": "properties/studio-near-metro-anjos/4.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5912749/image-public-domain-kitchen-interior"
+    }
+   }
+  ],
+  "quiet-t1-campo-de-ourique": [
+   {
+    "path": "properties/quiet-t1-campo-de-ourique/1.webp",
+    "alt": {
+     "en": "Living room with two large windows and wooden floor",
+     "pt": "Sala com duas janelas grandes e soalho",
+     "es": "Salón con dos ventanales y suelo de madera"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   },
+   {
+    "path": "properties/quiet-t1-campo-de-ourique/2.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Couch Furniture",
+     "author": "Kristin Hardwick",
+     "author_url": "https://www.kristinhardwick.com",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/couch-furniture-TQNWBTLHLY"
+    }
+   },
+   {
+    "path": "properties/quiet-t1-campo-de-ourique/3.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Bedroom decor interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043334/photo-image-public-domain-wood-house"
+    }
+   },
+   {
+    "path": "properties/quiet-t1-campo-de-ourique/4.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5924425/photo-image-public-domain-kitchen-living-room"
+    }
+   }
+  ],
+  "family-t3-alvalade": [
+   {
+    "path": "properties/family-t3-alvalade/1.webp",
+    "alt": {
+     "en": "Empty bright room with tall windows",
+     "pt": "Divisão luminosa com janelas altas",
+     "es": "Habitación luminosa con ventanas altas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   },
+   {
+    "path": "properties/family-t3-alvalade/2.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Modern apartment interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043312/photo-image-public-domain-table-living-room"
+    }
+   },
+   {
+    "path": "properties/family-t3-alvalade/3.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Bedroom decor interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6036450/photo-image-public-domain-wood-house"
+    }
+   },
+   {
+    "path": "properties/family-t3-alvalade/4.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5906894/photo-image-public-domain-kitchen-interior"
+    }
+   }
+  ],
+  "cosy-t1-graca": [
+   {
+    "path": "properties/cosy-t1-graca/1.webp",
+    "alt": {
+     "en": "Bedroom with a white bed and soft light",
+     "pt": "Quarto com cama branca e luz suave",
+     "es": "Dormitorio con cama blanca y luz suave"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   },
+   {
+    "path": "properties/cosy-t1-graca/2.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Free modern living room black",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5924316/photo-image-light-public-domain-black"
+    }
+   },
+   {
+    "path": "properties/cosy-t1-graca/3.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5963548/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/cosy-t1-graca/4.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Farmhouse Kitchen",
+     "author": "Matt Bango",
+     "author_url": "https://mattbango.photo",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/farmhouse-kitchen-QSX4WH8BDB"
+    }
+   }
+  ],
+  "sunny-t2-estrela": [
+   {
+    "path": "properties/sunny-t2-estrela/1.webp",
+    "alt": {
+     "en": "Sunlit room with plants",
+     "pt": "Divisão com sol e plantas",
+     "es": "Habitación con sol y plantas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   },
+   {
+    "path": "properties/sunny-t2-estrela/2.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Modern apartment interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043332/photo-image-public-domain-table-living-room"
+    }
+   },
+   {
+    "path": "properties/sunny-t2-estrela/3.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5947922/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/sunny-t2-estrela/4.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Modern white kitchen interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6039071/photo-image-public-domain-minimal-wood"
+    }
+   }
+  ],
+  "riverside-t1-parque-das-nacoes": [
+   {
+    "path": "properties/riverside-t1-parque-das-nacoes/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Modern apartment interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043322/photo-image-public-domain-table-living-room"
+    }
+   },
+   {
+    "path": "properties/riverside-t1-parque-das-nacoes/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5949301/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/riverside-t1-parque-das-nacoes/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5922237/photo-image-public-domain-house-kitchen"
+    }
+   },
+   {
+    "path": "properties/riverside-t1-parque-das-nacoes/4.webp",
+    "alt": {
+     "en": "Room with large windows and wooden floor",
+     "pt": "Divisão com janelas grandes e soalho",
+     "es": "Habitación con ventanales y suelo de madera"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "student-studio-alvalade": [
+   {
+    "path": "properties/student-studio-alvalade/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Living room furniture, interior design",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043351/photo-image-public-domain-wood-table"
+    }
+   },
+   {
+    "path": "properties/student-studio-alvalade/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5954665/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/student-studio-alvalade/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Modern white kitchen",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6042998/photo-image-public-domain-house-kitchen"
+    }
+   },
+   {
+    "path": "properties/student-studio-alvalade/4.webp",
+    "alt": {
+     "en": "Bright studio with plants",
+     "pt": "Estúdio luminoso com plantas",
+     "es": "Estudio luminoso con plantas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t2-graca-terrace": [
+   {
+    "path": "properties/t2-graca-terrace/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Free modern simple living room",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5925553/photo-image-light-public-domain-plant"
+    }
+   },
+   {
+    "path": "properties/t2-graca-terrace/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5963835/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t2-graca-terrace/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Modern white kitchen",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6042995/photo-image-public-domain-house-kitchen"
+    }
+   },
+   {
+    "path": "properties/t2-graca-terrace/4.webp",
+    "alt": {
+     "en": "Living room with a sofa and a desk",
+     "pt": "Sala com sofá e secretária",
+     "es": "Salón con sofá y escritorio"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t1-bonfim": [
+   {
+    "path": "properties/t1-bonfim/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Free new modern condominium living",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5914261/free-new-modern-condominium-living-room-interior"
+    }
+   },
+   {
+    "path": "properties/t1-bonfim/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Free apartment bedroom image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5927095/photo-image-public-domain-wood-house"
+    }
+   },
+   {
+    "path": "properties/t1-bonfim/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Modern white kitchen interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6042749/photo-image-public-domain-minimal-house"
+    }
+   },
+   {
+    "path": "properties/t1-bonfim/4.webp",
+    "alt": {
+     "en": "Living room with big windows",
+     "pt": "Sala com janelas grandes",
+     "es": "Salón con ventanales"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "studio-cedofeita": [
+   {
+    "path": "properties/studio-cedofeita/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Free beige dining room image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5926234/photo-image-light-public-domain-shadow"
+    }
+   },
+   {
+    "path": "properties/studio-cedofeita/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5944477/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/studio-cedofeita/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5924472/photo-image-public-domain-kitchen-room"
+    }
+   },
+   {
+    "path": "properties/studio-cedofeita/4.webp",
+    "alt": {
+     "en": "Bedroom with soft light",
+     "pt": "Quarto com luz suave",
+     "es": "Dormitorio con luz suave"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t2-cedofeita": [
+   {
+    "path": "properties/t2-cedofeita/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Industrial loft apartment",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6041773/photo-image-public-domain-house-living-room"
+    }
+   },
+   {
+    "path": "properties/t2-cedofeita/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Sleeping Cat",
+     "author": "Kelly Ishmael",
+     "author_url": "https://mindingmynest.com",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/sleeping-cat-2OSEYRAMQD"
+    }
+   },
+   {
+    "path": "properties/t2-cedofeita/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Kitchen. Free public domain CC0",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5913397/kitchen-free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t2-cedofeita/4.webp",
+    "alt": {
+     "en": "Sunlit room with plants",
+     "pt": "Divisão com sol e plantas",
+     "es": "Habitación con sol y plantas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t1-estrela-tram-28": [
+   {
+    "path": "properties/t1-estrela-tram-28/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Big Sofa In Classic Interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5964986/big-sofa-classic-interior"
+    }
+   },
+   {
+    "path": "properties/t1-estrela-tram-28/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Free bedroom image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5908337/photo-image-public-domain-minimal-room"
+    }
+   },
+   {
+    "path": "properties/t1-estrela-tram-28/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free kitchen image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5919667/free-kitchen-image-public-domain-room-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t1-estrela-tram-28/4.webp",
+    "alt": {
+     "en": "Living room with large windows",
+     "pt": "Sala com janelas grandes",
+     "es": "Salón con ventanales"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "studio-parque-das-nacoes": [
+   {
+    "path": "properties/studio-parque-das-nacoes/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Interior Living Room Blue Sofa",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5964979/photo-image-light-public-domain-tree"
+    }
+   },
+   {
+    "path": "properties/studio-parque-das-nacoes/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Original public domain image Wikimedia",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/3300836/free-photo-image-bed-anthropologie-bedding"
+    }
+   },
+   {
+    "path": "properties/studio-parque-das-nacoes/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free apartment kitchen image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5917048/image-light-public-domain-shadow"
+    }
+   },
+   {
+    "path": "properties/studio-parque-das-nacoes/4.webp",
+    "alt": {
+     "en": "Bright studio with plants",
+     "pt": "Estúdio luminoso com plantas",
+     "es": "Estudio luminoso con plantas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "family-t3-parque-das-nacoes": [
+   {
+    "path": "properties/family-t3-parque-das-nacoes/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Free modern living room image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5924880/photo-image-public-domain-living-room"
+    }
+   },
+   {
+    "path": "properties/family-t3-parque-das-nacoes/2.webp",
+    "alt": {
+     "en": "Workspace",
+     "pt": "Zona de trabalho",
+     "es": "Zona de trabajo"
+    },
+    "credit": {
+     "title": "Home Office",
+     "author": "Matt Bango",
+     "author_url": "https://mattbango.photo",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/home-office-YODJNTOBN9"
+    }
+   },
+   {
+    "path": "properties/family-t3-parque-das-nacoes/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5947465/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/family-t3-parque-das-nacoes/4.webp",
+    "alt": {
+     "en": "Bright room with tall windows",
+     "pt": "Divisão luminosa com janelas altas",
+     "es": "Habitación luminosa con ventanas altas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t2-campo-de-ourique-market": [
+   {
+    "path": "properties/t2-campo-de-ourique-market/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5959293/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t2-campo-de-ourique-market/2.webp",
+    "alt": {
+     "en": "Workspace",
+     "pt": "Zona de trabalho",
+     "es": "Zona de trabajo"
+    },
+    "credit": {
+     "title": "Home Office",
+     "author": "Kristin Hardwick",
+     "author_url": "https://www.kristinhardwick.com",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/home-office-D3OTBIDS9X"
+    }
+   },
+   {
+    "path": "properties/t2-campo-de-ourique-market/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "213043_13. Original public domain image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6078122/photo-image-public-domain-kitchen-living-room"
+    }
+   },
+   {
+    "path": "properties/t2-campo-de-ourique-market/4.webp",
+    "alt": {
+     "en": "Sunlit room with plants",
+     "pt": "Divisão com sol e plantas",
+     "es": "Habitación con sol y plantas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "studio-arroios-students": [
+   {
+    "path": "properties/studio-arroios-students/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5963468/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/studio-arroios-students/2.webp",
+    "alt": {
+     "en": "Workspace",
+     "pt": "Zona de trabalho",
+     "es": "Zona de trabajo"
+    },
+    "credit": {
+     "title": "Laptop lamp desk stacks books",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/3283298/free-photo-image-office-background-desk"
+    }
+   },
+   {
+    "path": "properties/studio-arroios-students/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5905580/photo-image-light-public-domain-shadow"
+    }
+   },
+   {
+    "path": "properties/studio-arroios-students/4.webp",
+    "alt": {
+     "en": "Bedroom with soft light",
+     "pt": "Quarto com luz suave",
+     "es": "Dormitorio con luz suave"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t1-alvalade-remote": [
+   {
+    "path": "properties/t1-alvalade-remote/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Modern white home interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/3301618/free-photo-image-bookcase-living-room-furniture"
+    }
+   },
+   {
+    "path": "properties/t1-alvalade-remote/2.webp",
+    "alt": {
+     "en": "Workspace",
+     "pt": "Zona de trabalho",
+     "es": "Zona de trabajo"
+    },
+    "credit": {
+     "title": "orderly computer workspace window",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/3283105/free-photo-image-desk-office-home-working"
+    }
+   },
+   {
+    "path": "properties/t1-alvalade-remote/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5943875/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t1-alvalade-remote/4.webp",
+    "alt": {
+     "en": "Room with large windows and wooden floor",
+     "pt": "Divisão com janelas grandes e soalho",
+     "es": "Habitación con ventanales y suelo de madera"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t2-bonfim-garden": [
+   {
+    "path": "properties/t2-bonfim-garden/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": "Living room modern house blue",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/3286851/free-photo-image-bedroom-living-room-interior"
+    }
+   },
+   {
+    "path": "properties/t2-bonfim-garden/2.webp",
+    "alt": {
+     "en": "Workspace",
+     "pt": "Zona de trabalho",
+     "es": "Zona de trabajo"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5958031/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t2-bonfim-garden/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5925293/photo-image-public-domain-kitchen-living-room"
+    }
+   },
+   {
+    "path": "properties/t2-bonfim-garden/4.webp",
+    "alt": {
+     "en": "Living room with a sofa and a desk",
+     "pt": "Sala com sofá e secretária",
+     "es": "Salón con sofá y escritorio"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "studio-bonfim-campanha": [
+   {
+    "path": "properties/studio-bonfim-campanha/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5941509/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/studio-bonfim-campanha/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Apartment Bed",
+     "author": "Medhat Ayad",
+     "author_url": "https://stocksnap.io/author/55811",
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://stocksnap.io/photo/apartment-bed-EGXWIV409M"
+    }
+   },
+   {
+    "path": "properties/studio-bonfim-campanha/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5912749/image-public-domain-kitchen-interior"
+    }
+   },
+   {
+    "path": "properties/studio-bonfim-campanha/4.webp",
+    "alt": {
+     "en": "Bright studio with plants",
+     "pt": "Estúdio luminoso com plantas",
+     "es": "Estudio luminoso con plantas"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ],
+  "t1-cedofeita-bookshop": [
+   {
+    "path": "properties/t1-cedofeita-bookshop/1.webp",
+    "alt": {
+     "en": "Living room",
+     "pt": "Sala de estar",
+     "es": "Salón"
+    },
+    "credit": {
+     "title": null,
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5962676/free-public-domain-cc0-photo"
+    }
+   },
+   {
+    "path": "properties/t1-cedofeita-bookshop/2.webp",
+    "alt": {
+     "en": "Bedroom",
+     "pt": "Quarto",
+     "es": "Dormitorio"
+    },
+    "credit": {
+     "title": "Bedroom decor interior",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/6043349/photo-image-public-domain-wood-house"
+    }
+   },
+   {
+    "path": "properties/t1-cedofeita-bookshop/3.webp",
+    "alt": {
+     "en": "Kitchen",
+     "pt": "Cozinha",
+     "es": "Cocina"
+    },
+    "credit": {
+     "title": "Free modern kitchen interior image",
+     "author": null,
+     "author_url": null,
+     "license": "CC0 1.0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "source_url": "https://www.rawpixel.com/image/5924425/photo-image-public-domain-kitchen-living-room"
+    }
+   },
+   {
+    "path": "properties/t1-cedofeita-bookshop/4.webp",
+    "alt": {
+     "en": "Room with large windows and wooden floor",
+     "pt": "Divisão com janelas grandes e soalho",
+     "es": "Habitación con ventanales y suelo de madera"
+    },
+    "credit": {
+     "source_url": "https://unsplash.com",
+     "license": "Unsplash License",
+     "license_url": "https://unsplash.com/license"
+    }
+   }
+  ]
+ },
+ "neighborhoods": {
+  "arroios": "neighborhoods/arroios.webp",
+  "campo-de-ourique": "neighborhoods/campo-de-ourique.webp",
+  "alvalade": "neighborhoods/alvalade.webp",
+  "graca": "neighborhoods/graca.webp",
+  "estrela": "neighborhoods/estrela.webp",
+  "parque-das-nacoes": "neighborhoods/parque-das-nacoes.webp",
+  "bonfim": "neighborhoods/bonfim.webp",
+  "cedofeita": "neighborhoods/cedofeita.webp"
+ }
+}

@@ -12,6 +12,18 @@ Sessions live in httpOnly cookies. RLS is on for every table as a second line of
 4. Sign up once in the app, then make yourself admin in the SQL editor:
    `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'you@example.com');`
 
+## Demo listings and photos
+The public pages read homes from `public_properties` (cached a few minutes) and fall back to the
+mock catalog only while the database has no published homes.
+1. Run `migrations/20261128120000_listing_photos.sql` (bucket `property-photos`, photo credits, view with photos + agent).
+2. Run `seed_listings.sql` (21 demo homes, assigned to the first admin as agent).
+3. The photos are already in the bucket. The local copies were removed to save space;
+   `supabase/photos/manifest.json` keeps each photo's path, author and license.
+
+Photos are 1600px WebP. Interiors come from Openverse (CC0 / CC BY / CC BY-SA); author and license
+are stored in `property_images.credit` and shown under the gallery. Replace them with the real
+visit photos before launch.
+
 ## Roles
 | Role | Who | Can |
 | --- | --- | --- |

@@ -1,4 +1,6 @@
 import { ApiError, assertSameOrigin, handle, json, parseBody, requireUser } from "@/lib/server/api";
+import { logActivity } from "@/lib/server/activity";
+import { refreshListings } from "@/lib/server/listings-cache";
 import { rentalCreateSchema } from "@/lib/server/schemas";
 
 /** GET /api/rentals?status=active — staff see all; owners/tenants see their own (RLS). */
@@ -23,7 +25,7 @@ export const GET = handle(async (req: Request) => {
  */
 export const POST = handle(async (req: Request) => {
   assertSameOrigin(req);
-  const { supabase } = await requireUser("agent", "admin");
+  const { supabase, profile } = await requireUser("agent", "admin");
   const b = await parseBody(req, rentalCreateSchema);
 
   const { data, error } = await supabase
@@ -44,5 +46,7 @@ export const POST = handle(async (req: Request) => {
     if (error.code === "23505") throw new ApiError(409, "already_rented", "This property already has an active rental");
     throw new ApiError(400, "insert_failed", error.message);
   }
+  await logActivity(supabase, profile.id, "property", b.propertyId, "rented", { tenant: b.tenantName ?? null, rent: b.monthlyRent });
+  refreshListings();
   return json({ data }, 201);
 });
