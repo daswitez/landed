@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landed
 
-## Getting Started
+Furnished mid- and long-term rentals in Lisbon and Porto for people moving from abroad. Every home is visited by an agent, prices are shown all-in, and the whole process — search, video visit, documents, lease — happens online, in English, Portuguese or Spanish.
 
-First, run the development server:
+> Portfolio project. All homes, people and companies in the demo are fictional.
+
+**Try it:** open `/es/sign-in` → **Probar la demo** and sign in as a tenant, an agent or an admin (no sign-up). Demo accounts can't delete anything or send real emails, and the demo resets every night.
+
+## What it does
+
+**For people looking for a home**
+- Search by neighbourhood or by commute time to a workplace or university (map + list, filters, currency estimates with daily ECB rates).
+- Home pages with a full-screen photo viewer, real costs, documents needed and the agent who visited it.
+- **Book a video visit in one step**: free 30-minute slots of the agent, shown in the visitor's time zone, with a calendar invite (.ics) and reminders.
+- **AI assistant** (DeepSeek) that understands the page, recommends real homes, offers free slots and books the visit. Rate-limited per IP, token-capped, and restricted to real-estate topics.
+- Account: saved homes, search alerts, documents upload, requests and visits (cancel / ask for another time), and the current lease with its papers.
+
+**For the team (panel)**
+- Inbox with list and by-status board, "for today" (unanswered > 24 h, follow-ups due), next steps, and replies from templates in the person's language.
+- Agenda with weekly working hours, no double booking (database exclusion constraint), reschedule with updated invites.
+- Homes workflow (draft → review → published → rented / archived), photos, owners, rentals wizard with document uploads (also for tenants without an account), metrics, email log, team and commission.
+
+## Stack
+
+- **Next.js 16** (App Router, Cache Components / PPR, Turbopack), React, TypeScript, Tailwind CSS v4.
+- **Supabase**: Postgres with Row Level Security everywhere, Auth, private and public Storage buckets.
+- **Resend** for email (optional), **DeepSeek** for the assistant, **TravelTime** for transit times (optional).
+- **Playwright** + **axe** end-to-end tests (flows, API guards, WCAG 2.1 AA, no sideways scroll on phones).
+- Vercel (hosting + cron jobs).
+
+## Design decisions worth a look
+
+- **The browser never talks to Supabase directly.** All reads and writes go through `/api/*`; keys never reach the client, sessions are httpOnly cookies, and every write checks the origin (CSRF).
+- **RLS is the source of truth.** The API adds clearer errors, but agents can only edit their own homes, tenants only see their own data, documents live in a private bucket with per-user folders and short-lived signed links.
+- **Shared rate limits** in Postgres (hashed keys, no raw IPs), so limits hold across serverless instances.
+- **Public demo safety**: demo staff see real people's details masked, can't open real documents, and every email they trigger is simulated.
+- **Time zones**: agents work in Lisbon time; every person sees and receives times in their own zone (`Intl`, no libraries).
+- **Accessible, native UI**: `<dialog>`, `<details>`, radios in `<fieldset>`, scroll-snap carousels; tested with axe and at 375 px.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local      # fill in Supabase (required) and the optional keys
+# Supabase SQL editor: run every file in supabase/migrations in order, then supabase/seed_listings.sql
+pnpm seed:demo                  # demo accounts + sample data (adds DEMO_PASSWORD if missing)
+pnpm dev --port 3100
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks: `pnpm lint`, `npx tsc --noEmit`, `pnpm build`, `pnpm test:e2e` (uses your installed Chrome).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Import the repository in Vercel and add the variables from `.env.example` (`SITE_URL` = your production URL).
+2. Supabase → Authentication → URL configuration: set the Site URL to the production URL and add `https://<domain>/api/auth/callback` and `https://<domain>/api/auth/confirm` as redirect URLs.
+3. Cron jobs are in `vercel.json`: demo reset at 03:00 and visit reminders at 08:00 (UTC). Both require `CRON_SECRET`.
+4. Email: without `RESEND_API_KEY` emails are logged as "simulated". With Resend, verify a domain and set `EMAIL_FROM`, or only your own address will receive mail.
 
-## Learn More
+## Project map
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/[lang]/        pages (es, en, pt): home, apartments, neighborhoods, account, panel…
+src/app/api/           every server action: auth, leads, visits, slots, rentals, documents, assistant, cron
+src/lib/server/        Supabase clients, email + templates, slots, visits, demo seed, rate limits
+src/components/        UI by area (homes, apartment, account, panel, assistant)
+supabase/migrations/   schema, RLS policies and functions, in order
+e2e/                   Playwright tests
+```
