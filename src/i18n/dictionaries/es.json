@@ -626,7 +626,8 @@
       "link_expired": "Tu enlace expiró. Pide uno nuevo.",
       "reset_failed": "No pudimos guardar tu contraseña. Inténtalo de nuevo.",
       "demo_unavailable": "La demo no está disponible ahora mismo.",
-      "demo_readonly": "Esta acción no está disponible en la cuenta de demo."
+      "demo_readonly": "Esta acción no está disponible en la cuenta de demo.",
+      "demo_viewonly": "Esta cuenta es de solo lectura: puedes mirar todo, pero no cambiar nada."
     },
     "signUp": {
       "metaTitle": "Crear cuenta · Landed",
@@ -884,16 +885,20 @@
       "title": "Probar la demo",
       "body": "Entra sin registrarte en una cuenta de ejemplo con datos de prueba.",
       "roles": {
-        "tenant": "Inquilino",
+        "tenant": "Inquilina con contrato",
+        "searcher": "Buscando piso",
         "agent": "Agente",
-        "admin": "Admin"
+        "admin": "Admin",
+        "viewer": "Admin solo lectura"
       },
       "hints": {
-        "tenant": "Solicitudes, visitas, documentos y alertas",
+        "tenant": "Su contrato, papeles, visitas y alertas",
+        "searcher": "Pisos guardados, solicitudes y visitas",
         "agent": "Bandeja, agenda, pisos y alquileres",
-        "admin": "Todo, más métricas y equipo"
+        "admin": "Todo, más métricas y equipo",
+        "viewer": "Mira todo el panel sin cambiar nada"
       },
-      "note": "Cuentas de demo: no borran nada ni envían correos reales."
+      "note": "Cuentas de demo: no borran nada ni envían correos reales, y se reinician cada noche."
     }
   },
   "inquiry": {

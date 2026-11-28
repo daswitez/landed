@@ -3,6 +3,7 @@ import { done, fail, formLang } from "@/lib/server/auth-forms";
 import { isSupabaseConfigured } from "@/lib/server/env";
 import { resetPasswordSchema } from "@/lib/server/schemas";
 import { supabaseForUser } from "@/lib/server/supabase";
+import { isDemoEmail } from "@/lib/server/demo";
 
 /** POST /api/auth/reset — sets a new password for the session opened by the email link. */
 export async function POST(req: Request) {
@@ -16,6 +17,8 @@ export async function POST(req: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) throw new ApiError(401, "link_expired");
+    // Demo accounts share one password: nobody may change it
+    if (isDemoEmail(user.email)) throw new ApiError(403, "demo_readonly");
     const { error } = await supabase.auth.updateUser({ password });
     if (error) {
       console.error("[reset]", error.message);

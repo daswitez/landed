@@ -7,7 +7,7 @@ import { Archive, ArchiveRestore, Check, KeyRound, Pencil, Star, Trash2, Undo2 }
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatEUR } from "@/lib/format";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 import { alertError, Select } from "./leads-board";
 import { panelApi } from "./api";
 

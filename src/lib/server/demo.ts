@@ -6,9 +6,14 @@ export const DEMO_ACCOUNTS = {
   tenant: { email: `demo-tenant@${DEMO_DOMAIN}`, landing: "/account" },
   agent: { email: `demo-agent@${DEMO_DOMAIN}`, landing: "/panel" },
   admin: { email: `demo-admin@${DEMO_DOMAIN}`, landing: "/panel" },
+  /** Still looking for a home: no lease yet */
+  searcher: { email: `lucas.martin@${DEMO_DOMAIN}`, landing: "/account" },
+  /** Admin who can open everything but change nothing (every API write answers 403) */
+  viewer: { email: `demo-viewer@${DEMO_DOMAIN}`, landing: "/panel" },
 } as const;
 
 export const isDemoEmail = (email: string | null | undefined) => !!email && email.toLowerCase().endsWith(`@${DEMO_DOMAIN}`);
+export const isViewOnlyEmail = (email: string | null | undefined) => !!email && email.toLowerCase() === DEMO_ACCOUNTS.viewer.email;
 
 const EMAIL_KEYS = /^(email|tenant_email|to_email|owner_email)$/;
 const NAME_KEYS = /^(full_name|tenant_name|name)$/;

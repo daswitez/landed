@@ -6,7 +6,7 @@ import { CalendarClock, Video } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { dayInZone, formatInZone, zonedToIso } from "@/lib/zoned";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 import { alertError } from "./leads-board";
 import { panelApi } from "./api";
 

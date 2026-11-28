@@ -7,7 +7,7 @@ import { DEMO_ACCOUNTS } from "@/lib/server/demo";
 
 
 /**
- * POST /api/auth/demo (form: role=tenant|agent|admin) — signs into a demo account so anyone can try
+ * POST /api/auth/demo (form: role=tenant|searcher|agent|admin|viewer) — signs into a demo account so anyone can try
  * the product without signing up. The password lives only on the server (DEMO_PASSWORD).
  * Demo accounts can't delete, change the team or send real emails (see forbidDemo / sendEmail).
  */

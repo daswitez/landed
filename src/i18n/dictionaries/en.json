@@ -626,7 +626,8 @@
       "link_expired": "Your link expired. Ask for a new one.",
       "reset_failed": "We couldn't save your password. Try again.",
       "demo_unavailable": "The demo isn't available right now.",
-      "demo_readonly": "This isn't available in the demo account."
+      "demo_readonly": "This isn't available in the demo account.",
+      "demo_viewonly": "This account is view-only: you can look at everything but not change it."
     },
     "signUp": {
       "metaTitle": "Create your account · Landed",
@@ -884,16 +885,20 @@
       "title": "Try the demo",
       "body": "Sign in to a sample account with test data, no sign-up needed.",
       "roles": {
-        "tenant": "Tenant",
+        "tenant": "Tenant with a lease",
+        "searcher": "Looking for a home",
         "agent": "Agent",
-        "admin": "Admin"
+        "admin": "Admin",
+        "viewer": "View-only admin"
       },
       "hints": {
-        "tenant": "Requests, visits, documents and alerts",
+        "tenant": "Lease, papers, visits and alerts",
+        "searcher": "Saved homes, requests and visits",
         "agent": "Inbox, agenda, homes and rentals",
-        "admin": "Everything, plus metrics and team"
+        "admin": "Everything, plus metrics and team",
+        "viewer": "See the whole panel without changing anything"
       },
-      "note": "Demo accounts don't delete anything or send real emails."
+      "note": "Demo accounts don't delete anything or send real emails, and reset every night."
     }
   },
   "inquiry": {

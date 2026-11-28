@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { panelCopy } from "@/lib/panel-copy";
 import { SiteHeader } from "@/components/landing/site-header";
+import { isViewOnly } from "@/lib/server/staff";
 
 export type PanelSection = "leads" | "agenda" | "tenants" | "requests" | "properties" | "rentals" | "metrics" | "emails" | "team";
 
@@ -59,11 +60,20 @@ export function PanelShell({
         </nav>
         <main id="main" className="min-w-0">
           <p id="panel-status" role="status" className="m-0 mb-4 rounded-md bg-telha-100 px-4 py-3 text-[14px] empty:hidden" />
-          <Suspense fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-xl bg-surface-sunk" />}>{children}</Suspense>
+          <Suspense fallback={<div aria-busy="true" className="h-[480px] animate-pulse rounded-xl bg-surface-sunk" />}>
+            <ViewOnlyNote text={p.viewOnly} />
+            {children}
+          </Suspense>
         </main>
       </div>
     </>
   );
+}
+
+/** Shown only to the view-only demo admin, above every panel page. */
+async function ViewOnlyNote({ text }: { text: string }) {
+  if (!(await isViewOnly())) return null;
+  return <p className="m-0 mb-4 rounded-md bg-azulejo-100 px-4 py-3 text-[14px] text-azulejo-900">{text}</p>;
 }
 
 export function PanelHeading({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
@@ -78,14 +88,4 @@ export function PanelHeading({ title, body, action }: { title: string; body?: st
   );
 }
 
-/** Small colored pill for statuses and intents. */
-export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "brand" | "success" | "warning" | "danger"; children: ReactNode }) {
-  const tones = {
-    neutral: "bg-surface-sunk text-ink-muted",
-    brand: "bg-azulejo-100 text-brand",
-    success: "bg-success-100 text-success",
-    warning: "bg-electrico-100 text-[var(--warning-700)]",
-    danger: "bg-telha-100 text-telha",
-  };
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-semibold ${tones[tone]}`}>{children}</span>;
-}
+export { Badge } from "./badge";

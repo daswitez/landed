@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 /** Copy for the staff panel (agents and admins). Kept apart from the public dictionaries. */
 const es = {
   title: "Panel",
+  viewOnly: "Cuenta de solo lectura: puedes ver todo el panel, pero los cambios no se guardan. Para probar acciones, entra como Admin o Agente de la demo.",
   nav: { leads: "Bandeja", agenda: "Agenda", tenants: "Inquilinos", requests: "Propietarios", properties: "Pisos", rentals: "Alquileres", metrics: "Métricas", emails: "Correos", team: "Equipo" },
   roles: { admin: "Admin", agent: "Agente", tenant: "Inquilino", owner: "Propietario" },
   common: {
@@ -130,6 +131,7 @@ type Copy = typeof es;
 
 const en: Copy = {
   title: "Panel",
+  viewOnly: "View-only account: you can see the whole panel, but changes aren't saved. To try actions, sign in as the demo Admin or Agent.",
   nav: { leads: "Inbox", agenda: "Agenda", tenants: "Tenants", requests: "Owners", properties: "Homes", rentals: "Rentals", metrics: "Metrics", emails: "Emails", team: "Team" },
   roles: { admin: "Admin", agent: "Agent", tenant: "Tenant", owner: "Owner" },
   common: {
@@ -255,6 +257,7 @@ const en: Copy = {
 
 const pt: Copy = {
   title: "Painel",
+  viewOnly: "Conta só de leitura: vês o painel todo, mas as alterações não ficam guardadas. Para experimentar ações, entra como Admin ou Agente da demo.",
   nav: { leads: "Caixa", agenda: "Agenda", tenants: "Inquilinos", requests: "Proprietários", properties: "Casas", rentals: "Arrendamentos", metrics: "Métricas", emails: "Emails", team: "Equipa" },
   roles: { admin: "Admin", agent: "Agente", tenant: "Inquilino", owner: "Proprietário" },
   common: {

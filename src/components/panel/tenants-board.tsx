@@ -6,7 +6,7 @@ import { Heart, KeyRound, Mail, Phone, Search } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatDate, formatEUR } from "@/lib/format";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 
 export type TenantPerson = {
   key: string;

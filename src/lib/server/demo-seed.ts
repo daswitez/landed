@@ -58,6 +58,8 @@ export async function seedDemo(db: SupabaseClient, password: string, log: (s: st
   });
   const agentId = await ensureUser(`demo-agent@${DEMO_DOMAIN}`, "Inês Costa", { role: "agent", city_id: "lisboa", languages: ["PT", "EN", "ES"] });
   const adminId = await ensureUser(`demo-admin@${DEMO_DOMAIN}`, "Rui Almeida", { role: "admin", city_id: "porto", languages: ["PT", "EN", "FR"] });
+  // Admin that can open everything but change nothing (see requireUser)
+  await ensureUser(`demo-viewer@${DEMO_DOMAIN}`, "Visitante (solo lectura)", { role: "admin", city_id: "lisboa", languages: ["ES", "EN", "PT"] });
   // A second tenant with an account who is still looking (shows "with an account" in the panel)
   await ensureUser(slugEmail("Lucas Martin"), "Lucas Martin", {
     role: "tenant", situation: "student", move_in: dateOnly(now + 52 * day), stay_months: 9, budget_max: 950, timezone: "Europe/Paris",

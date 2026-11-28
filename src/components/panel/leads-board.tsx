@@ -7,7 +7,7 @@ import { AlarmClock, Columns3, KeyRound, List, Mail, Phone } from "lucide-react"
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatDate, formatEUR } from "@/lib/format";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 import { NotesField } from "./notes-field";
 import { ScheduleVisit } from "./schedule-visit";
 import { ActivityList, type ActivityEntry } from "./activity-list";

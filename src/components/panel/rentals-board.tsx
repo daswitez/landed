@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatDate, formatEUR } from "@/lib/format";
 import { tpl } from "@/lib/tpl";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 import { alertError } from "./leads-board";
 import { panelApi } from "./api";
 import { RentalDocs, type DocRow } from "./rental-docs";

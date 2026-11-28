@@ -1,15 +1,17 @@
-import { Building2, Shield, UserRound } from "lucide-react";
+import { Building2, Eye, Search, Shield, UserRound } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 const ROLES = [
   { role: "tenant", icon: UserRound },
+  { role: "searcher", icon: Search },
   { role: "agent", icon: Building2 },
   { role: "admin", icon: Shield },
+  { role: "viewer", icon: Eye },
 ] as const;
 
 /**
- * "Try the demo": three plain form posts (work without JavaScript). The server signs into the
+ * "Try the demo": one plain form post per account (work without JavaScript). The server signs into the
  * demo account; the password never reaches the browser.
  */
 export function DemoLogin({ lang, t }: { lang: Locale; t: Dictionary["auth"]["demo"] }) {
@@ -19,9 +21,9 @@ export function DemoLogin({ lang, t }: { lang: Locale; t: Dictionary["auth"]["de
         <h2 id="demo-title" className="m-0 text-[16px] font-semibold">{t.title}</h2>
         <p className="m-0 text-[14px] text-ink-muted">{t.body}</p>
       </div>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2">
         {ROLES.map(({ role, icon: Icon }) => (
-          <form key={role} action="/api/auth/demo" method="post">
+          <form key={role} action="/api/auth/demo" method="post" className="last:sm:col-span-2">
             <input type="hidden" name="lang" value={lang} />
             <input type="hidden" name="role" value={role} />
             <button type="submit" className="ld-press flex h-full w-full flex-col items-start gap-1 rounded-lg bg-surface p-3 text-left shadow-card hover:bg-surface-sunk">

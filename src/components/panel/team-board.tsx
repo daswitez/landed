@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { tpl } from "@/lib/tpl";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 import { panelApi } from "./api";
 
 export type Account = {

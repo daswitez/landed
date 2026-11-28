@@ -1,4 +1,6 @@
 import "server-only";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { isViewOnlyEmail } from "./demo";
 import { NextResponse } from "next/server";
 import { unstable_rethrow } from "next/navigation";
 import type { z } from "zod";
@@ -26,7 +28,8 @@ export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response
   return async (...args: A) => {
     try {
       if (needsSupabase && !isSupabaseConfigured()) throw new ApiError(503, "not_configured", "Supabase keys are missing");
-      return await fn(...args);
+      const method = args[0] instanceof Request ? args[0].method : "GET";
+      return await requestMethod.run(method, () => fn(...args));
     } catch (err) {
       unstable_rethrow(err); // let Next's own signals (prerender bail-outs, redirects) through
       if (err instanceof ApiError) return json({ error: err.code, message: err.message }, err.status);
@@ -54,6 +57,9 @@ export async function parseBody<S extends z.ZodType>(req: Request, schema: S): P
 }
 
 /** Returns the signed-in user and their role, or throws 401/403. */
+/** HTTP method of the current API request (set by handle); unknown means "treat as a write". */
+const requestMethod = new AsyncLocalStorage<string>();
+
 export async function requireUser(...roles: Role[]) {
   const supabase = await supabaseForUser();
   const {
@@ -63,6 +69,9 @@ export async function requireUser(...roles: Role[]) {
 
   const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).single();
   if (!profile) throw new ApiError(403, "no_profile");
+  // The view-only demo admin can read everything and change nothing, whatever route it calls
+  const method = requestMethod.getStore();
+  if (isViewOnlyEmail(user.email) && method !== "GET" && method !== "HEAD") throw new ApiError(403, "demo_viewonly", "View-only demo account");
   if (roles.length && !roles.includes(profile.role as Role)) throw new ApiError(403, "forbidden");
 
   return {

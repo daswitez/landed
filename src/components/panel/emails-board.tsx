@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatInZone } from "@/lib/zoned";
-import { Badge } from "./panel-shell";
+import { Badge } from "./badge";
 
 export type EmailRow = { id: string; to_email: string; subject: string; html: string; template: string; status: "sent" | "simulated" | "failed"; error: string | null; created_at: string };
 
