@@ -2,6 +2,24 @@ import "server-only";
 import { env, isServiceRoleConfigured } from "./env";
 import { supabaseAdmin } from "./supabase";
 import { isDemoEmail } from "./demo";
+import nodemailer from "nodemailer";
+
+const smtpReady = () => Boolean(env.smtpHost && env.smtpUser && env.smtpPass);
+let transport: ReturnType<typeof nodemailer.createTransport> | null = null;
+function smtp() {
+  // 465 = TLS from the start; 587 = STARTTLS (required, never plain text)
+  transport ??= nodemailer.createTransport({
+    host: env.smtpHost,
+    port: env.smtpPort,
+    secure: env.smtpPort === 465,
+    requireTLS: env.smtpPort !== 465,
+    auth: { user: env.smtpUser, pass: env.smtpPass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+  return transport;
+}
 
 export type Attachment = { filename: string; content: string; contentType?: string };
 export type Email = { to: string; subject: string; html: string; template: string; relatedId?: string | null; /** e.g. the action was done from a demo account */ simulate?: boolean; attachments?: Attachment[] };
@@ -14,6 +32,16 @@ function parseFrom(from: string) {
 
 /** One provider call; returns null when it went out, or the error text. */
 async function deliver(e: Email): Promise<string | null> {
+  if (smtpReady()) {
+    await smtp().sendMail({
+      from: env.emailFrom,
+      to: e.to,
+      subject: e.subject,
+      html: e.html,
+      attachments: e.attachments?.map((a) => ({ filename: a.filename, content: a.content, encoding: "base64", contentType: a.contentType })),
+    });
+    return null;
+  }
   const signal = AbortSignal.timeout(10_000);
   let res: Response;
   if (env.brevoApiKey) {
@@ -42,14 +70,14 @@ async function deliver(e: Email): Promise<string | null> {
 }
 
 /**
- * Sends an email through Brevo (BREVO_API_KEY) or Resend (RESEND_API_KEY); with neither, records it
+ * Sends an email through SMTP (SMTP_*), Brevo (BREVO_API_KEY) or Resend (RESEND_API_KEY); with none, records it
  * as "simulated". Every email is logged in email_log so the team can see what went out from the panel.
  * Best effort: it never throws, so a failed email never breaks the action that triggered it.
  */
 export async function sendEmail(e: Email) {
   let status: "sent" | "simulated" | "failed" = "simulated";
   let error: string | null = null;
-  if ((env.brevoApiKey || env.resendApiKey) && !e.simulate && !isDemoEmail(e.to)) {
+  if ((smtpReady() || env.brevoApiKey || env.resendApiKey) && !e.simulate && !isDemoEmail(e.to)) {
     try {
       error = await deliver(e);
       status = error ? "failed" : "sent";

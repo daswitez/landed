@@ -24,7 +24,7 @@ Furnished mid- and long-term rentals in Lisbon and Porto for people moving from 
 
 - **Next.js 16** (App Router, Cache Components / PPR, Turbopack), React, TypeScript, Tailwind CSS v4.
 - **Supabase**: Postgres with Row Level Security everywhere, Auth, private and public Storage buckets.
-- **Brevo** or **Resend** for email (optional), **DeepSeek** for the assistant, **TravelTime** for transit times (optional).
+- Email over **SMTP** (e.g. Gmail), **Brevo** or **Resend** (optional), **DeepSeek** for the assistant, **TravelTime** for transit times (optional).
 - **Playwright** + **axe** end-to-end tests (flows, API guards, WCAG 2.1 AA, no sideways scroll on phones).
 - Vercel (hosting + cron jobs).
 
@@ -54,7 +54,7 @@ Checks: `pnpm lint`, `npx tsc --noEmit`, `pnpm build`, `pnpm test:e2e` (uses you
 1. Import the repository in Vercel and add the variables from `.env.example` (`SITE_URL` = your production URL).
 2. Supabase → Authentication → URL configuration: set the Site URL to the production URL and add `https://<domain>/api/auth/callback` and `https://<domain>/api/auth/confirm` as redirect URLs.
 3. Cron jobs are in `vercel.json`: demo reset at 03:00 and visit reminders at 08:00 (UTC). Both require `CRON_SECRET`.
-4. Email: without `BREVO_API_KEY` / `RESEND_API_KEY` emails are logged as "simulated". Brevo works without a domain (verify one sender address and use it as `EMAIL_FROM`); Resend needs a verified domain. For sign-up and password emails, set the same provider as custom SMTP in Supabase → Authentication → Emails.
+4. Email: without `SMTP_*`, `BREVO_API_KEY` or `RESEND_API_KEY` emails are logged as "simulated". SMTP works with a Gmail app password (`smtp.gmail.com`, port 465). Brevo works without a domain (verify one sender address and use it as `EMAIL_FROM`); Resend needs a verified domain. For sign-up and password emails, set the same provider as custom SMTP in Supabase → Authentication → Emails.
 
 ## Project map
 
