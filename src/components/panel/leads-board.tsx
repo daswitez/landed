@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatDate, formatEUR } from "@/lib/format";
 import { Badge } from "./badge";
+import { MoreDetails } from "./more-details";
 import { NotesField } from "./notes-field";
 import { ScheduleVisit } from "./schedule-visit";
 import { ActivityList, type ActivityEntry } from "./activity-list";
@@ -189,6 +190,9 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
                     </a>
                   )}
                 </div>
+                {l.properties && (
+                  <p className="m-0 truncate text-[14px] text-ink-muted lg:hidden">{l.properties.title[lang] ?? l.properties.slug}</p>
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <label className="sr-only" htmlFor={`st-${l.id}`}>{p.common.status}</label>
@@ -226,6 +230,7 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
               </div>
             </div>
 
+            <MoreDetails show={p.common.showMore} hide={p.common.showLess}>
             <dl className="m-0 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
               {l.properties && (
                 <Fact label={p.leads.home}>
@@ -278,6 +283,7 @@ export function LeadsBoard({ lang, leads, me, isAdmin, agents, files = {}, activ
             <NotesField url={`/api/leads/${l.id}`} initial={l.agent_notes ?? ""} p={p} />
 
             <ActivityList entries={activity[l.id] ?? []} lang={lang} p={p} />
+            </MoreDetails>
 
             <div className="flex flex-wrap gap-2">
             {l.status !== "closed" && (

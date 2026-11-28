@@ -7,6 +7,7 @@ import type { Locale } from "@/i18n/config";
 import type { PanelCopy } from "@/lib/panel-copy";
 import { formatDate, formatEUR } from "@/lib/format";
 import { Badge } from "./badge";
+import { MoreDetails } from "./more-details";
 
 export type TenantPerson = {
   key: string;
@@ -116,6 +117,7 @@ export function TenantsBoard({ lang, people, homes, p }: { lang: Locale; people:
                 </div>
               )}
 
+              <MoreDetails show={p.common.showMore} hide={p.common.showLess}>
               {x.about && <p className="body m-0 rounded-lg bg-surface-sunk p-4">{x.about}</p>}
 
               {x.rentedPropertyIds.length > 0 && (
@@ -173,6 +175,7 @@ export function TenantsBoard({ lang, people, homes, p }: { lang: Locale; people:
               )}
 
               {!x.leads.length && !saved.length && <p className="body-s m-0 text-ink-muted">{t.noActivity}</p>}
+              </MoreDetails>
             </li>
           );
         })}

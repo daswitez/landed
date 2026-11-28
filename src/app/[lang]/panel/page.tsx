@@ -62,12 +62,12 @@ async function Leads({ lang }: { lang: Locale }) {
   return (
     <>
       <PanelHeading title={p.leads.title} body={p.leads.body} />
-      <ul className="m-0 mb-8 grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-5">
+      <ul className="m-0 mb-6 grid list-none grid-cols-3 gap-2 p-0 sm:gap-3 lg:mb-8 lg:grid-cols-5">
         {stats.map((s) => (
           <li key={s.label}>
-            <Link href={s.href} className={`ld-press flex flex-col gap-1 rounded-lg p-4 no-underline ${s.tone}`}>
-              <span className="text-[13px] font-semibold">{s.label}</span>
-              <span className="text-[30px] font-light leading-9 tabular-nums">{s.value}</span>
+            <Link href={s.href} className={`ld-press flex h-full flex-col justify-between gap-1 rounded-lg p-3 no-underline sm:p-4 ${s.tone}`}>
+              <span className="text-[12px] font-semibold leading-4 sm:text-[13px]">{s.label}</span>
+              <span className="text-[24px] font-light leading-8 tabular-nums sm:text-[30px] sm:leading-9">{s.value}</span>
             </Link>
           </li>
         ))}

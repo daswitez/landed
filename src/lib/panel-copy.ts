@@ -3,10 +3,12 @@ import type { Locale } from "@/i18n/config";
 /** Copy for the staff panel (agents and admins). Kept apart from the public dictionaries. */
 const es = {
   title: "Panel",
+  moreNav: "Más",
   viewOnly: "Cuenta de solo lectura: puedes ver todo el panel, pero los cambios no se guardan. Para probar acciones, entra como Admin o Agente de la demo.",
   nav: { leads: "Bandeja", agenda: "Agenda", tenants: "Inquilinos", requests: "Propietarios", properties: "Pisos", rentals: "Alquileres", metrics: "Métricas", emails: "Correos", team: "Equipo" },
   roles: { admin: "Admin", agent: "Agente", tenant: "Inquilino", owner: "Propietario" },
   common: {
+    showMore: "Ver detalles", showLess: "Ocultar detalles",
     save: "Guardar", saving: "Guardando…", saved: "Guardado", cancel: "Cancelar", edit: "Editar", delete: "Borrar",
     assignToMe: "Asignármelo", assignedTo: "Asignado a", unassigned: "Sin asignar", you: "ti", notes: "Notas internas",
     notesHint: "Solo las ve el equipo.", status: "Estado", all: "Todos", empty: "No hay nada por aquí.", error: "Algo falló. Inténtalo de nuevo.",
@@ -131,10 +133,12 @@ type Copy = typeof es;
 
 const en: Copy = {
   title: "Panel",
+  moreNav: "More",
   viewOnly: "View-only account: you can see the whole panel, but changes aren't saved. To try actions, sign in as the demo Admin or Agent.",
   nav: { leads: "Inbox", agenda: "Agenda", tenants: "Tenants", requests: "Owners", properties: "Homes", rentals: "Rentals", metrics: "Metrics", emails: "Emails", team: "Team" },
   roles: { admin: "Admin", agent: "Agent", tenant: "Tenant", owner: "Owner" },
   common: {
+    showMore: "Show details", showLess: "Hide details",
     save: "Save", saving: "Saving…", saved: "Saved", cancel: "Cancel", edit: "Edit", delete: "Delete",
     assignToMe: "Assign to me", assignedTo: "Assigned to", unassigned: "Unassigned", you: "you", notes: "Internal notes",
     notesHint: "Only the team sees these.", status: "Status", all: "All", empty: "Nothing here yet.", error: "Something went wrong. Try again.",
@@ -257,10 +261,12 @@ const en: Copy = {
 
 const pt: Copy = {
   title: "Painel",
+  moreNav: "Mais",
   viewOnly: "Conta só de leitura: vês o painel todo, mas as alterações não ficam guardadas. Para experimentar ações, entra como Admin ou Agente da demo.",
   nav: { leads: "Caixa", agenda: "Agenda", tenants: "Inquilinos", requests: "Proprietários", properties: "Casas", rentals: "Arrendamentos", metrics: "Métricas", emails: "Emails", team: "Equipa" },
   roles: { admin: "Admin", agent: "Agente", tenant: "Inquilino", owner: "Proprietário" },
   common: {
+    showMore: "Ver detalhes", showLess: "Ocultar detalhes",
     save: "Guardar", saving: "A guardar…", saved: "Guardado", cancel: "Cancelar", edit: "Editar", delete: "Apagar",
     assignToMe: "Atribuir a mim", assignedTo: "Atribuído a", unassigned: "Sem atribuição", you: "ti", notes: "Notas internas",
     notesHint: "Só a equipa as vê.", status: "Estado", all: "Todos", empty: "Ainda não há nada aqui.", error: "Algo correu mal. Tenta outra vez.",
