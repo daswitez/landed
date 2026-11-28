@@ -97,8 +97,13 @@ export function ownerRequestToAgents(o: { lang: string; name: string; email: str
 const fmtWhen = (iso: string, lang: Lang, tz?: string | null) => {
   try {
     return new Intl.DateTimeFormat({ es: "es-ES", en: "en-GB", pt: "pt-PT" }[lang], {
-      dateStyle: "full",
-      timeStyle: "short",
+      // Explicit fields: dateStyle/timeStyle can't be combined with timeZoneName (it throws)
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
       timeZone: tz || "Europe/Lisbon",
       timeZoneName: "short",
     }).format(new Date(iso));
