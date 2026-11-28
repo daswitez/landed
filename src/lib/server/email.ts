@@ -6,24 +6,53 @@ import { isDemoEmail } from "./demo";
 export type Attachment = { filename: string; content: string; contentType?: string };
 export type Email = { to: string; subject: string; html: string; template: string; relatedId?: string | null; /** e.g. the action was done from a demo account */ simulate?: boolean; attachments?: Attachment[] };
 
+/** "Landed <hola@x.com>" -> { name, email } */
+function parseFrom(from: string) {
+  const m = from.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  return m ? { name: m[1].replace(/^"|"$/g, "") || undefined, email: m[2] } : { name: undefined, email: from.trim() };
+}
+
+/** One provider call; returns null when it went out, or the error text. */
+async function deliver(e: Email): Promise<string | null> {
+  const signal = AbortSignal.timeout(10_000);
+  let res: Response;
+  if (env.brevoApiKey) {
+    // https://developers.brevo.com/reference/sendtransacemail
+    res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.brevoApiKey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        sender: parseFrom(env.emailFrom),
+        to: [{ email: e.to }],
+        subject: e.subject,
+        htmlContent: e.html,
+        ...(e.attachments?.length ? { attachment: e.attachments.map((a) => ({ name: a.filename, content: a.content })) } : {}),
+      }),
+      signal,
+    });
+  } else {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env.emailFrom, to: [e.to], subject: e.subject, html: e.html, ...(e.attachments?.length ? { attachments: e.attachments.map((a) => ({ filename: a.filename, content: a.content, content_type: a.contentType })) } : {}) }),
+      signal,
+    });
+  }
+  return res.ok ? null : (await res.text()).slice(0, 300) || `http_${res.status}`;
+}
+
 /**
- * Sends an email through Resend when RESEND_API_KEY is set; otherwise records it as "simulated".
- * Every email is logged in email_log so the team can see what went out from the panel.
+ * Sends an email through Brevo (BREVO_API_KEY) or Resend (RESEND_API_KEY); with neither, records it
+ * as "simulated". Every email is logged in email_log so the team can see what went out from the panel.
  * Best effort: it never throws, so a failed email never breaks the action that triggered it.
  */
 export async function sendEmail(e: Email) {
   let status: "sent" | "simulated" | "failed" = "simulated";
   let error: string | null = null;
-  if (env.resendApiKey && !e.simulate && !isDemoEmail(e.to)) {
+  if ((env.brevoApiKey || env.resendApiKey) && !e.simulate && !isDemoEmail(e.to)) {
     try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${env.resendApiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.emailFrom, to: [e.to], subject: e.subject, html: e.html, ...(e.attachments?.length ? { attachments: e.attachments.map((a) => ({ filename: a.filename, content: a.content, content_type: a.contentType })) } : {}) }),
-        signal: AbortSignal.timeout(10_000),
-      });
-      status = res.ok ? "sent" : "failed";
-      if (!res.ok) error = (await res.text()).slice(0, 300);
+      error = await deliver(e);
+      status = error ? "failed" : "sent";
     } catch (err) {
       status = "failed";
       error = err instanceof Error ? err.message : "send_failed";

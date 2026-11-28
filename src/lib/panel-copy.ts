@@ -37,7 +37,7 @@ const es = {
     book: "Agendar y avisar por email", booked: "Visita agendada. Le llegó el email con el enlace.", minutes: "min",
   },
   emails: {
-    title: "Correos enviados", body: "Todo lo que la web manda por email. Sin clave de Resend se marcan como simulados, pero puedes ver exactamente qué recibiría cada persona.",
+    title: "Correos enviados", body: "Todo lo que la web manda por email. Sin proveedor de correo configurado se marcan como simulados, pero puedes ver exactamente qué recibiría cada persona.",
     statuses: { sent: "Enviado", simulated: "Simulado", failed: "Falló" },
     templates: { visit_cancelled: "Visita cancelada", search_alert: "Alerta de búsqueda", lead_received: "Confirmación de solicitud", lead_to_agent: "Aviso al agente", owner_request: "Nuevo propietario", visit_scheduled: "Visita (a la persona)", visit_to_agent: "Visita (al agente)", property_reviewed: "Revisión de piso", agent_invite: "Invitación al equipo" },
     to: "Para", preview: "Ver correo", hide: "Ocultar",
@@ -118,7 +118,7 @@ const es = {
   },
   team: {
     invite: "Invitar a alguien al equipo", inviteBody: "Le llega un email para elegir su contraseña. Entra ya con su rol.",
-    inviteEmail: "Email", inviteSend: "Enviar invitación", invited: "Invitación enviada a {email}.", invitedSimulated: "Invitación creada para {email}. Sin Resend, el enlace está en Correos.",
+    inviteEmail: "Email", inviteSend: "Enviar invitación", invited: "Invitación enviada a {email}.", invitedSimulated: "Invitación creada para {email}. Sin proveedor de correo, el enlace está en Correos.",
     alreadyExists: "Ya existe una cuenta con ese email: cámbiale el rol en la lista.",
     title: "Equipo y ajustes", body: "Convierte cuentas en agentes o admins y define cómo aparecen en los pisos.",
     users: "Cuentas", name: "Nombre público", role: "Rol", city: "Ciudad", languages: "Idiomas", languagesHint: "Códigos separados por comas: PT, EN, ES",
@@ -164,7 +164,7 @@ const en: Copy = {
     book: "Book and email the details", booked: "Visit booked. The email with the link is on its way.", minutes: "min",
   },
   emails: {
-    title: "Sent emails", body: "Everything the website sends by email. Without a Resend key they're marked as simulated, but you can see exactly what each person would get.",
+    title: "Sent emails", body: "Everything the website sends by email. Without an email provider they're marked as simulated, but you can see exactly what each person would get.",
     statuses: { sent: "Sent", simulated: "Simulated", failed: "Failed" },
     templates: { visit_cancelled: "Visit cancelled", search_alert: "Search alert", lead_received: "Request confirmation", lead_to_agent: "Agent alert", owner_request: "New owner", visit_scheduled: "Visit (to the person)", visit_to_agent: "Visit (to the agent)", property_reviewed: "Home review", agent_invite: "Team invite" },
     to: "To", preview: "Show email", hide: "Hide",
@@ -245,7 +245,7 @@ const en: Copy = {
   },
   team: {
     invite: "Invite someone to the team", inviteBody: "They get an email to choose a password and land with their role.",
-    inviteEmail: "Email", inviteSend: "Send invite", invited: "Invite sent to {email}.", invitedSimulated: "Invite created for {email}. Without Resend, the link is in Emails.",
+    inviteEmail: "Email", inviteSend: "Send invite", invited: "Invite sent to {email}.", invitedSimulated: "Invite created for {email}. Without an email provider, the link is in Emails.",
     alreadyExists: "An account with that email already exists: change its role in the list.",
     title: "Team and settings", body: "Turn accounts into agents or admins and set how they appear on listings.",
     users: "Accounts", name: "Public name", role: "Role", city: "City", languages: "Languages", languagesHint: "Comma-separated codes: PT, EN, ES",
@@ -289,7 +289,7 @@ const pt: Copy = {
     book: "Marcar e avisar por email", booked: "Visita marcada. O email com o link já seguiu.", minutes: "min",
   },
   emails: {
-    title: "Emails enviados", body: "Tudo o que o site envia por email. Sem chave Resend ficam como simulados, mas vês exatamente o que cada pessoa receberia.",
+    title: "Emails enviados", body: "Tudo o que o site envia por email. Sem fornecedor de email ficam como simulados, mas vês exatamente o que cada pessoa receberia.",
     statuses: { sent: "Enviado", simulated: "Simulado", failed: "Falhou" },
     templates: { visit_cancelled: "Visita cancelada", search_alert: "Alerta de pesquisa", lead_received: "Confirmação de pedido", lead_to_agent: "Aviso ao agente", owner_request: "Novo proprietário", visit_scheduled: "Visita (à pessoa)", visit_to_agent: "Visita (ao agente)", property_reviewed: "Revisão de casa", agent_invite: "Convite para a equipa" },
     to: "Para", preview: "Ver email", hide: "Esconder",
@@ -370,7 +370,7 @@ const pt: Copy = {
   },
   team: {
     invite: "Convidar alguém para a equipa", inviteBody: "Recebe um email para escolher a palavra-passe e entra já com a sua função.",
-    inviteEmail: "Email", inviteSend: "Enviar convite", invited: "Convite enviado para {email}.", invitedSimulated: "Convite criado para {email}. Sem Resend, o link está em Emails.",
+    inviteEmail: "Email", inviteSend: "Enviar convite", invited: "Convite enviado para {email}.", invitedSimulated: "Convite criado para {email}. Sem fornecedor de email, o link está em Emails.",
     alreadyExists: "Já existe uma conta com esse email: muda a função na lista.",
     title: "Equipa e definições", body: "Transforma contas em agentes ou admins e define como aparecem nos anúncios.",
     users: "Contas", name: "Nome público", role: "Função", city: "Cidade", languages: "Línguas", languagesHint: "Códigos separados por vírgulas: PT, EN, ES",

@@ -14,7 +14,9 @@ export const env = {
   traveltimeAppId: process.env.TRAVELTIME_APP_ID ?? "",
   traveltimeApiKey: process.env.TRAVELTIME_API_KEY ?? "",
   siteUrl: process.env.SITE_URL ?? "http://localhost:3100",
-  // Optional: real emails through Resend. Without a key, emails are logged as "simulated" in the panel.
+  // Optional: real emails through Brevo (preferred when set) or Resend. Without a key, emails are
+  // logged as "simulated" in the panel. EMAIL_FROM must be a sender verified with that provider.
+  brevoApiKey: process.env.BREVO_API_KEY ?? "",
   resendApiKey: process.env.RESEND_API_KEY ?? "",
   emailFrom: process.env.EMAIL_FROM ?? "Landed <onboarding@resend.dev>",
   // Shared password of the demo accounts (created by scripts/seed-demo.mjs). Never sent to the browser.
